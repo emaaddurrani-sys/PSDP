@@ -21,7 +21,7 @@ for fname, nav, title, badge, sub, lock, xname in REG:
   const LOCK = ''' + lock + ''';
   const { $ } = FUI;
   FUI.filterBar($('#filters'));
-  if (LOCK) { const s = document.querySelector('#filters select[data-k="group"]'); if (s) { s.disabled = true; s.value = LOCK.group; s.title = 'Fixed on this page'; } }
+  if (LOCK) { const s = document.querySelector('#filters select[data-k="group"]'); if (s) { s.disabled = true; s.value = LOCK.group; s.title = 'Fixed on this page'; s.closest('.fin-fsel').classList.add('on', 'locked'); } }
   const draw = () => {
     const f = { ...FIN.getF(), ...(LOCK || {}) };
     const vs = FIN.views(f), u = FIN.latest(vs), a = FIN.agg(u);

@@ -25,37 +25,67 @@ window.FUI = (() => {
   };
   const onUnit = (fn) => unitSubs.add(fn);
 
-  // ---- Global filter bar. opts.fixedFy: module analyses one book only (FY 2026-27)
+  // ---- Global filter bar: a slim bar (year, search, Filters ▾, units, reset) with a drop-down panel of filters.
+  //      Active filters show as removable chips, so the selection stays visible when the panel is closed.
+  //      opts.fixedFy: module analyses one book only (FY 2026-27)
+  const ICON = {
+    dept: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1"/>',
+    sector: '<path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/>',
+    sub: '<path d="M4 6h16M7 12h13M10 18h10"/>',
+    division: '<path d="M9 20l-5.5-2.7V5.6L9 8m0 12 6-3m-6 3V8m6 9 5.5 2.7V7.6L15 5m0 12V5m0 0L9 8"/>',
+    district: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    group: '<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/>',
+    comp: '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+    tf: '<path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/>'
+  };
+  const LABEL = { dept: 'Department', sector: 'Sector', sub: 'Subsector', division: 'Division', district: 'District', group: 'Scheme group', comp: 'Completion potential', tf: 'Throw-forward %' };
   const filterBar = (box, opts = {}) => {
     const all = F.rows; const uniq = (k) => Array.from(new Set(all.map(k).filter(Boolean))).sort((a, b) => a.localeCompare(b));
     const depts = uniq((r) => r.dept), subs = uniq((r) => r.sector), dists = uniq((r) => r.district), divs = uniq((r) => r.division);
     const secs = Array.from(new Set(subs.map(F.sectorOf))).sort();
     const opt = (list, first) => `<option value="">${first}</option>` + list.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
-    const sel = (k, label, html) => `<label class="block"><span class="fin-lab">${label}</span><select class="fin-sel" data-k="${k}">${html}</select></label>`;
+    const sel = (k, html) => `<label class="fin-fsel"><span class="fin-flab"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${LABEL[k]}</span><select data-k="${k}">${html}</select></label>`;
     const fyChips = opts.fixedFy
-      ? `<span class="fin-chip" aria-pressed="true">FY 2026–27</span><span class="fin-note">${esc(opts.fixedFy)}</span>`
-      : F.FYS.map((B) => `<button type="button" class="fin-chip" data-fy="${B.b}">${B.long}</button>`).join('') + '<button type="button" class="fin-chip" data-fy="all">All available years</button>';
+      ? `<span class="fin-chip" aria-pressed="true">FY 2026–27</span>`
+      : F.FYS.map((B) => `<button type="button" class="fin-chip" data-fy="${B.b}">${B.long}</button>`).join('') + '<button type="button" class="fin-chip" data-fy="all">All years</button>';
     box.classList.add('fin-filter');
-    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-      <div class="fin-fy" role="group" aria-label="Financial year"><span class="fin-fy-lab mr-1">Financial year</span>${fyChips}</div>
-      <div class="flex items-center gap-2 flex-wrap"><span class="fin-note" data-k="note"></span><span data-unit></span><button type="button" class="fin-btn" data-k="reset">Reset filters</button></div></div>
-      <div class="grid gap-2.5" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
-      ${sel('dept', 'Department', opt(depts, 'All departments'))}${sel('sector', 'Sector', opt(secs, 'All sectors'))}${sel('sub', 'Subsector', opt(subs, 'All subsectors'))}
-      ${sel('division', 'Division', opt(divs, 'All divisions'))}${sel('district', 'District', opt(dists, 'All districts'))}
-      ${sel('group', 'Scheme group', F.GROUPS.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''))}
-      ${sel('comp', 'Completion potential', '<option value="">Any (FY 2026-27)</option>' + F.CLS.map((c) => `<option value="${c.k}">${esc(c.label)}</option>`).join(''))}
-      ${sel('tf', 'Throw-forward %', F.TFF.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join(''))}
-      <label class="block"><span class="fin-lab">Search</span><input class="fin-sel" data-k="q" type="search" placeholder="ID, name, district…" autocomplete="off"></label></div>`;
+    box.innerHTML = `<div class="fin-fbar">
+        <div class="fin-fy" role="group" aria-label="Financial year"><span class="fin-fy-lab">Financial year</span>${fyChips}</div>
+        <label class="fin-fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input data-k="q" type="search" placeholder="Search by PSDP ID, scheme, district…" autocomplete="off" aria-label="Search schemes"></label>
+        <button type="button" class="fin-ftoggle" data-k="toggle" aria-expanded="false" aria-controls="fin-fdrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filters<b data-k="count" hidden></b><i class="chev" aria-hidden="true"></i></button>
+        <span data-unit></span><button type="button" class="fin-btn ghost" data-k="reset">Reset</button>
+      </div>
+      <div class="fin-fchips" data-k="chips"></div>
+      <div class="fin-fdrop" id="fin-fdrop" data-k="drop" aria-hidden="true"><div class="fin-fdrop-in">
+        <div class="fin-fgrid">
+        ${sel('dept', opt(depts, 'All departments'))}${sel('sector', opt(secs, 'All sectors'))}${sel('sub', opt(subs, 'All subsectors'))}
+        ${sel('division', opt(divs, 'All divisions'))}${sel('district', opt(dists, 'All districts'))}
+        ${sel('group', F.GROUPS.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''))}
+        ${sel('comp', '<option value="">Any (FY 2026-27)</option>' + F.CLS.map((c) => `<option value="${c.k}">${esc(c.label)}</option>`).join(''))}
+        ${sel('tf', F.TFF.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join(''))}
+        </div>
+        <div class="fin-fdrop-ft"><span class="fin-note" data-k="hint"></span><span class="grow"></span><button type="button" class="fin-btn ghost" data-k="clear">Clear filters</button><button type="button" class="fin-btn pri" data-k="done">Done</button></div>
+      </div></div>
+      <p class="fin-note fin-fnote" data-k="note"></p>`;
     if (!opts.noUnit) unitSwitch($('[data-unit]', box)); else $('[data-unit]', box).remove();
+    $('[data-k="hint"]', box).textContent = opts.fixedFy ? opts.fixedFy + ' Filters apply to every card, chart and table on this page.' : 'Filters apply to every card, chart and table and are kept as you move between modules. Ctrl/Shift-click a year to pick several.';
+    const drop = $('[data-k="drop"]', box), tog = $('[data-k="toggle"]', box);
+    const open = (on) => { box.classList.toggle('open', on); tog.setAttribute('aria-expanded', String(on)); drop.setAttribute('aria-hidden', String(!on)); };
+    const KEYS = Object.keys(LABEL);
     const sync = () => {
       const f = F.getF();
       box.querySelectorAll('[data-fy]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fy === 'all' ? f.fy.length === 3 : f.fy.length < 3 && f.fy.includes(b.dataset.fy))));
-      box.querySelectorAll('select[data-k]').forEach((s) => { s.value = f[s.dataset.k] || ''; });
+      box.querySelectorAll('select[data-k]').forEach((s) => { if (!s.disabled) s.value = f[s.dataset.k] || ''; s.closest('.fin-fsel').classList.toggle('on', !!s.value); });
       const q = $('input[data-k="q"]', box); if (document.activeElement !== q) q.value = f.q || '';
       // only the subsectors of the chosen sector
       const ss = $('select[data-k="sub"]', box); Array.from(ss.options).forEach((o) => { o.hidden = !!(o.value && f.sector && F.sectorOf(o.value) !== f.sector); });
-      const n = $('[data-k="note"]', box);
-      if (!opts.fixedFy) n.textContent = f.fy.length > 1 ? 'Several years: each scheme is counted once (its latest selected year) in totals.' : '';
+      // active filter chips + count on the button
+      const act = KEYS.filter((k) => { const s = $(`select[data-k="${k}"]`, box); return s && !s.disabled && f[k]; });
+      const cnt = $('[data-k="count"]', box); cnt.hidden = !act.length; cnt.textContent = act.length;
+      $('[data-k="chips"]', box).innerHTML = act.map((k) => { const s = $(`select[data-k="${k}"]`, box); const txt = s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : f[k];
+        return `<button type="button" class="fin-fchip" data-rm="${k}" title="Remove this filter"><span>${esc(LABEL[k])}:</span> ${esc(txt)}<i aria-hidden="true">✕</i></button>`; }).join('') +
+        (f.q ? `<button type="button" class="fin-fchip" data-rm="q"><span>Search:</span> “${esc(f.q)}”<i aria-hidden="true">✕</i></button>` : '');
+      $('[data-k="note"]', box).textContent = !opts.fixedFy && f.fy.length > 1 ? 'Several years selected: each scheme is counted once (its latest selected year) in totals.' : '';
     };
     box.addEventListener('click', (e) => {
       const b = e.target.closest('[data-fy]'); if (b) {
@@ -65,14 +95,17 @@ window.FUI = (() => {
         else fy = [b.dataset.fy];
         F.setF({ fy: fy.length ? fy : ['2627'] });
       }
+      if (e.target.closest('[data-k="toggle"]')) open(!box.classList.contains('open'));
+      if (e.target.closest('[data-k="done"]')) open(false);
       if (e.target.closest('[data-k="reset"]')) F.resetF(false);
+      if (e.target.closest('[data-k="clear"]')) { const p = {}; KEYS.forEach((k) => { const s = $(`select[data-k="${k}"]`, box); if (s && !s.disabled) p[k] = ''; }); F.setF(p); }
+      const rm = e.target.closest('[data-rm]'); if (rm) F.setF(rm.dataset.rm === 'sector' ? { sector: '', sub: '' } : { [rm.dataset.rm]: '' });
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) open(false); });
     box.addEventListener('change', (e) => { const s = e.target.closest('select[data-k]'); if (s) { const p = { [s.dataset.k]: s.value }; if (s.dataset.k === 'sector') p.sub = ''; F.setF(p); } });
     let t = 0; $('input[data-k="q"]', box).addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => F.setF({ q: e.target.value.trim() }), 250); });
     F.onF(sync); sync();
-    const hint = document.createElement('p'); hint.className = 'fin-note mt-2';
-    hint.textContent = opts.fixedFy ? 'Filters apply to every card, chart and table on this page.' : 'Pick one year, or several (Ctrl/Shift-click). Filters apply to every card, chart and table on this page and are kept as you move between modules.';
-    box.appendChild(hint);
+    box._finSync = sync;
   };
 
   // ---- KPI cards: items [{ id, label, value, unit, sub, tone, go: fn }]
