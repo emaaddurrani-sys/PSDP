@@ -37,20 +37,10 @@ GROUPS = [
         ('insights', 'insights.html', 'book', 'Historical PSDP Analysis'),
         ('scheme', 'scheme.html', 'search', 'Individual Scheme Intelligence'),
     ]),
-    ('Further analysis', [
-        ('projects', 'projects.html', 'list', 'Book explorer (by year)'),
-        ('command-center', 'app.html#dcc', 'globe', 'Command Center'),
+    ('More', [
+        ('command-center', 'app.html#dcc', 'globe', 'Command Center & map'),
         ('provinces', 'app.html#compare', 'bars', 'Balochistan vs provinces'),
-        ('problematic', 'app.html#problems', 'warn', 'Problem analysis'),
-        ('repeats', 'app.html#repeats', 'copy', 'Repeats & duplicates (method)'),
-        ('age', 'app.html#completion', 'clock', 'Age & completion forecast'),
-        ('legacy', 'app.html#legacy', 'clock', 'Legacy analysis'),
-        ('continuous', 'app.html#funding', 'bars', 'Continuous funding'),
-        ('root-causes', 'app.html#causes', 'bulb', 'Root causes'),
-        ('districts', 'app.html#places', 'map', 'Districts & divisions'),
-        ('recovery', 'app.html#recovery', 'target', 'Recovery & simulator'),
-        ('profile', 'app.html#profile', 'search', 'Scheme profile (detailed)'),
-        ('validation', 'validation.html', 'shield', 'Data validation & reconciliation'),
+        ('validation', 'validation.html', 'shield', 'Data validation'),
     ]),
 ]
 

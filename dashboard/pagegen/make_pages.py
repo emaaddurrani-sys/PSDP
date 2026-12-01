@@ -12,8 +12,12 @@ IDLE = 'nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-med
 ACTIVE = 'nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10'
 ICON_ON = '<svg class="w-4 h-4 text-orange-400"'
 
+PARENT = {'projects': 'schemes'}  # pages reached from inside a module highlight that module
+
 def sidebar(active):
     s = side.replace(' aria-current="page"', '').replace(ACTIVE, IDLE).replace(ICON_ON, '<svg class="w-4 h-4 text-slate-400"', 1)
+    active = PARENT.get(active, active)
+    if f'data-nav="{active}"' not in s: return s
     i = s.index(f'data-nav="{active}"'); a = s.rindex('<a class="', 0, i)
     s = s[:a] + f'<a class="{ACTIVE}" aria-current="page" ' + s[a + len(f'<a class="{IDLE}" '):]
     j = s.index('<svg class="w-4 h-4 text-slate-400"', a)
@@ -66,8 +70,6 @@ def header(title, badge, sub):
 <p class="text-xs text-slate-400">{sub}</p>
 </div>
 <div class="flex items-center gap-2.5 flex-wrap">
-<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="summary.html">Overview</a>
-<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="app.html#dcc">Command Center</a>
 <button class="p-2 rounded-xl bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Switch light or dark theme" aria-label="Switch light or dark theme" type="button">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </button>

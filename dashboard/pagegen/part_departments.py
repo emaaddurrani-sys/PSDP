@@ -6,7 +6,7 @@ body = FILTERS + '\n' + panel('d6', 'Completion opportunities by department, sec
 <button type="button" class="fin-chip" data-g="division">Division</button><button type="button" class="fin-chip" data-g="district">District</button><button type="button" class="fin-chip" data-g="type">New vs ongoing</button>
 <select class="fin-sel" id="g-sort" style="width:240px"><option value="ready">Rank: schemes completable (existing allocation + minor)</option><option value="tf">Rank: throw-forward</option><option value="addl">Rank: additional funding required</option><option value="n">Rank: number of schemes</option><option value="util">Rank: FY 2025-26 spend ÷ allocation</option></select></div>
 <div class="fin-grid2 mb-4"><div><h3 class="fin-lab mb-2">Greatest completion opportunities</h3><div id="g-bars"></div><div class="fin-legend mt-2"><span><i style="background:#34D399"></i>Completable with existing allocation</span><span><i style="background:#38BDF8"></i>Need a minor top-up</span></div></div>
-<div><h3 class="fin-lab mb-2">Largest additional funding requirement</h3><div id="g-bars2"></div></div></div><div id="g-table"></div>''', '<button type="button" class="fin-btn pri" id="g-x">Excel</button>')
+<div><h3 class="fin-lab mb-2">Largest additional funding requirement</h3><div id="g-bars2"></div></div></div><div id="g-table"></div>''', '<a class="fin-btn" href="app.html#places">District map →</a><button type="button" class="fin-btn pri" id="g-x">Excel</button>')
 
 script = '''<script data-purpose="departments">
 (() => {

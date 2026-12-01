@@ -10,6 +10,7 @@ tokens = re.search(r"<style data-purpose=\"page-tokens\">.*?</style>", mk, re.S)
 
 SECTION = '''<!-- BEGIN: DecisionDashboard -->
 <link rel="stylesheet" href="src/tabs.css"><link rel="stylesheet" href="src/fin.css">
+<style data-purpose="no-repeats">/* the global filter bar below replaces the older search-and-filter block */ section[data-purpose="streamlined-filters"]{display:none !important}</style>
 ''' + tokens + '''
 <section class="fin-panel" id="filters" aria-label="Filters"></section>
 <section class="fin-panel" data-purpose="decision-kpis"><header><div><h2>Decision dashboard</h2><p>The figures senior management asks for first. Every card opens the scheme register behind it. PKR as selected; completion, duplicate and optimisation figures use the 2026-27 book.</p></div>

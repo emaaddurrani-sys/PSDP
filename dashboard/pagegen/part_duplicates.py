@@ -4,7 +4,7 @@ exec((HERE / 'fincommon.py').read_text(encoding='utf-8'))
 body = FILTERS + '\n' + panel('c4', 'Duplicate scheme dashboard', 'Candidate pairs from your duplicate-scheme workbook (Categories 1–4, PSDP 2026-27) and from the three-book history (Category 5). Matching is on scheme names only: the books give no location coordinates, so every pair is a candidate to verify. Click a card to filter the pairs below.',
     '<div id="c4-kpis"></div><div class="fin-grid2 mt-4"><div><h3 class="fin-lab mb-2">Potential financial exposure (kept apart from confirmed duplication)</h3><div id="c4-exp"></div></div><div><h3 class="fin-lab mb-2">Same PSDP ID across books (not duplicates unless unresolved)</h3><div id="c4-same"></div></div></div>') + '\n' + \
     panel('pairs', 'Candidate pairs', 'Scheme A = earlier Project ID, Scheme B = later. “How the names differ” marks the words only in A (red) and only in B (green): a different village, killi, union council, road end-point, school or facility usually means a separate scheme. Click a pair for the side-by-side comparison and to record its verification status.',
-          '<div class="fin-fy mb-3" id="cat-chips"></div><div id="pair-grid"></div>', '<button type="button" class="fin-btn pri" id="px">Excel (pairs + verification)</button>') + '\n' + \
+          '<div class="fin-fy mb-3" id="cat-chips"></div><div id="pair-grid"></div>', '<a class="fin-btn" href="app.html#repeats">Repeat patterns →</a><button type="button" class="fin-btn pri" id="px">Excel (pairs + verification)</button>') + '\n' + \
     '<section class="fin-panel" id="cmp" hidden></section>\n' + \
     panel('c1', 'Reconciliation with the workbook', 'How the workbook was imported and checked against the PSDP register.', '<div id="c1"></div>')
 

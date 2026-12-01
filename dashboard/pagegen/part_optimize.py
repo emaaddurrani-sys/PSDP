@@ -32,7 +32,7 @@ Both kinds are shown, each subject to its spending record. All amounts PKR milli
 <h3 class="fin-lab mt-5 mb-2">Throw-forward after this scenario (selected strategy)</h3><div id="d7-tf"></div>
 <p class="fin-warn mt-3"><b>Scenario, not actual.</b> An extra allocation reduces the actual throw-forward only after the money is released, spent and the expenditure verified. Actual and projected figures are shown separately on the Throw-Forward Analysis page.</p>
 <div class="flex flex-wrap items-center justify-between gap-2 mt-5 mb-2"><h3 class="fin-lab" id="d7-title">Recommended scheme list</h3><div class="flex gap-2"><button type="button" class="fin-btn pri" id="d7-x">Export for management review (Excel)</button></div></div>
-<div id="d7-reg"></div>''')
+<div id="d7-reg"></div>''', '<a class="fin-btn" href="app.html#recovery">Recovery & multi-year scenarios →</a>')
 
 script = '''<script src="src/d3.min.js"></script>
 <script data-purpose="optimisation">

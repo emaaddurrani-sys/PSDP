@@ -10,7 +10,8 @@ REG = [
      'Ongoing schemes whose PSDP ID year is more than five years before the selected book', "{ group: 'legacy' }", 'Legacy schemes'),
 ]
 for fname, nav, title, badge, sub, lock, xname in REG:
-    deeper = {'problematic-reg': '<a class="fin-btn" href="app.html#problems">Problem analysis →</a>', 'legacy-reg': '<a class="fin-btn" href="app.html#legacy">Legacy analysis →</a>'}.get(nav, '<a class="fin-btn" href="projects.html">Book explorer →</a>')
+    deeper = {'problematic-reg': '<a class="fin-btn" href="app.html#problems">Problem analysis →</a><a class="fin-btn" href="app.html#causes">Root causes →</a><a class="fin-btn" href="app.html#recovery">Recovery actions →</a>',
+              'legacy-reg': '<a class="fin-btn" href="app.html#legacy">Legacy analysis →</a><a class="fin-btn" href="app.html#funding">Continuous funding →</a>'}.get(nav, '<a class="fin-btn" href="projects.html">Book explorer (one year at a time) →</a>')
     body = FILTERS + '\n<div id="lockmsg"></div>\n<section id="kpis" aria-label="Key figures"></section>\n' + panel(
         'register', title + ' register',
         'One row per scheme and year. Approved cost, allocation and cumulative expenditure are as printed in each year’s PSDP book; throw-forward is the remaining financial liability (approved cost − cumulative expenditure); additional funding is what the year’s allocation leaves uncovered. Use “Columns” for annual expenditure, releases, surplus, completion potential and data checks.',
