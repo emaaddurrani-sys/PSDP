@@ -290,24 +290,13 @@
 <!-- END: TopHeaderBar -->
 <main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">
 <section class="fin-panel" id="filters" aria-label="Filters"></section>
-<section class="fin-panel" id="thresholds" data-purpose="thresholds">
-<header><div><h2>Assumptions</h2><p>Thresholds for the completion classes. They change every figure on this page and are kept in this browser.</p></div><div class="flex items-center gap-2 flex-wrap"><details class="fin-note"><summary class="cursor-pointer">How it is calculated</summary><div class="mt-2" style="max-width:820px"><div class="fin-note space-y-1.5">
+<section class="fin-panel" id="a2" data-purpose="a2">
+<header><div><h2>FY 2026–2027 Completion Potential</h2><p>Every scheme in the 2026-27 book, classified by what it would take to finish financially by 30 June 2027 and whether its spending record supports it. Click a card for its scheme register.</p></div><div class="flex items-center gap-2 flex-wrap"><a class="fin-btn" href="app.html#completion">Age & multi-year forecast →</a></div></header>
+<details class="fin-note mb-4"><summary class="cursor-pointer" style="color:var(--px-accent)">How it is calculated</summary><div class="mt-2" style="max-width:900px"><div class="fin-note space-y-1.5">
 <p><b>Remaining financial requirement</b> = latest approved cost − cumulative expenditure to 30 June 2026 (both from the 2026-27 book).</p>
 <p><b>Additional allocation required</b> = max(0, remaining requirement − available unspent allocation). The available allocation is the full 2026-27 allocation: the 2026-27 book’s cumulative expenditure stops at 30 June 2026, so no 2026-27 spending is deducted from it and none is counted twice.</p>
 <p><b>Execution evidence.</b> The books print no physical progress, procurement status or remaining scope. The only execution evidence is actual spending: the rise in cumulative expenditure for the same scheme in FY 2024-25 and FY 2025-26. A scheme that is financially feasible is marked <i>physical completion uncertain</i> when it spent nothing in FY 2025-26, when finishing needs more than the set multiple of its best year of spending, when it is a large new scheme with no spending history, or when it is in the Red risk class. Full funding is never taken as proof of completion.</p>
-<p><b>Officially scheduled</b> means the 2026-27 book’s own financial target (expenditure + allocation ÷ cost) reaches 100%. The books print no completion dates.</p></div></div></details></div></header>
-<div class="grid gap-3" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
-<label><span class="fin-lab">Minor top-up: up to</span><input class="fin-sel" type="number" min="1" max="100" step="1" data-t="minorPct" data-k100> <span class="fin-note">% of approved cost</span></label>
-<label><span class="fin-lab">Moderate top-up: up to</span><input class="fin-sel" type="number" min="1" max="100" step="1" data-t="modPct" data-k100> <span class="fin-note">% of approved cost</span></label>
-<label><span class="fin-lab">Substantial: up to</span><input class="fin-sel" type="number" min="1" max="100" step="1" data-t="substPct" data-k100> <span class="fin-note">% (above = unlikely)</span></label>
-<label><span class="fin-lab">Execution concern if need exceeds</span><input class="fin-sel" type="number" min="1" max="10" step="0.1" data-t="capFactor"> <span class="fin-note">× best year of actual spending</span></label>
-<label><span class="fin-lab">New scheme with no history from</span><input class="fin-sel" type="number" min="1" step="10" data-t="newLargeM"> <span class="fin-note">PKR M approved cost</span></label>
-<div class="flex items-end gap-2"><button type="button" class="fin-btn pri" id="t-apply">Apply thresholds</button><button type="button" class="fin-btn" id="t-reset">Defaults</button></div>
-</div>
-</section>
-<section class="fin-panel" id="a2" data-purpose="a2">
-<header><div><h2>FY 2026–2027 Completion Potential</h2><p>Every scheme in the 2026-27 book, classified by what it would take to finish financially by 30 June 2027 and whether its spending record supports it. Click a card for its scheme register.</p></div><div class="flex items-center gap-2 flex-wrap"><a class="fin-btn" href="app.html#completion">Age & multi-year forecast →</a></div></header>
-<div id="a2-cards"></div><div class="fin-grid2 mt-4"><div><h3 class="fin-lab mb-2">Additional funding required by class</h3><div id="a2-bars"></div></div><div id="a2-table"></div></div>
+<p><b>Officially scheduled</b> means the 2026-27 book’s own financial target (expenditure + allocation ÷ cost) reaches 100%. The books print no completion dates.</p></div><p class="mt-1.5"><b>Thresholds:</b> minor top-up up to 10% of approved cost, moderate up to 25%, substantial up to 50% (above = unlikely); execution concern when finishing needs more than 1.5× the best year of actual spending, or for a new scheme of PKR 100 M or more with no spending history.</p></div></details><div id="a2-cards"></div><div class="fin-grid2 mt-4"><div><h3 class="fin-lab mb-2">Additional funding required by class</h3><div id="a2-bars"></div></div><div id="a2-table"></div></div>
 </section>
 <section class="fin-panel" id="a3" data-purpose="a3">
 <header><div><h2>Expected completion in FY 2026–27</h2><p>Schemes genuinely expected to finish: fully funded by their 2026-27 allocation and with no execution concern in the books. The five groups below overlap by design; each answers a different question.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
@@ -333,15 +322,8 @@
 <script data-purpose="completion">
 (() => {
   const { $, f0, f1, money, pct } = FUI;
-  const T0 = { ...FIN.T };
-  try { const s = JSON.parse(localStorage.getItem('psdp-thresholds') || 'null'); if (s) Object.assign(FIN.T, s); FIN.clearCache(); } catch (e) { /* ignore */ }
   FUI.filterBar($('#filters'), { fixedFy: 'This module analyses the 2026-27 book (expenditure to 30 Jun 2026, allocation 2026-27).' });
-  const showT = () => document.querySelectorAll('[data-t]').forEach((i) => { const v = FIN.T[i.dataset.t]; i.value = i.hasAttribute('data-k100') ? Math.round(v * 100) : v; });
-  $('#t-apply').onclick = () => { document.querySelectorAll('[data-t]').forEach((i) => { const v = parseFloat(i.value); if (isFinite(v) && v > 0) FIN.T[i.dataset.t] = i.hasAttribute('data-k100') ? v / 100 : v; });
-    if (FIN.T.modPct < FIN.T.minorPct) FIN.T.modPct = FIN.T.minorPct; if (FIN.T.substPct < FIN.T.modPct) FIN.T.substPct = FIN.T.modPct;
-    try { localStorage.setItem('psdp-thresholds', JSON.stringify(FIN.T)); } catch (e) { /* ignore */ } FIN.clearCache(); showT(); draw(); };
-  $('#t-reset').onclick = () => { Object.assign(FIN.T, T0); try { localStorage.removeItem('psdp-thresholds'); } catch (e) { /* ignore */ } FIN.clearCache(); showT(); draw(); };
-  showT();
+  try { localStorage.removeItem('psdp-thresholds'); } catch (e) { /* ignore */ } // standard thresholds only
   const reg = (t, list, sub, o) => () => FUI.openRegister(t, sub || '', list, { show: ['clsL'], extra: EXTRA, sort: ['addl', 'asc'], ...(o || {}) });
   const EXTRA = [
     { k: 'exec', title: 'Execution evidence (books)', text: true, w: 240, get: (v) => (v.execNote && v.execNote.length ? v.execNote.join('; ') : 'No concern in the books') },
