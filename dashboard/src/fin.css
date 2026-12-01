@@ -189,3 +189,17 @@ html.light .fin-diff ins{color:#15803D} html.light .fin-diff del{color:#BE123C}
 .fin-fnote{margin-top:8px}
 @media (max-width: 860px){ .fin-fbar .fin-fy{width:100%} .fin-fsearch{flex-basis:100%} .fin-fgrid{grid-template-columns:1fr 1fr} }
 .fin-ftoggle b[hidden]{display:none}
+
+/* Clickable matrix (legacy schemes) */
+table.fin-mx{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px}
+table.fin-mx th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-fg-muted);font-weight:700;padding:6px 8px;text-align:center;vertical-align:bottom;line-height:1.3}
+table.fin-mx tbody th.c0{vertical-align:middle}
+table.fin-mx th.c0{text-align:left;color:var(--color-fg);text-transform:none;letter-spacing:0;font-size:12.5px;white-space:nowrap;min-width:120px}
+table.fin-mx td{border-radius:9px;padding:8px 6px;text-align:center;cursor:pointer;color:var(--color-fg);transition:transform .12s,box-shadow .12s;min-width:84px}
+table.fin-mx td b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+table.fin-mx td span{display:block;font-size:10.5px;opacity:.85;margin-top:1px;white-space:nowrap}
+table.fin-mx td:not(.z):hover{transform:scale(1.04);box-shadow:0 0 0 2px var(--px-accent)}
+table.fin-mx td.z{background:color-mix(in srgb,var(--color-fg) 3%,transparent);color:var(--color-fg-muted);cursor:default}
+table.fin-mx td.tot{background:color-mix(in srgb,var(--color-fg) 7%,var(--color-panel));font-weight:600}
+table.fin-mx th.tot{color:var(--color-fg)}
+table.fin-mx tr.tot th{color:var(--color-fg)}

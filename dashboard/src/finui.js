@@ -244,6 +244,26 @@ window.FUI = (() => {
     box.onclick = (e) => { const g = e.target.closest('[data-go]'); if (g) items[Number(g.dataset.go)].go(); };
   };
 
+  // ---- Clickable matrix (heat grid): rows × columns of schemes. o: { rows:[{k,label,fn}], cols:[{k,label,fn}], metric:'n'|'tf'|'addl'|'cost', title(r,c), onCell(list, r, c) }
+  const matrix = (box, vs, o) => {
+    o = { ...o, cols: o.cols.filter((c) => vs.some(c.fn)) }; // no empty columns
+    const val = (l) => (o.metric === 'n' ? l.length : FIN.sum(l, o.metric));
+    const fmtV = (x) => (o.metric === 'n' ? f0(x) : money(x, { bare: true }));
+    const nS = (n) => `${f0(n)} scheme${n === 1 ? '' : 's'}`;
+    const cells = o.rows.map((r) => o.cols.map((c) => vs.filter((v) => r.fn(v) && c.fn(v))));
+    const rowL = o.rows.map((r) => vs.filter(r.fn)), colL = o.cols.map((c) => vs.filter(c.fn));
+    const mx = Math.max(1e-9, ...cells.flat().map(val));
+    const tone = (x) => { const a = Math.sqrt(x / mx); return `background:color-mix(in srgb, var(--px-accent) ${Math.round(6 + a * 62)}%, var(--color-panel));${a > .55 ? 'color:#fff' : ''}`; };
+    const sub = (l) => (o.metric === 'n' ? money(FIN.sum(l, 'tf')) : nS(l.length));
+    box.innerHTML = `<div class="fin-scroll" style="max-height:none"><table class="fin-mx"><thead><tr><th class="c0">${esc(o.corner || '')}${o.metric === 'n' ? '' : `<br><span style="color:var(--px-accent)">Values in ${esc(unitLabel())}</span>`}</th>${o.cols.map((c) => `<th>${esc(c.label)}</th>`).join('')}<th class="tot">Total</th></tr></thead><tbody>
+      ${o.rows.map((r, i) => `<tr><th class="c0">${esc(r.label)}</th>${o.cols.map((c, j) => { const l = cells[i][j]; return l.length ? `<td data-i="${i}" data-j="${j}" style="${tone(val(l))}" title="${esc(r.label)} · ${esc(c.label)}: ${nS(l.length)}, remaining ${money(FIN.sum(l, 'tf'))}"><b>${fmtV(val(l))}</b><span>${sub(l)}</span></td>` : '<td class="z">–</td>'; }).join('')}
+        <td class="tot" data-i="${i}" data-j="-1"><b>${fmtV(val(rowL[i]))}</b><span>${sub(rowL[i])}</span></td></tr>`).join('')}
+      <tr class="tot"><th class="c0">Total</th>${o.cols.map((c, j) => `<td class="tot" data-i="-1" data-j="${j}"><b>${fmtV(val(colL[j]))}</b><span>${sub(colL[j])}</span></td>`).join('')}<td class="tot" data-i="-1" data-j="-1"><b>${fmtV(val(vs))}</b><span>${sub(vs)}</span></td></tr>
+      </tbody></table></div>`;
+    box.onclick = (e) => { const td = e.target.closest('td[data-i]'); if (!td) return; const i = +td.dataset.i, j = +td.dataset.j;
+      const l = i < 0 && j < 0 ? vs : i < 0 ? colL[j] : j < 0 ? rowL[i] : cells[i][j]; if (l.length) o.onCell(l, i < 0 ? null : o.rows[i], j < 0 ? null : o.cols[j]); };
+  };
+
   // Small summary table: cols [{t, k|get, n:true, fmt}], rows; rows may have go()
   const stat = (box, cols, rows, o = {}) => {
     const cell = (c, r) => { const v = c.get ? c.get(r) : r[c.k]; return c.fmt ? c.fmt(v, r) : v == null ? '—' : typeof v === 'number' ? f1(v) : esc(v); };
@@ -266,5 +286,5 @@ window.FUI = (() => {
     XLSX.writeFile(wb, name); return true;
   };
 
-  return { $, esc, f0, f1, f2, pct, money, unitLabel, unitSwitch, onUnit, get unit() { return unit; }, filterBar, kpis, table, openRegister, hbars, stat, pill, statusTone, csv, xlsx, COLS };
+  return { $, esc, f0, f1, f2, pct, money, matrix, unitLabel, unitSwitch, onUnit, get unit() { return unit; }, filterBar, kpis, table, openRegister, hbars, stat, pill, statusTone, csv, xlsx, COLS };
 })();
