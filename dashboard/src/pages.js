@@ -97,7 +97,8 @@ window.PP = (() => {
       r.addEventListener('mousemove', (ev) => tip.show(ev, `<b>${esc(s.label)}</b><br>${esc(s.tip || '')}`)); r.addEventListener('mouseleave', tip.hide);
       svg.appendChild(r);
       if (i < bars.length - 1) svg.appendChild(el('line', { x1: x + bw, x2: x + step, y1: y(s.b), y2: y(s.b), class: 'pp-link' }));
-      const val = s.kind === 'up' ? '+' + f1(s.v) : s.kind === 'down' ? '−' + f1(Math.abs(s.v)) : f1(s.v);
+      const vf = o.fmt || f1; // value format (defaults to one decimal)
+      const val = s.kind === 'up' ? '+' + vf(s.v) : s.kind === 'down' ? '−' + vf(Math.abs(s.v)) : vf(s.v);
       svg.appendChild(el('text', { x: x + bw / 2, y: y1 - 6, 'text-anchor': 'middle', class: 'pp-val' }, val));
       const words = s.label.split(' '); const l1 = []; const l2 = [];
       words.forEach((w) => { (l1.join(' ').length + w.length < 15 && !l2.length ? l1 : l2).push(w); });

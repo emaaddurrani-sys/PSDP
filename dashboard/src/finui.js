@@ -11,7 +11,8 @@ window.FUI = (() => {
   const pct = (x, d = 1) => (x == null || !isFinite(x) ? '—' : (x * 100).toFixed(d) + '%');
 
   // ---- PKR million / billion switch for summary figures (tables always show PKR million)
-  let unit = 'M'; try { unit = localStorage.getItem('psdp-unit') === 'B' ? 'B' : 'M'; } catch (e) { /* ignore */ }
+  // PKR million is the standard unit: every page opens in millions; the switch to billions lasts for that page only
+  let unit = 'M'; try { localStorage.removeItem('psdp-unit'); } catch (e) { /* ignore */ }
   const unitSubs = new Set();
   const money = (m, o = {}) => (m == null ? '—' : unit === 'B' ? f2(m / 1000) + (o.bare ? '' : ' Bn') : f1(m) + (o.bare ? '' : ' M'));
   const unitLabel = () => (unit === 'B' ? 'PKR Bn' : 'PKR M');
@@ -19,7 +20,7 @@ window.FUI = (() => {
     box.innerHTML = `<div class="fin-fy" role="group" aria-label="Units"><span class="fin-lab" style="margin:0 4px 0 0">Units</span>
       <button type="button" class="fin-chip" data-u="M">PKR million</button><button type="button" class="fin-chip" data-u="B">PKR billion</button></div>`;
     const mark = () => box.querySelectorAll('[data-u]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.u === unit)));
-    box.addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (!b) return; unit = b.dataset.u; try { localStorage.setItem('psdp-unit', unit); } catch (er) { /* ignore */ } mark(); unitSubs.forEach((fn) => fn(unit)); });
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (!b) return; unit = b.dataset.u; mark(); unitSubs.forEach((fn) => fn(unit)); });
     mark();
   };
   const onUnit = (fn) => unitSubs.add(fn);

@@ -10,7 +10,7 @@ METHOD = '''<div class="grid gap-3" style="grid-template-columns:repeat(auto-fit
 
 body = FILTERS + '\n' + panel('e3', 'Final provincial throw-forward', 'Headline liabilities for the filtered portfolio. Actual figures and projections are kept apart; scenario figures come from the Budget Optimisation simulator. Click a card for its schemes.',
     '<div id="e3-kpis"></div>') + '\n' + \
-    panel('e3w', 'From opening to projected closing throw-forward', 'How the liability moved from the 2025-26 opening to the 2026-27 opening, then to the projected position on 30 June 2027 (PKR million). Hover a bar for its definition.',
+    panel('e3w', 'From opening to projected closing throw-forward', 'How the liability moved from the 2025-26 opening to the 2026-27 opening, then to the projected position on 30 June 2027. Hover a bar for its definition.',
           '<div id="e3-wf"></div><p class="fin-note mt-2" id="e3-wf-note"></p>') + '\n' + \
     panel('e1', 'Historical throw-forward by PSDP year', 'Year-wise position for every available book. Each year counts the schemes in that book once.',
           '<div id="e1-table"></div>', '<button type="button" class="fin-btn" id="e1-x">Excel</button>') + '\n' + \
@@ -54,8 +54,9 @@ script = '''<script data-purpose="throw-forward">
     // waterfall
     const B = FIN.bridge(f); const steps = B.steps.slice();
     if (S) steps.push({ label: 'Optimisation scenario', v: -S.used, kind: 'down', tip: `Scenario only: ${sc.label}` }, { label: 'After scenario', v: S.tfAfter, kind: 'end', tip: 'Scenario, not actual' });
-    PP.waterfall($('#e3-wf'), steps.map((s) => ({ ...s, v: s.v / 1000, tip: `${s.tip || ''} · PKR ${f1(s.v)} M` })), { h: 300, aria: 'Throw-forward bridge, PKR billion' });
-    $('#e3-wf-note').innerHTML = `PKR billion. ${f0(B.counts.carried)} schemes carried from 2025-26, ${f0(B.counts.left)} left, ${f0(B.counts.newN)} new and ${f0(B.counts.reent)} re-entered or moved in. ` +
+    const inB = FUI.unit === 'B';
+    PP.waterfall($('#e3-wf'), steps.map((s) => ({ ...s, v: inB ? s.v / 1000 : s.v, tip: `${s.tip || ''} · PKR ${f1(s.v)} M` })), { h: 300, aria: 'Throw-forward bridge, ' + (inB ? 'PKR billion' : 'PKR million'), fmt: inB ? f1 : f0 });
+    $('#e3-wf-note').innerHTML = `${inB ? 'PKR billion' : 'PKR million'}. ${f0(B.counts.carried)} schemes carried from 2025-26, ${f0(B.counts.left)} left, ${f0(B.counts.newN)} new and ${f0(B.counts.reent)} re-entered or moved in. ` +
       (Math.abs(B.resid) > 0.5 ? `Other adjustments of PKR ${f1(B.resid)} M (restated expenditure, reused IDs) are shown as their own bar.` : 'The bridge closes exactly; no balancing figure was needed.') + ' Bars after “Opening 2026-27” are estimates.';
     // E1
     const Y = FIN.tfYears(f);
