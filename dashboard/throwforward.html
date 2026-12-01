@@ -299,7 +299,7 @@
 <div id="e3-wf"></div><p class="fin-note mt-2" id="e3-wf-note"></p>
 </section>
 <section class="fin-panel" id="e1" data-purpose="e1">
-<header><div><h2>Historical throw-forward by PSDP year</h2><p>Year-wise position for every available book. Each year counts the schemes in that book once.</p></div><div class="flex items-center gap-2 flex-wrap"><button type="button" class="fin-btn" id="e1-x">Excel</button></div></header>
+<header><div><h2>Historical throw-forward by PSDP year</h2><p>Year-wise position for every available book, read down each column. Each year counts the schemes in that book once.</p></div><div class="flex items-center gap-2 flex-wrap"><button type="button" class="fin-btn" id="e1-x">Excel</button></div></header>
 <div id="e1-table"></div>
 </section>
 <section class="fin-panel" id="e2" data-purpose="e2">
@@ -368,15 +368,33 @@
       (Math.abs(B.resid) > 0.5 ? `Other adjustments of PKR ${f1(B.resid)} M (restated expenditure, reused IDs) are shown as their own bar.` : 'The bridge closes exactly; no balancing figure was needed.') + ' Bars after “Opening 2026-27” are estimates.';
     // E1
     const Y = FIN.tfYears(f);
-    FUI.stat($('#e1-table'), [
-      { t: 'Financial year', k: 'fy' }, { t: 'Unique schemes', k: 'n', n: true, fmt: f0 }, { t: 'New', k: 'newN', n: true, fmt: f0 }, { t: 'Approved cost', k: 'cost', n: true },
-      { t: 'Cumulative exp. at opening', k: 'exp', n: true }, { t: 'Opening throw-forward', k: 'opening', n: true }, { t: 'Annual allocation', k: 'alloc', n: true },
-      { t: 'Actual releases', k: 'releases', n: true, fmt: () => '<span class="fin-note">not reported</span>' },
-      { t: 'Actual annual expenditure', k: 'annual', n: true, fmt: (v, r) => (r.b === '2627' ? '<span class="fin-note">not yet reported</span>' : `${f1(v)}<br><span class="fin-note">${f0(r.annualN)} schemes</span>`), tip: 'Rise in cumulative expenditure of schemes also in the next book' },
-      { t: 'Revised approved costs', k: 'revised', n: true, fmt: (v) => (v == null ? '—' : (v >= 0 ? '+' : '') + f1(v)), tip: 'Net change in approved cost of schemes carried from the previous book' },
-      { t: 'Closing throw-forward (actual)', k: 'closingCarried', n: true, fmt: (v, r) => (v == null ? '<span class="fin-note">year not closed</span>' : `${f1(v)}<br><span class="fin-note">${f0(r.closingN)} carried schemes; ${f0(r.leftN)} left</span>`), tip: 'Next book’s opening liability for the schemes carried forward; schemes that left have no reported closing figure' },
-      { t: 'Projected closing (allocation-based)', k: 'projected', n: true, tip: 'max(0, opening − allocation) per scheme: estimate assuming full use' }
-    ], Y, { h: 300 });
+    // Years across, measures down: fits the panel without sideways scrolling
+    const M = (v) => (v == null ? '—' : money(v, { bare: true }));
+    const chg = (a, b) => (a == null || b == null || !a ? '' : `${b >= a ? '+' : ''}${((b - a) / a * 100).toFixed(1)}%`);
+    const NA = (t) => `<span class="fin-note">${t}</span>`;
+    const ROWS = [
+      { g: 'Portfolio' },
+      { t: 'Schemes in the book', d: 'each counted once', get: (r) => r.n, fmt: f0, ch: true },
+      { t: 'of which new', d: 'PSDP ID of that year', get: (r) => r.newN, fmt: f0, ch: true },
+      { t: 'Approved cost', get: (r) => r.cost, fmt: M, ch: true },
+      { g: 'Opening position (1 July)' },
+      { t: 'Cumulative expenditure at opening', d: 'to 30 June before the year', get: (r) => r.exp, fmt: M, ch: true },
+      { t: 'Opening throw-forward', d: 'approved cost − expenditure', get: (r) => r.opening, fmt: M, ch: true, strong: true },
+      { g: 'During the year' },
+      { t: 'Annual allocation', d: 'original', get: (r) => r.alloc, fmt: M, ch: true },
+      { t: 'Actual releases', d: 'not printed in the books', cell: () => NA('not reported') },
+      { t: 'Actual expenditure in the year', d: 'rise in cumulative expenditure, schemes in the next book', cell: (r) => (r.b === '2627' ? NA('not yet reported') : `${M(r.annual)}<span class="fin-note block">${f0(r.annualN)} schemes</span>`) },
+      { t: 'Net cost revisions', d: 'carried schemes, vs previous book', cell: (r) => (r.revised == null ? NA('no earlier book') : (r.revised >= 0 ? '+' : '') + M(r.revised)) },
+      { g: 'Closing position (30 June)' },
+      { t: 'Closing throw-forward, actual', d: 'schemes carried to the next book', cell: (r) => (r.closingCarried == null ? NA('year not closed') : `${M(r.closingCarried)}<span class="fin-note block">${f0(r.closingN)} carried · ${f0(r.leftN)} left</span>`) },
+      { t: 'Projected closing throw-forward', d: 'estimate: allocations fully used', get: (r) => r.projected, fmt: M, ch: true, strong: true },
+      { t: 'Throw-forward ÷ allocation', d: 'years of funding already committed', get: (r) => (r.alloc ? r.opening / r.alloc : null), fmt: (v) => (v == null ? '—' : f1(v) + ' yrs'), ch: true }
+    ];
+    const ncol = Y.length + 2;
+    $('#e1-table').innerHTML = `<div class="fin-scroll" style="max-height:none"><table class="fin-st"><thead><tr><th style="width:34%">${esc(FUI.unitLabel())} unless stated</th>${Y.map((r) => `<th class="n">${esc(r.fy)}</th>`).join('')}<th class="n" title="${esc(Y[0].fy)} to ${esc(Y[Y.length - 1].fy)}">Change over the period</th></tr></thead><tbody>
+      ${ROWS.map((x) => x.g ? `<tr><td colspan="${ncol}" style="padding-top:12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--px-accent);font-weight:700">${esc(x.g)}</td></tr>`
+        : `<tr><td><span style="${x.strong ? 'font-weight:700' : ''}">${esc(x.t)}</span>${x.d ? `<span class="fin-note block">${esc(x.d)}</span>` : ''}</td>${Y.map((r) => `<td class="n" style="${x.strong ? 'font-weight:700' : ''}">${x.cell ? x.cell(r) : x.fmt(x.get(r))}</td>`).join('')}<td class="n fin-note">${x.ch ? chg(x.get(Y[0]), x.get(Y[Y.length - 1])) : ''}</td></tr>`).join('')}
+      </tbody></table></div>`;
     $('#e1-x').onclick = () => { const H = ['Financial year', 'Unique schemes', 'New schemes', 'Approved cost', 'Cumulative expenditure at opening', 'Opening throw-forward', 'Annual allocation', 'Actual releases', 'Actual annual expenditure', 'Schemes with actual expenditure', 'Revised approved costs (net)', 'Closing throw-forward (carried schemes, actual)', 'Carried schemes', 'Schemes that left', 'Projected closing (allocation-based)', 'Book printed throw-forward'];
       const R = Y.map((r) => [r.fy, r.n, r.newN, r.cost, r.exp, r.opening, r.alloc, 'Not reported', r.b === '2627' ? 'Not yet reported' : r.annual, r.annualN, r.revised, r.closingCarried, r.closingN, r.leftN, r.projected, r.printedTf]);
       if (!FUI.xlsx('PSDP_throw_forward_history.xlsx', [{ name: 'Throw-forward history', header: H, rows: R }])) FUI.csv('PSDP_throw_forward_history.csv', H, R); };
