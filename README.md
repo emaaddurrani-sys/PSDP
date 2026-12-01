@@ -17,6 +17,8 @@ This package is the code and data as published on 29 November 2026, upgraded in 
 | `scheme.html?id=…` | Individual Scheme Intelligence: full history and profile of one scheme |
 | `validation.html` | Data validation and reconciliation report (live) |
 
+**PSDP Pulse app** (`pulse.html`): an installable app (phones and computers) with Home, Schemes, Complete, Budget and Insights. It uses the same engine (`src/fin.js`), so its figures match the dashboard. Files: `src/pulse.js`, `src/pulse.css`, `manifest.json`, `sw.js` (offline), `icons/`. Install from the browser: Android/desktop Chrome or Edge → Install app; iPhone Safari → Share → Add to Home Screen. After changing data, raise `VERSION` in `sw.js` so installed apps fetch the update.
+
 Shared code: `src/fin.js` (every formula), `src/finui.js` (filters, KPI cards, standard table, charts), `src/finchecks.js` (validation checks), `src/fin.css`, `src/xlsx.full.min.js` (SheetJS 0.18.5, Apache-2.0, for Excel export).
 Method: `docs/METHODOLOGY.md`. Reports: `docs/DATA_VALIDATION_REPORT.md`, `docs/DUPLICATE_RECONCILIATION_REPORT.md`. Screenshots: `docs/screenshots/`.
 
