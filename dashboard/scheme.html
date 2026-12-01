@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Individual Scheme Intelligence · PSDP Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070a16',
+              900: '#0d1326',
+              850: '#121a35',
+              800: '#172242',
+              750: '#1d2a52',
+              700: '#263666',
+              600: '#384d87',
+            },
+            accent: {
+              orange: '#f97316',
+              amber: '#f59e0b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="scrollbar-and-base">
+    body {
+      background-color: #070a16;
+      color: #e2e8f0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d2a52;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b3d75;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 38, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-briefing {
+      background: radial-gradient(130% 120% at 85% 15%, rgba(249, 115, 22, 0.14) 0%, rgba(30, 42, 82, 0.35) 50%, rgba(10, 14, 30, 0.95) 100%),
+                  linear-gradient(180deg, #111831 0%, #0c1224 100%);
+    }
+  </style>
+<script data-purpose="theme-init">
+  // Apply the saved theme before the page paints (dark is the default)
+  (function () { var t = 'dark'; try { t = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
+    document.documentElement.classList.toggle('dark', t !== 'light'); document.documentElement.classList.toggle('light', t === 'light'); })();
+</script>
+<style data-purpose="light-theme">
+    /* Light theme, matching the dashboard's: white panels, soft grey page, slate text, orange accent */
+    html.light { color-scheme: light; }
+    html.light body { background-color: #F7F9FC !important; color: #1E293B; }
+    html.light ::-webkit-scrollbar-track { background: #F7F9FC; }
+    html.light ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+    html.light ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    html.light .glass-panel { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 6px 20px rgb(15 23 42 / .06); }
+    html.light .hero-briefing { background: radial-gradient(130% 120% at 85% 15%, rgba(234, 106, 42, .10) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%); }
+    /* surfaces */
+    html.light [class~="bg-navy-900"], html.light [class~="bg-navy-900/80"], html.light [class~="bg-navy-900/90"], html.light [class~="bg-navy-950/90"] { background-color: #FFFFFF; }
+    html.light [class~="bg-navy-950/40"], html.light [class~="bg-navy-950/60"], html.light [class~="bg-navy-950/70"] { background-color: #F8FAFC; }
+    html.light [class~="bg-navy-950"] { background-color: #E9EEF5; }
+    html.light [class~="bg-navy-850"] { background-color: #F1F5F9; }
+    html.light [class~="bg-navy-800"] { background-color: #E9EEF5; }
+    html.light [class~="hover:bg-navy-800"]:hover { background-color: #EEF2F7; }
+    html.light [class~="from-navy-900"] { background-image: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%); }
+    html.light [class~="bg-slate-600"] { background-color: #94A3B8; }
+    html.light [class~="bg-blue-600/30"] { background-color: rgb(59 111 224 / .12); }
+    /* lines */
+    html.light [class*="border-navy-7"], html.light [class*="border-navy-8"] { border-color: #E6EAF1; }
+    html.light [class~="border-navy-700"] { border-color: #D9DFE9; }
+    html.light [class~="hover:border-navy-600"]:hover { border-color: #CBD5E1; }
+    /* text */
+    html.light [class~="text-white"]:not([class*="from-orange"]) { color: #0F172A; }
+    html.light [class~="text-slate-200"] { color: #1E293B; }
+    html.light [class~="text-slate-300"] { color: #334155; }
+    html.light [class~="text-slate-400"] { color: #64748B; }
+    html.light [class~="hover:text-white"]:hover { color: #0F172A; }
+    html.light [class~="text-amber-200"], html.light [class~="text-amber-300"], html.light [class~="text-amber-400"], html.light [class~="hover:text-amber-200"]:hover, html.light [class~="hover:text-amber-300"]:hover { color: #B45309; }
+    html.light [class~="text-orange-300"], html.light [class~="text-orange-400"], html.light [class~="hover:text-orange-300"]:hover { color: #C2410C; }
+    html.light [class~="text-sky-300"], html.light [class~="text-sky-400"] { color: #0369A1; }
+    html.light [class~="text-rose-300"], html.light [class~="text-rose-400"] { color: #BE123C; }
+    html.light [class~="text-purple-300"], html.light [class~="text-purple-400"] { color: #7E22CE; }
+    html.light [class~="text-indigo-300"] { color: #4338CA; }
+    html.light [class~="text-emerald-400"] { color: #047857; }
+    html.light [class~="text-blue-200"], html.light [class~="text-blue-400"] { color: #1D4ED8; }
+    html.light [class~="text-yellow-300"] { color: #A16207; }
+    html.light .group:hover [class*="group-hover:text-"] { color: #C2410C; }
+    html.light input::placeholder { color: #94A3B8; }
+  </style>
+<link rel="stylesheet" href="src/tabs.css">
+<link rel="stylesheet" href="src/fin.css">
+<style data-purpose="page-tokens">
+    /* Colours for the table grids and charts, matching the page theme */
+    :root { --color-bg:#070A16; --color-panel:#0D1326; --color-fg:#E2E8F0; --color-fg-muted:#94A3B8; --color-border-line:#1D2A52;
+      --px-accent:#F97316; --cds-font-size-caption:12px; --cds-font-weight-medium:500;
+      --pp-up:#F97316; --pp-down:#22C55E; --pp-total:#38BDF8; --pp-gob:#38BDF8; --pp-fpa:#64748B; --pp-new:#F59E0B; --pp-ong:#3B82F6; --pp-tf:#F59E0B; }
+    html.light { --color-bg:#F7F9FC; --color-panel:#FFFFFF; --color-fg:#0F172A; --color-fg-muted:#64748B; --color-border-line:#E6EAF1; --px-accent:#EA6A2A;
+      --pp-up:#EA580C; --pp-down:#16A34A; --pp-total:#0284C7; --pp-gob:#0284C7; --pp-fpa:#94A3B8; --pp-new:#D97706; --pp-ong:#2563EB; --pp-tf:#D97706; }
+    .pp-val { font-size:11px; font-weight:700; fill:var(--color-fg); }
+    .pp-lab { font-size:11px; font-weight:600; fill:var(--color-fg-muted); }
+    .pp-note { font-size:10px; fill:var(--color-fg-muted); }
+    .pp-link { stroke:var(--color-fg-muted); stroke-dasharray:3 3; stroke-width:1; opacity:.6; }
+    .pp-bar { transition:opacity .15s; } .pp-bar:hover { opacity:.8; }
+    .pp-tip { position:absolute; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s; max-width:220px; padding:7px 10px; border-radius:10px;
+      background:var(--color-panel); border:1px solid var(--color-border-line); color:var(--color-fg); font-size:12px; line-height:1.4; box-shadow:0 10px 24px -10px rgb(0 0 0 / .5); }
+    .pp-card { cursor:pointer; text-align:left; }
+    .pp-card[aria-pressed="true"] { outline:2px solid var(--px-accent); outline-offset:2px; }
+    .pp-seg button[aria-pressed="true"] { background:linear-gradient(90deg, rgb(249 115 22 / .22), rgb(245 158 11 / .12)); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-seg button[aria-pressed="true"] { color:#B45309; }
+    .pp-tab[aria-selected="true"] { background:rgb(249 115 22 / .16); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-tab[aria-selected="true"] { color:#B45309; }
+    .pp-bar-cell { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+    .pp-bar-cell i { display:inline-block; width:46px; height:6px; border-radius:4px; background:var(--color-border-line); overflow:hidden; }
+    .pp-bar-cell i b { display:block; height:100%; border-radius:4px; }
+    .pp-pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .pp-r-Red { background:rgb(239 68 68 / .16); color:#FCA5A5; border:1px solid rgb(239 68 68 / .4); }
+    .pp-r-Orange { background:rgb(249 115 22 / .16); color:#FDBA74; border:1px solid rgb(249 115 22 / .4); }
+    .pp-r-Yellow { background:rgb(234 179 8 / .16); color:#FDE047; border:1px solid rgb(234 179 8 / .4); }
+    .pp-r-Green { background:rgb(34 197 94 / .16); color:#86EFAC; border:1px solid rgb(34 197 94 / .4); }
+    .pp-r-Grey { background:rgb(148 163 184 / .16); color:#CBD5E1; border:1px solid rgb(148 163 184 / .4); }
+    html.light .pp-r-Red { color:#B91C1C; } html.light .pp-r-Orange { color:#C2410C; } html.light .pp-r-Yellow { color:#A16207; }
+    html.light .pp-r-Green { color:#15803D; } html.light .pp-r-Grey { color:#475569; }
+    select.pp-f { appearance:auto; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 shrink-0 bg-navy-900 border-r border-navy-750/70 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40" data-purpose="persistent-navigation" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="p-5 flex items-center justify-between border-b border-navy-750/60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 flex items-center justify-center text-navy-950 font-black text-lg shadow-lg shadow-orange-500/25 ring-1 ring-white/20">
+          P
+        </div>
+<div>
+<div class="font-bold text-white text-base leading-tight tracking-tight flex items-center gap-1.5">
+            PSDP Pulse
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+</div>
+<div class="text-[11px] text-slate-400 leading-tight mt-0.5">Balochistan · Dev Intelligence</div>
+</div>
+</div>
+<button class="text-slate-400 hover:text-amber-300 p-1.5 rounded-lg hover:bg-navy-800 transition" title="Open external portal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Navigation Groups -->
+<nav class="p-3 space-y-6">
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Decision modules</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="overview" href="summary.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Executive Overview
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="schemes" href="schemes.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              All PSDP Schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="problematic-reg" href="problematic.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Problematic Schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="legacy-reg" href="legacy.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Legacy Schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="duplicates" href="duplicates.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Duplicate & Repetitive Schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="completion" href="completion.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              FY 2026–2027 Completion
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="optimize" href="optimize.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Strategic Completion & Budget Optimization
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="throwforward" href="throwforward.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Throw-Forward Analysis
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="departments" href="departments.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Department & Sector Performance
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="insights" href="insights.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Historical PSDP Analysis
+            </a>
+</li>
+<li>
+<a class="nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10" aria-current="page" data-nav="scheme" href="scheme.html">
+<svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Individual Scheme Intelligence
+            </a>
+</li>
+</ul>
+</div>
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Further analysis</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="projects" href="projects.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Book explorer (by year)
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="command-center" href="app.html#dcc">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Command Center
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="provinces" href="app.html#compare">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Balochistan vs provinces
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="problematic" href="app.html#problems">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Problem analysis
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="repeats" href="app.html#repeats">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Repeats & duplicates (method)
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="age" href="app.html#completion">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Age & completion forecast
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="legacy" href="app.html#legacy">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Legacy analysis
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="continuous" href="app.html#funding">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Continuous funding
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="root-causes" href="app.html#causes">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Root causes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="districts" href="app.html#places">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Districts & divisions
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="recovery" href="app.html#recovery">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Recovery & simulator
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="profile" href="app.html#profile">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Scheme profile (detailed)
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="validation" href="validation.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Data validation & reconciliation
+            </a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="p-4 border-t border-navy-750/60 bg-navy-950/40 text-[11px] text-slate-400 flex items-center justify-between">
+<span>Year 2026-27</span>
+<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">2026-27</span>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: TopHeaderBar -->
+<header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-xl border-b border-navy-750/70 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4" data-purpose="top-header">
+<div>
+<h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">Individual Scheme Intelligence
+<span class="text-[11px] font-normal text-slate-400 px-2 py-0.5 rounded-full bg-navy-850 border border-navy-750" id="page-badge">Scheme profile</span>
+</h1>
+<p class="text-xs text-slate-400">Complete historical financial and project profile of a scheme</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="summary.html">Overview</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="app.html#dcc">Command Center</a>
+<button class="p-2 rounded-xl bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Switch light or dark theme" aria-label="Switch light or dark theme" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</header>
+<!-- END: TopHeaderBar -->
+<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<section class="fin-panel"><div class="flex flex-wrap items-end gap-3"><label class="flex-1" style="min-width:280px"><span class="fin-lab">Find a scheme by PSDP ID, name, district or department</span>
+<input class="fin-sel" id="s-q" type="search" placeholder="e.g. Z2019.0352 or hospital Nawa Killi" autocomplete="off"></label><span class="fin-note" id="s-n"></span></div><div id="s-res" class="mt-3"></div></section>
+<div id="prof"></div>
+</main>
+</div>
+<script src="data/bundle.js"></script>
+<script src="src/tabulator.min.js"></script>
+<script src="src/xlsx.full.min.js"></script>
+<script src="src/tabs.js"></script>
+<script src="src/pages.js"></script>
+<script src="src/fin.js"></script>
+<script src="src/finui.js"></script>
+<script data-purpose="scheme-profile">
+(() => {
+  const { $, f0, f1, money, pct, esc, pill } = FUI;
+  const q = $('#s-q'); let t = 0;
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(search, 180); });
+  const search = () => {
+    const w = q.value.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) { $('#s-res').innerHTML = ''; $('#s-n').textContent = ''; return; }
+    const hits = FIN.rows.filter((r) => { const s = (r.id + ' ' + r.title + ' ' + r.district + ' ' + r.dept).toLowerCase(); return w.every((x) => s.includes(x)); });
+    $('#s-n').textContent = `${f0(hits.length)} matches` + (hits.length > 40 ? ' (first 40 shown)' : '');
+    FUI.stat($('#s-res'), [{ t: 'PSDP ID', k: 'id' }, { t: 'Scheme', k: 'title' }, { t: 'District', k: 'district' }, { t: 'Department', k: 'dept' }, { t: 'Books', get: (r) => ['2425', '2526', '2627'].filter((b) => r['in_' + b] === 1).map((b) => FIN.FY[b].label).join(', ') }],
+      hits.slice(0, 40).map((r) => ({ ...r, go: () => open(r.id) })), { h: 320 });
+  };
+  const open = (id, fy) => { history.replaceState(null, '', `?id=${encodeURIComponent(id)}${fy ? '&fy=' + fy : ''}`); $('#s-res').innerHTML = ''; render(id, fy); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const render = (id, fy) => {
+    const r = FIN.byId.get(id); const box = $('#prof');
+    if (!r) { box.innerHTML = id ? `<p class="fin-warn">No scheme with PSDP ID ${esc(id)} in the three books.</p>` : '<p class="fin-note px-2">Search above, or click any scheme in a register.</p>'; return; }
+    const books = ['2425', '2526', '2627'].filter((b) => r['in_' + b] === 1); const V = books.map((b) => FIN.view(r, b)); const L = V[V.length - 1];
+    const sel = fy && books.includes(fy) ? FIN.view(r, fy) : L;
+    const pairs = FIN.pairs().filter((p) => p.a === id || p.b === id);
+    const title = (b) => r['title_' + b] && r['title_' + b] !== r.title ? r['title_' + b] : null;
+    const kp = [
+      { label: 'Approved cost', value: f1(L.cost), unit: 'PKR M', sub: `${L.fy} book`, tone: 'indigo' },
+      { label: 'Cumulative expenditure', value: f1(L.exp), unit: 'PKR M', sub: `to ${L.expTo} · financial progress ${pct(L.fp)}`, tone: 'emerald' },
+      { label: `Allocation ${L.fy}`, value: f1(L.alloc), unit: 'PKR M', sub: L.cover != null ? `covers ${pct(L.cover)} of what remains` : '', tone: 'orange' },
+      { label: 'Throw-forward (remaining liability)', value: f1(L.tf), unit: 'PKR M', sub: `${L.tfPct == null ? '—' : L.tfPct.toFixed(1) + '%'} of approved cost`, tone: 'amber' },
+      { label: 'Additional funding required', value: f1(L.addl), unit: 'PKR M', sub: L.surplus > 0.005 ? `potential surplus ${f1(L.surplus)} M (verify)` : 'after the year’s allocation', tone: 'rose' },
+      { label: 'Completion potential FY 2026-27', value: L.cls ? esc(FIN.CLS_BY[L.cls].short) : '—', sub: L.cls ? (L.execNote.length ? 'Concern: ' + esc(L.execNote.join('; ')) : 'No execution concern in the books') : 'not in the 2026-27 book', tone: L.cls ? FIN.CLS_BY[L.cls].tone : 'slate' }
+    ];
+    const hist = V.map((v, i) => { const prev = i ? V[i - 1] : null; return { fy: v.fy, page: r['page_' + v.b], ttl: title(v.b), type: v.type, cost: v.cost, chg: prev ? v.cost - prev.cost : null, exp: v.exp, expTo: v.expTo, alloc: v.alloc, annual: v.annual, tf: v.tf, tfPct: v.tfPct, addl: v.addl, status: v.status }; });
+    box.innerHTML = `<section class="fin-panel"><header><div><h2>${esc(r.title)}</h2><p><b>${esc(r.id)}</b> · ${esc(L.dept)} · ${esc(L.sector)} / ${esc(L.subsector)} · ${esc(L.district)} (${esc(L.division)} division) · ${esc(L.type)} in ${esc(L.fy)}</p>
+      <p class="fin-note">Initiation year (PSDP ID): <b>${esc(L.initFy)}</b> · first verified appearance in the available books: <b>${esc(r.first_book)}</b> · listed in ${books.length} of 3 books · age ${L.isNew ? 'new' : f0(L.age) + ' years'}</p></div>
+      <div class="flex gap-2 flex-wrap">${pill(L.status, FUI.statusTone(L.status))}${L.problematic && !/Problematic/.test(L.status) ? pill('Problematic', 'rose') : ''}${L.legacy ? pill('Legacy', 'slate') : ''}<a class="fin-btn" href="app.html?scheme=${encodeURIComponent(r.id)}">Detailed profile (Command Center) →</a></div></header>
+      <div id="p-kpi"></div></section>
+      <section class="fin-panel"><header><div><h2>Financial history, year by year</h2><p>As printed in each PSDP book (PKR million). Annual expenditure is the actual spending in that year, from the next book; FY 2026-27 spending is not yet reported. Actual releases are not printed in the books.</p></div></header>
+      <div id="p-hist"></div><div id="p-chart" class="mt-4"></div></section>
+      <section class="fin-grid2"><div class="fin-panel"><header><div><h2>Completion forecast (analytical)</h2><p>Forecasts appear only here and in the forecast module; they are estimates, not official completion dates (the books print none).</p></div></header><div id="p-fc"></div></div>
+      <div class="fin-panel"><header><div><h2>Diagnosis and data checks</h2><p>Risk screen for verification (2026-27), not a finding of failure.</p></div></header><div id="p-dx"></div></div></section>
+      <section class="fin-panel"><header><div><h2>Duplicate and repetition candidates involving this scheme</h2><p>${pairs.length ? `${pairs.length} candidate pair(s). Verify before acting.` : 'None found.'}</p></div></header><div id="p-dup"></div></section>`;
+    FUI.kpis($('#p-kpi'), kp);
+    FUI.stat($('#p-hist'), [{ t: 'Financial year', k: 'fy' }, { t: 'Book page', k: 'page', n: true, fmt: (v) => (v == null ? '—' : f0(v)) }, { t: 'Type', k: 'type' }, { t: 'Approved cost', k: 'cost', n: true }, { t: 'Cost change vs previous book', k: 'chg', n: true, fmt: (v) => (v == null ? '—' : (v > 0 ? '+' : '') + f1(v)) },
+      { t: 'Cumulative expenditure', k: 'exp', n: true, fmt: (v, x) => `${f1(v)}<br><span class="fin-note">to ${esc(x.expTo)}</span>` }, { t: 'Allocation', k: 'alloc', n: true }, { t: 'Actual expenditure in the year', k: 'annual', n: true, fmt: (v, x) => (v == null ? `<span class="fin-note">${x.fy === '2026-27' ? 'not yet reported' : 'not observable'}</span>` : f1(v)) },
+      { t: 'Actual releases', k: 'rel', n: true, fmt: () => '<span class="fin-note">not reported</span>' }, { t: 'Throw-forward', k: 'tf', n: true }, { t: 'Throw-forward %', k: 'tfPct', n: true, fmt: (v) => (v == null ? '—' : v.toFixed(1) + '%') },
+      { t: 'Additional funding', k: 'addl', n: true }, { t: 'Status', k: 'status', fmt: (v) => pill(v, FUI.statusTone(v)) }, { t: 'Title as printed (if different)', k: 'ttl', fmt: (v) => (v ? esc(v) : '') }], hist, { h: 300 });
+    PP.columns($('#p-chart'), V.map((v) => ({ label: v.fy, note: `TF ${f1(v.tf)}`, segs: [{ name: 'Cumulative expenditure', v: v.exp, color: '#34D399' }, { name: 'Allocation', v: v.alloc, color: '#F97316' }, { name: 'Remaining after allocation', v: Math.max(0, v.tfAfter), color: '#475569' }] })), { fmt: (x) => f1(x), h: 240, aria: 'Cost split by year' });
+    $('#p-chart').insertAdjacentHTML('beforeend', '<div class="fin-legend mt-1"><span><i style="background:#34D399"></i>Cumulative expenditure</span><span><i style="background:#F97316"></i>Allocation</span><span><i style="background:#475569"></i>Remaining after allocation</span></div>');
+    const fc = [['Forecast completion year', r.forecast_year || '—'], ['Forecast window', r.forecast_bucket || '—'], ['Basis', r.forecast_basis || '—'], ['Years to finish at 2026-27 allocation', r.yrs_by_alloc == null ? '—' : f1(r.yrs_by_alloc)],
+      ['Years at actual spending rate', r.yrs_by_spend == null ? '—' : f1(r.yrs_by_spend)], ['Years with full funding (capped by execution)', r.yrs_fullfund == null ? '—' : f1(r.yrs_fullfund)], ['Best year of actual spending', L.best == null ? '—' : f1(L.best) + ' M'], ['Check', r.forecast_gap || '—']];
+    $('#p-fc').innerHTML = `<table class="fin-st"><tbody>${fc.map(([k, v]) => `<tr><td class="fin-note">${k}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+    const dx = [['Risk class (2026-27)', r.risk || '—'], ['Distress index (PDI)', r.pdi == null ? '—' : f1(r.pdi)], ['Probable cause', r.probable_cause || '—'], ['Basis of cause', r.cause_basis || '—'], ['Recommended action', r.recovery || '—'], ['Intervention', r.intervention || '—'],
+      ['Responsible', r.responsible || '—'], ['Target date', r.target_date || '—'], ['Repeat pattern', r.repeat_class || '—'], ['ID check between books', r.idcheck || '—'], ['Data checks', V.flatMap((v) => v.anomalies.map((a) => v.fy + ': ' + a)).join('; ') || 'None']];
+    $('#p-dx').innerHTML = `<table class="fin-st"><tbody>${dx.map(([k, v]) => `<tr><td class="fin-note">${k}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+    if (pairs.length) FUI.stat($('#p-dup'), [{ t: 'Category', get: (p) => FIN.CATS[p.cat - 1].short }, { t: 'Other scheme', get: (p) => (p.a === id ? p.b + ' ' + p.title_b : p.a + ' ' + p.title_a) }, { t: 'Similarity %', k: 'sim', n: true }, { t: 'Same cost', get: (p) => (p.same_cost ? 'Yes' : 'No') }, { t: 'Years', k: 'fy_rel' }, { t: 'Verification', get: (p) => p.ver.status }],
+      pairs.map((p) => ({ ...p, go: () => open(p.a === id ? p.b : p.a) })), { h: 300 });
+    document.title = r.title.slice(0, 60) + ' · PSDP Pulse';
+  };
+  const P = new URLSearchParams(location.search); render(P.get('id'), P.get('fy'));
+})();
+</script>
+</body></html>

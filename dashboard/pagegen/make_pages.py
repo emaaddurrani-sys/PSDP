@@ -13,13 +13,14 @@ ACTIVE = 'nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs
 ICON_ON = '<svg class="w-4 h-4 text-orange-400"'
 
 def sidebar(active):
-    s = side.replace(ACTIVE, IDLE).replace(ICON_ON, '<svg class="w-4 h-4 text-slate-400"', 1)
+    s = side.replace(' aria-current="page"', '').replace(ACTIVE, IDLE).replace(ICON_ON, '<svg class="w-4 h-4 text-slate-400"', 1)
     i = s.index(f'data-nav="{active}"'); a = s.rindex('<a class="', 0, i)
     s = s[:a] + f'<a class="{ACTIVE}" aria-current="page" ' + s[a + len(f'<a class="{IDLE}" '):]
     j = s.index('<svg class="w-4 h-4 text-slate-400"', a)
     return s[:j] + ICON_ON + s[j + len('<svg class="w-4 h-4 text-slate-400"'):]
 
 EXTRA_HEAD = '''<link rel="stylesheet" href="src/tabs.css">
+<link rel="stylesheet" href="src/fin.css">
 <style data-purpose="page-tokens">
     /* Colours for the table grids and charts, matching the page theme */
     :root { --color-bg:#070A16; --color-panel:#0D1326; --color-fg:#E2E8F0; --color-fg-muted:#94A3B8; --color-border-line:#1D2A52;
@@ -79,7 +80,8 @@ def page(name, title_tag, nav, hdr, body, script):
     h = re.sub(r'<title>.*?</title>', f'<title>{title_tag}</title>', head, count=1, flags=re.S)
     out = (h + EXTRA_HEAD + '</head>\n<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">\n'
            + sidebar(nav) + '\n<div class="flex-1 flex flex-col min-w-0">\n' + hdr + '<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">\n' + body + '\n</main>\n</div>\n'
-           + '<script src="data/bundle.js"></script>\n<script src="src/tabulator.min.js"></script>\n<script src="src/tabs.js"></script>\n<script src="src/pages.js"></script>\n'
+           + '<script src="data/bundle.js"></script>\n<script src="src/tabulator.min.js"></script>\n<script src="src/xlsx.full.min.js"></script>\n<script src="src/tabs.js"></script>\n<script src="src/pages.js"></script>\n'
+           + '<script src="src/fin.js"></script>\n<script src="src/finui.js"></script>\n'
            + script + '\n</body></html>\n')
     (D / name).write_text(out, encoding='utf-8'); print('wrote', name, len(out))
 

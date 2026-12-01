@@ -88,12 +88,7 @@ body = f'''<!-- Book and filters -->
 <button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="token" aria-selected="false">Token allocation</button>
 </div>
 </div>
-<div id="list-box">
-<table class="px-table" id="list"><thead><tr>
-<th>Scheme · Project ID · district · department</th><th>Status</th><th class="n">Approved cost</th><th class="n">Spent to June</th><th class="n">Fin. progress</th>
-<th class="n" id="th-alloc">Allocation</th><th class="n">Fin. target</th><th class="n">Throw-forward</th><th class="n">Age (yrs)</th><th class="n">Years needed</th><th>Risk 2026-27</th>
-</tr></thead><tbody></tbody></table>
-</div>
+<div id="list-box"></div>
 </section>
 
 <footer class="pt-4 pb-10 text-xs text-slate-400 border-t border-navy-750/60">
@@ -129,7 +124,6 @@ script = r'''<script data-purpose="all-projects">
     if (bar != null) q('b').style.width = Math.max(0, Math.min(100, bar)) + '%';
   };
 
-  const table = $('#list');
   const cols = [
     { f: 'title', cell: (td, v) => { td.innerHTML = `<span class="block text-white font-medium leading-snug">${PP.esc(v.title)}</span><span class="block text-[11px] text-slate-400 mt-0.5">${PP.esc(v.id)} · ${PP.esc(v.district)} · ${PP.esc(v.dept)}</span>`; } },
     { f: 'status' },
@@ -138,7 +132,6 @@ script = r'''<script data-purpose="all-projects">
         td.innerHTML = `<span class="pp-bar-cell"><i><b style="width:${Math.min(100, p)}%;background:${c}"></b></i>${p}%</span>`; } },
     { f: 'alloc', fmt: PP.f1, cls: 'n' }, { f: 'target', cls: 'n', cell: (td, v) => { td.textContent = Math.round(v.target * 100) + '%'; } },
     { f: 'tf', fmt: PP.f1, cls: 'n' }, { f: 'age', cls: 'n', cell: (td, v) => { td.textContent = v.isNew ? 'new' : v.age; } },
-    { f: 'need', cls: 'n', cell: (td, v) => { td.textContent = v.need == null ? 'no allocation' : v.tf <= 0.01 ? 'fully funded' : PP.f1(v.need); } },
     { f: 'risk', cell: (td, v) => { td.innerHTML = v.risk ? `<span class="pp-pill pp-r-${v.risk}">${v.risk}</span>` : '<span class="text-slate-400">—</span>'; } }
   ];
   const open = (v) => { location.href = 'app.html?scheme=' + encodeURIComponent(v.id) + '#profile'; };
@@ -153,7 +146,6 @@ script = r'''<script data-purpose="all-projects">
     const on = base.filter((v) => !v.isNew), alloc = PP.sum(base, 'alloc');
     $('#match-note').textContent = `${PP.f0(base.length)} of ${PP.f0(all.length)} schemes in PSDP ${B.label}`;
     $('#alloc-note').textContent = `Allocation ${B.label}: PKR ${PP.bn(alloc)} Bn to these schemes`;
-    $('#th-alloc').textContent = `Allocation ${B.label}`;
     document.getElementById('page-badge').textContent = 'PSDP ' + B.label;
     $$('#book-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.book === st.book)));
     $('#year-sel').value = st.book; // the Year filter and the book switch always show the same choice
@@ -179,12 +171,9 @@ script = r'''<script data-purpose="all-projects">
     let rows = base.filter(TABS[st.tab] || TABS.all); if (st.band) rows = rows.filter(BANDS[st.band]);
     rows.sort((a, b) => (st.tab === 'b75' || st.band ? (b.fp - a.fp) || (b.tf - a.tf) : st.tab === 'need5' ? b.need - a.need : st.tab === 'long' ? b.age - a.age : b.tf - a.tf));
     $('#list-title').textContent = (st.band && st.tab === 'all' ? { b75: 'Schemes with 75% or more spent', b50: 'Schemes with 50–74% spent', b25: 'Schemes with 25–49% spent', b1: 'Schemes with 1–24% spent', b0: 'Schemes with nothing spent yet' }[st.band] : TITLES[st.tab] || TITLES.all) + ` · ${PP.f0(rows.length)}`;
-    const tb = table.tBodies[0];
-    if (!rows.length || !window.pxGrid) {
-      table._tbzFeed = null;
-      const msg = st.tab === 'problem' && !is27 ? `Risk classes are scored for the 2026-27 book only; there is no data for ${B.label}.` : st.tab === 'stalled' && st.book === '2425' ? 'Stalled schemes need the previous (2023-24) book, which is not in the sources.' : 'No schemes match these filters.';
-      tb.innerHTML = `<tr><td colspan="${cols.length}">${PP.esc(msg)}</td></tr>`;
-    } else { tb.replaceChildren(); window.pxGrid.feed(table, rows, cols, open); }
+    // Standard scheme register (mandatory financial columns; no years-to-finish column in general lists)
+    const msg = st.tab === 'problem' && !is27 ? `Risk classes are scored for the 2026-27 book only; there is no data for ${B.label}.` : st.tab === 'stalled' && st.book === '2425' ? 'Stalled schemes need the previous (2023-24) book, which is not in the sources.' : 'No schemes match these filters.';
+    FUI.table($('#list-box'), rows.map((v) => FIN.view(v.raw, st.book)), { name: 'PSDP ' + B.label + ' schemes', empty: rows.length ? undefined : msg, show: is27 ? ['risk'] : [] });
   };
 
   $$('#book-seg button').forEach((b) => b.addEventListener('click', () => { st.book = b.dataset.book; history.replaceState(null, '', '#' + PP.book(st.book).label + (st.tab !== 'all' ? '&' + st.tab : '')); draw(); }));
