@@ -408,7 +408,7 @@
     const top = vs.slice().sort((a, b) => b.tf - a.tf).slice(0, topN); const tt = tfOf(top);
     $('#e4-topsum').innerHTML = `Top ${topN} schemes carry <b>${money(tt)}</b>, <b>${share(tt)}</b> of the filtered provincial throw-forward. <button type="button" class="fin-btn" id="e4-open">Open in register</button>`;
     $('#e4-open').onclick = reg(`Top ${topN} schemes by remaining liability`, top);
-    FUI.stat($('#e4-toptab'), [{ t: '#', get: (r) => r.i, n: true }, { t: 'Scheme', get: (r) => r.v.title }, { t: 'Department', get: (r) => r.v.dept }, { t: 'Throw-forward', get: (r) => r.v.tf, n: true }, { t: 'Share', get: (r) => share(r.v.tf), n: true }],
+    FUI.stat($('#e4-toptab'), [{ t: '#', get: (r) => r.i, n: true, u: false }, { t: 'Scheme', get: (r) => r.v.title }, { t: 'Department', get: (r) => r.v.dept }, { t: 'Throw-forward', get: (r) => r.v.tf, n: true }, { t: 'Share', get: (r) => share(r.v.tf), n: true, u: false }],
       top.map((v, i) => ({ v, i: i + 1, go: () => { location.href = `scheme.html?id=${encodeURIComponent(v.id)}&fy=2627`; } })), { h: 430 });
     // E5
     if (!S) { $('#e5').innerHTML = '<p class="fin-note">No scenario yet. Open the optimisation page and choose a budget and strategy.</p>'; return; }

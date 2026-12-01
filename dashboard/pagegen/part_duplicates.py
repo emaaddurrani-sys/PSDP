@@ -39,12 +39,12 @@ script = '''<script data-purpose="duplicates">
     { title: 'District A', field: 'dist_a', width: 100 }, { title: 'District B', field: 'dist_b', width: 100 },
     { title: 'Same district', field: 'sd', width: 76, formatter: yn }, { title: 'Same department', field: 'sdp', width: 86, formatter: yn },
     { title: 'Same cost', field: 'sc', width: 70, formatter: yn }, { title: 'Same allocation', field: 'sa', width: 80, formatter: yn },
-    { title: 'Cost A', field: 'cost_a', width: 84, hozAlign: 'right', sorter: 'number', formatter: (c) => f1(c.getValue()) }, { title: 'Cost B', field: 'cost_b', width: 84, hozAlign: 'right', sorter: 'number', formatter: (c) => f1(c.getValue()) },
+    { title: 'Cost A (PKR M)', field: 'cost_a', width: 84, hozAlign: 'right', sorter: 'number', formatter: (c) => f1(c.getValue()) }, { title: 'Cost B (PKR M)', field: 'cost_b', width: 84, hozAlign: 'right', sorter: 'number', formatter: (c) => f1(c.getValue()) },
     { title: 'Financial year relationship', field: 'fy', width: 190 },
     { title: 'Verification status', field: 'ver', width: 170, formatter: (c) => { const v = c.getValue(); const t = /Confirmed/.test(v) ? 'rose' : /Pending/.test(v) ? 'slate' : /overlap|clarification/.test(v) ? 'amber' : 'emerald'; return `<span class="fin-pill p-${t}">${esc(v)}</span>`; } },
     { title: 'Source reference', field: 'src', width: 220 }, { title: 'Reconciliation', field: 'rec', width: 150 },
     { title: 'Department A', field: 'dept_a', visible: false, download: true }, { title: 'Department B', field: 'dept_b', visible: false, download: true },
-    { title: 'Allocation A', field: 'alloc_a', visible: false, download: true }, { title: 'Allocation B', field: 'alloc_b', visible: false, download: true },
+    { title: 'Allocation A (PKR M)', field: 'alloc_a', visible: false, download: true }, { title: 'Allocation B (PKR M)', field: 'alloc_b', visible: false, download: true },
     { title: 'Workbook: how the names differ', field: 'xl', visible: false, download: true }, { title: 'Recomputed similarity %', field: 'sim_re', visible: false, download: true },
     { title: 'Verification note', field: 'note', visible: false, download: true }
   ];

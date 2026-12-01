@@ -14,7 +14,7 @@ window.FUI = (() => {
   // PKR million is the standard unit: every page opens in millions; the switch to billions lasts for that page only
   let unit = 'M'; try { localStorage.removeItem('psdp-unit'); } catch (e) { /* ignore */ }
   const unitSubs = new Set();
-  const money = (m, o = {}) => (m == null ? '—' : unit === 'B' ? f2(m / 1000) + (o.bare ? '' : ' Bn') : f1(m) + (o.bare ? '' : ' M'));
+  const money = (m, o = {}) => (m == null ? '—' : o.bare ? (unit === 'B' ? f2(m / 1000) : f1(m)) : unit === 'B' ? `PKR ${f2(m / 1000)} Bn` : `PKR ${f1(m)} M`);
   const unitLabel = () => (unit === 'B' ? 'PKR Bn' : 'PKR M');
   const unitSwitch = (box) => {
     box.innerHTML = `<div class="fin-fy" role="group" aria-label="Units"><span class="fin-lab" style="margin:0 4px 0 0">Units</span>
@@ -131,7 +131,7 @@ window.FUI = (() => {
     status: v.status, anom: v.anomalies.join('; ')
   });
   const colDef = (c, opts) => {
-    const d = { title: c.title, field: c.k, visible: (opts.show || []).includes(c.k) ? true : (opts.hide || []).includes(c.k) ? false : c.vis, width: c.w, minWidth: Math.min(c.w, 70),
+    const d = { title: c.money ? c.title + ' (PKR M)' : c.pct ? c.title + ' (%)' : c.title, field: c.k, visible: (opts.show || []).includes(c.k) ? true : (opts.hide || []).includes(c.k) ? false : c.vis, width: c.w, minWidth: Math.min(c.w, 70),
       headerSort: true, headerWordWrap: true, headerTooltip: c.tip || false, resizable: true, frozen: !!c.frozen, download: c.download };
     if (c.money) Object.assign(d, { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c.fmt || num(1), bottomCalc: c.k === 'releases' ? undefined : sumCalc, bottomCalcFormatter: calcFmt });
     else if (c.pct) Object.assign(d, { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: pc });
@@ -151,7 +151,7 @@ window.FUI = (() => {
     box.innerHTML = `<div class="fin-tbl-bar"><span class="cnt" data-k="cnt"></span>${multiYear ? '<label class="fin-note flex items-center gap-1.5"><input type="checkbox" data-k="latest"' + (perScheme ? ' checked' : '') + '> One row per scheme (latest selected year)</label>' : ''}
       <span class="grow"></span><label class="tbz-search" style="order:0;flex:0 1 220px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search this table…" data-k="q" aria-label="Search this table"></label>
       <button type="button" class="fin-btn" data-k="cols">Columns ▾</button><button type="button" class="fin-btn" data-k="csv">CSV</button><button type="button" class="fin-btn pri" data-k="xlsx">Excel</button></div>
-      <div class="tbz fin-tbl tbz-click" data-k="grid"></div><p class="fin-note mt-1.5">PKR million. Totals row adds the rows currently shown (after filters and search). Click a scheme for its full history and profile.</p>`;
+      <div class="tbz fin-tbl tbz-click" data-k="grid"></div><p class="fin-note mt-1.5">All amounts in PKR million. Totals row adds the rows currently shown (after filters and search). Click a scheme for its full history and profile.</p>`;
     const extra = (opts.extra || []).map((x) => ({ ...x, vis: true }));
     const cols = COLS.slice(0, COLS.findIndex((c) => c.k === 'status')).concat(extra, COLS.slice(COLS.findIndex((c) => c.k === 'status')));
     const data = () => { const list = perScheme ? F.latest(vs) : vs; return list.map((v) => { const r = rowOf(v); extra.forEach((x) => { r[x.k] = x.get(v); }); return r; }); };
@@ -214,7 +214,8 @@ window.FUI = (() => {
   // Small summary table: cols [{t, k|get, n:true, fmt}], rows; rows may have go()
   const stat = (box, cols, rows, o = {}) => {
     const cell = (c, r) => { const v = c.get ? c.get(r) : r[c.k]; return c.fmt ? c.fmt(v, r) : v == null ? '—' : typeof v === 'number' ? f1(v) : esc(v); };
-    box.innerHTML = `<div class="fin-scroll" style="max-height:${o.h || 520}px"><table class="fin-st"><thead><tr>${cols.map((c) => `<th class="${c.n ? 'n' : ''}" ${c.tip ? `title="${esc(c.tip)}"` : ''}>${esc(c.t)}</th>`).join('')}</tr></thead><tbody>
+    const head = (c) => c.t + ((c.u || (c.n && !c.fmt && c.u !== false)) ? ' (PKR M)' : '');
+    box.innerHTML = `<div class="fin-scroll" style="max-height:${o.h || 520}px"><table class="fin-st"><thead><tr>${cols.map((c) => `<th class="${c.n ? 'n' : ''}" ${c.tip ? `title="${esc(c.tip)}"` : ''}>${esc(head(c))}</th>`).join('')}</tr></thead><tbody>
       ${rows.map((r, i) => `<tr ${r.go ? `data-go="${i}" tabindex="0"` : ''}>${cols.map((c) => `<td class="${c.n ? 'n' : ''}">${cell(c, r)}</td>`).join('')}</tr>`).join('')}</tbody>
       ${o.foot ? `<tfoot><tr>${cols.map((c) => `<td class="${c.n ? 'n' : ''}">${o.foot[c.k] != null ? (c.fmt ? c.fmt(o.foot[c.k], o.foot) : typeof o.foot[c.k] === 'number' ? f1(o.foot[c.k]) : esc(o.foot[c.k])) : ''}</td>`).join('')}</tr></tfoot>` : ''}</table></div>`;
     box.onclick = (e) => { const tr = e.target.closest('tr[data-go]'); if (tr) rows[Number(tr.dataset.go)].go(); };
