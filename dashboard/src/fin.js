@@ -292,13 +292,14 @@ window.FIN = (() => {
   const tfYears = (f = DEF) => FYS.map((B) => {
     const vs = rows.filter((r) => r['in_' + B.b] === 1).map((r) => view(r, B.b)).filter((v) => pass(v, f));
     const a = agg(vs);
-    const prevCost = B.prev ? vs.filter((v) => v.raw['in_' + B.prev] === 1 && isNum(v.raw['cost_' + B.prev])).reduce((s, v) => s + (v.cost - v.raw['cost_' + B.prev]), 0) : null;
-    let closing = null, closingN = 0;
-    if (B.next) { // actual closing = next book's opening for the same schemes; schemes that left are taken at their projection
-      closing = 0; vs.forEach((v) => { if (v.inNext && v.raw.idcheck !== 'Different scheme under same ID') { closing += n0(v.raw['cost_' + B.next]) - n0(v.raw['exp_' + B.next]); closingN++; } });
+    const prevSpend = B.prev ? 'spend_' + B.prev : null; // set only for the same scheme in consecutive books
+    const prevCost = B.prev ? vs.filter((v) => v.raw['in_' + B.prev] === 1 && isNum(v.raw['cost_' + B.prev]) && isNum(v.raw[prevSpend])).reduce((s, v) => s + (v.cost - v.raw['cost_' + B.prev]), 0) : null;
+    let closing = null, closingN = 0, reusedN = 0, restN = 0, restSum = 0;
+    if (B.next) { // actual closing = next book's opening liability of the same schemes (reused or re-scoped IDs are counted apart)
+      closing = 0; vs.forEach((v) => { if (!v.inNext) return; if (v.annual == null) { reusedN++; return; } closing += n0(v.raw['cost_' + B.next]) - n0(v.raw['exp_' + B.next]); closingN++; if (v.annual < 0) { restN++; restSum += v.annual; } });
     }
     return { b: B.b, fy: B.long, n: a.n, newN: a.newN, cost: a.cost, exp: a.exp, opening: a.tf, alloc: a.alloc, releases: null, annual: a.annual, annualN: a.annualN,
-      revised: prevCost, closingCarried: closing, closingN, leftN: B.next ? vs.filter((v) => !v.inNext).length : null,
+      revised: prevCost, closingCarried: closing, closingN, reusedN, restN, restSum, leftN: B.next ? vs.filter((v) => !v.inNext).length : null,
       projected: vs.reduce((s, v) => s + Math.max(0, n0(v.tfAfter)), 0), printedTf: vs.reduce((s, v) => s + n0(v.tfAfter), 0) };
   });
   const bridge = (f = DEF) => {
@@ -307,30 +308,34 @@ window.FIN = (() => {
     const open25 = sum(p, 'tf');
     const pIds = new Set(p.map((v) => v.id));
     const carried = c.filter((v) => pIds.has(v.id));
-    const carriedPrev = carried.map((v) => view(v.raw, '2526'));
     const cIds = new Set(c.map((v) => v.id));
     const left = p.filter((v) => !cIds.has(v.id));
-    const spend = carried.reduce((s, v) => s + (v.exp - n0(v.raw.exp_2526)), 0);
-    const revis = carried.reduce((s, v) => s + (v.cost - n0(v.raw.cost_2526)), 0);
+    // same scheme = same PSDP ID whose content did not change (FY 2025-26 spending is observable); reused or re-scoped IDs are separate
+    const same = carried.filter((v) => isNum(v.raw.spend_2526)), reused = carried.filter((v) => !isNum(v.raw.spend_2526));
+    const spend = same.reduce((s, v) => s + v.raw.spend_2526, 0);
+    const restated = same.filter((v) => v.raw.spend_2526 < 0), restSum = restated.reduce((s, v) => s + v.raw.spend_2526, 0);
+    const revis = same.reduce((s, v) => s + (v.cost - n0(v.raw.cost_2526)), 0);
+    const reusedD = reused.reduce((s, v) => s + (v.tf - (n0(v.raw.cost_2526) - n0(v.raw.exp_2526))), 0);
     const newS = c.filter((v) => v.isNew && !pIds.has(v.id)), reent = c.filter((v) => !v.isNew && !pIds.has(v.id));
     const open27 = sum(c, 'tf');
     const pr = project(c);
     const steps = [
       { label: 'Opening 2025-26', v: open25, kind: 'start', tip: `Σ approved cost − expenditure to 30 Jun 2025, ${PP.f0(p.length)} schemes (2025-26 book)` },
-      { label: 'Spent in 2025-26', v: -spend, kind: 'down', tip: `Rise in cumulative expenditure of the ${PP.f0(carried.length)} schemes carried into 2026-27` },
+      { label: 'Spent in 2025-26', v: -spend, kind: 'down', tip: `Actual spending in FY 2025-26 by the ${PP.f0(same.length)} same schemes carried into 2026-27 (rise in cumulative expenditure)` + (restated.length ? `; net of PKR ${PP.f1(-restSum)} M of expenditure restated down in ${restated.length} schemes` : '') },
       { label: 'Left after 2025-26', v: -sum(left, 'tf'), kind: 'down', tip: `${PP.f0(left.length)} schemes not in the 2026-27 book with these filters (completed, dropped, merged or moved): their remaining liability at 30 Jun 2025` },
-      { label: 'Cost revisions', v: revis, kind: revis >= 0 ? 'up' : 'down', tip: 'Change in approved cost of carried schemes between the two books' },
+      { label: 'Cost revisions', v: revis, kind: revis >= 0 ? 'up' : 'down', tip: `Change in approved cost of the ${PP.f0(same.length)} same schemes between the two books` },
+      { label: 'Reused / re-scoped IDs', v: reusedD, kind: reusedD >= 0 ? 'up' : 'down', tip: `${PP.f0(reused.length)} PSDP IDs that carry a different or substantially changed scheme in 2026-27: change in their remaining liability (not spending)` },
       { label: 'New schemes 2026-27', v: sum(newS, 'tf'), kind: 'up', tip: `${PP.f0(newS.length)} new schemes (approved cost less any expenditure)` },
       { label: 'Re-entered / moved in', v: sum(reent, 'tf'), kind: 'up', tip: `${PP.f0(reent.length)} older schemes in 2026-27 that were not in the 2025-26 selection (re-entered after absence, or moved in from another department/district)` },
       { label: 'Opening 2026-27', v: open27, kind: 'end', tip: 'Σ approved cost − expenditure to 30 Jun 2026 (2026-27 book)' },
       { label: 'Allocation 2026-27', v: -pr.allocUse, kind: 'down', tip: 'Estimate: every allocation fully used, never beyond what a scheme still needs' },
       { label: 'Projected 30 Jun 2027', v: pr.projAlloc, kind: 'end', tip: 'Allocation-based projection (assumes full utilisation)' }
     ];
-    // residual so the bridge always closes exactly (rounding and restated expenditure); shown, never hidden
-    const resid = open27 - (open25 - spend - sum(left, 'tf') + revis + sum(newS, 'tf') + sum(reent, 'tf'));
-    if (Math.abs(resid) > 0.5) steps.splice(6, 0, { label: 'Other adjustments', v: resid, kind: resid >= 0 ? 'up' : 'down', tip: 'Restated expenditure and IDs reused for a different scheme' });
-    void carriedPrev;
-    return { steps, resid, counts: { p: p.length, c: c.length, carried: carried.length, left: left.length, newN: newS.length, reent: reent.length } };
+    if (!reused.length) steps.splice(4, 1);
+    // residual so the bridge always closes exactly; shown, never hidden
+    const resid = open27 - (open25 - spend - sum(left, 'tf') + revis + reusedD + sum(newS, 'tf') + sum(reent, 'tf'));
+    if (Math.abs(resid) > 0.5) steps.splice(steps.findIndex((x) => x.label === 'Opening 2026-27'), 0, { label: 'Other adjustments', v: resid, kind: resid >= 0 ? 'up' : 'down', tip: 'Rounding and other differences between the two books' });
+    return { steps, resid, spend, restated: restated.length, restSum, counts: { p: p.length, c: c.length, carried: carried.length, same: same.length, reused: reused.length, left: left.length, newN: newS.length, reent: reent.length } };
   };
 
   // ---- Duplicate candidates (C)

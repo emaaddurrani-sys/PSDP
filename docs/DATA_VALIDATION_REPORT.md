@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 by `node tests/make_reports.js` from `dashboard/src/finchecks.js` (the same checks shown live on `validation.html`). Amounts PKR million.
 
-**Result: 44 pass · 1 to verify · 0 fail · 5 information.**
+**Result: 49 pass · 1 to verify · 0 fail · 5 information.**
 
 | Area | Check | Source | Dashboard | Difference | Status | Note |
 |---|---|--:|--:|--:|---|---|
@@ -32,6 +32,11 @@ Generated 2026-12-01 by `node tests/make_reports.js` from `dashboard/src/finchec
 | Formulas | Throw-forward % = throw-forward ÷ approved cost × 100 | 0 | 0 |  | pass |  |
 | Formulas | Projected 30 Jun 2027 (allocation-based) = Σ additional funding = book throw-forward with negatives set to zero | 1,071,609.62 | 1,071,609.73 | 0.11 | pass | Book total 1071609.62 nets off schemes whose allocation exceeds need (negative printed throw-forward); the projection counts them at zero. |
 | Formulas | Current-year expenditure not deducted twice |  |  |  | pass | 2026-27 expenditure is to 30 Jun 2026 (no 2026-27 spending); the 2026-27 allocation is deducted once, capped at each scheme’s remaining need. |
+| Throw-forward consistency | Bridge “Spent in 2025-26” = history “Actual expenditure in the year” 2025-26 | 149,196.96 | 149,196.96 | 0 | pass |  |
+| Throw-forward consistency | Bridge “Cost revisions” = history “Net cost revisions” 2026-27 | -2,254.93 | -2,254.93 |  | pass |  |
+| Throw-forward consistency | FY 2024–25: same schemes + reused IDs + schemes that left = schemes in the book | 6,680 | 6,680 |  | pass |  |
+| Throw-forward consistency | FY 2025–26: same schemes + reused IDs + schemes that left = schemes in the book | 6,183 | 6,183 |  | pass |  |
+| Throw-forward consistency | Bridge from the 2025-26 opening to the 2026-27 opening closes | 0 | -0.03 |  | pass |  |
 | Anomalies | Expenditure exceeding approved cost (scheme-years) |  | 0 |  | pass | None in the three books |
 | Anomalies | Zero approved cost |  | 0 |  | pass |  |
 | Anomalies | Negative remaining liability |  | 0 |  | pass |  |

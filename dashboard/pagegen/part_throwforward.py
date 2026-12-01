@@ -56,7 +56,8 @@ script = '''<script data-purpose="throw-forward">
     if (S) steps.push({ label: 'Optimisation scenario', v: -S.used, kind: 'down', tip: `Scenario only: ${sc.label}` }, { label: 'After scenario', v: S.tfAfter, kind: 'end', tip: 'Scenario, not actual' });
     const inB = FUI.unit === 'B';
     PP.waterfall($('#e3-wf'), steps.map((s) => ({ ...s, v: inB ? s.v / 1000 : s.v, tip: `${s.tip || ''} · PKR ${f1(s.v)} M` })), { h: 300, aria: 'Throw-forward bridge, ' + (inB ? 'PKR billion' : 'PKR million'), fmt: inB ? f1 : f0 });
-    $('#e3-wf-note').innerHTML = `${inB ? 'PKR billion' : 'PKR million'}. ${f0(B.counts.carried)} schemes carried from 2025-26, ${f0(B.counts.left)} left, ${f0(B.counts.newN)} new and ${f0(B.counts.reent)} re-entered or moved in. ` +
+    $('#e3-wf-note').innerHTML = `${inB ? 'PKR billion' : 'PKR million'}. Of the ${f0(B.counts.p)} schemes in 2025-26: ${f0(B.counts.same)} carried into 2026-27 as the same scheme, ${f0(B.counts.reused)} PSDP IDs reused or re-scoped, ${f0(B.counts.left)} left. Added in 2026-27: ${f0(B.counts.newN)} new and ${f0(B.counts.reent)} re-entered or moved in. ` +
+      (B.restated ? `“Spent in 2025-26” is net of PKR ${f1(-B.restSum)} M of expenditure the books restated downward in ${f0(B.restated)} schemes. ` : '') +
       (Math.abs(B.resid) > 0.5 ? `Other adjustments of PKR ${f1(B.resid)} M (restated expenditure, reused IDs) are shown as their own bar.` : 'The bridge closes exactly; no balancing figure was needed.') + ' Bars after “Opening 2026-27” are estimates.';
     // E1
     const Y = FIN.tfYears(f);
@@ -75,11 +76,11 @@ script = '''<script data-purpose="throw-forward">
       { g: 'During the year' },
       { t: 'Annual allocation', d: 'original', get: (r) => r.alloc, fmt: M, ch: true },
       { t: 'Actual releases', d: 'not printed in the books', cell: () => NA('not reported') },
-      { t: 'Actual expenditure in the year', d: 'rise in cumulative expenditure, schemes in the next book', cell: (r) => (r.b === '2627' ? NA('not yet reported') : `${M(r.annual)}<span class="fin-note block">${f0(r.annualN)} schemes</span>`) },
-      { t: 'Net cost revisions', d: 'carried schemes, vs previous book', cell: (r) => (r.revised == null ? NA('no earlier book') : (r.revised >= 0 ? '+' : '') + M(r.revised)) },
+      { t: 'Actual expenditure in the year', d: 'same schemes in the next book; net of restatements', cell: (r) => (r.b === '2627' ? NA('not yet reported') : `${M(r.annual)}<span class="fin-note block">${f0(r.annualN)} schemes${r.restN ? ` · incl. ${M(r.restSum)} restated` : ''}</span>`) },
+      { t: 'Net cost revisions', d: 'same schemes, vs previous book', cell: (r) => (r.revised == null ? NA('no earlier book') : (r.revised >= 0 ? '+' : '') + M(r.revised)) },
       { g: 'Closing position (30 June)' },
-      { t: 'Closing throw-forward, actual', d: 'schemes carried to the next book', cell: (r) => (r.closingCarried == null ? NA('year not closed') : `${M(r.closingCarried)}<span class="fin-note block">${f0(r.closingN)} carried · ${f0(r.leftN)} left</span>`) },
-      { t: 'Projected closing throw-forward', d: 'estimate: allocations fully used', get: (r) => r.projected, fmt: M, ch: true, strong: true },
+      { t: 'Closing throw-forward, actual', d: 'same schemes only, at the next book’s revised cost', cell: (r) => (r.closingCarried == null ? NA('year not closed') : `${M(r.closingCarried)}<span class="fin-note block">${f0(r.closingN)} same · ${f0(r.reusedN)} IDs reused · ${f0(r.leftN)} left</span>`) },
+      { t: 'Projected closing throw-forward', d: 'all schemes, at that year’s cost, if allocations were fully used (the book’s printed throw-forward)', get: (r) => r.projected, fmt: M, ch: true, strong: true },
       { t: 'Throw-forward ÷ allocation', d: 'years of funding already committed', get: (r) => (r.alloc ? r.opening / r.alloc : null), fmt: (v) => (v == null ? '—' : f1(v) + ' yrs'), ch: true }
     ];
     const ncol = Y.length + 2;
@@ -87,8 +88,8 @@ script = '''<script data-purpose="throw-forward">
       ${ROWS.map((x) => x.g ? `<tr><td colspan="${ncol}" style="padding-top:12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--px-accent);font-weight:700">${esc(x.g)}</td></tr>`
         : `<tr><td><span style="${x.strong ? 'font-weight:700' : ''}">${esc(x.t)}</span>${x.d ? `<span class="fin-note block">${esc(x.d)}</span>` : ''}</td>${Y.map((r) => `<td class="n" style="${x.strong ? 'font-weight:700' : ''}">${x.cell ? x.cell(r) : x.fmt(x.get(r))}</td>`).join('')}<td class="n fin-note">${x.ch ? chg(x.get(Y[0]), x.get(Y[Y.length - 1])) : ''}</td></tr>`).join('')}
       </tbody></table></div>`;
-    $('#e1-x').onclick = () => { const H = ['Financial year', 'Unique schemes', 'New schemes', 'Approved cost', 'Cumulative expenditure at opening', 'Opening throw-forward', 'Annual allocation', 'Actual releases', 'Actual annual expenditure', 'Schemes with actual expenditure', 'Revised approved costs (net)', 'Closing throw-forward (carried schemes, actual)', 'Carried schemes', 'Schemes that left', 'Projected closing (allocation-based)', 'Book printed throw-forward'];
-      const R = Y.map((r) => [r.fy, r.n, r.newN, r.cost, r.exp, r.opening, r.alloc, 'Not reported', r.b === '2627' ? 'Not yet reported' : r.annual, r.annualN, r.revised, r.closingCarried, r.closingN, r.leftN, r.projected, r.printedTf]);
+    $('#e1-x').onclick = () => { const H = ['Financial year', 'Unique schemes', 'New schemes', 'Approved cost', 'Cumulative expenditure at opening', 'Opening throw-forward', 'Annual allocation', 'Actual releases', 'Actual annual expenditure', 'Schemes with actual expenditure', 'Revised approved costs (net)', 'Closing throw-forward (same schemes, actual)', 'Same schemes carried', 'PSDP IDs reused or re-scoped', 'Schemes that left', 'Projected closing (allocation-based)', 'Book printed throw-forward'];
+      const R = Y.map((r) => [r.fy, r.n, r.newN, r.cost, r.exp, r.opening, r.alloc, 'Not reported', r.b === '2627' ? 'Not yet reported' : r.annual, r.annualN, r.revised, r.closingCarried, r.closingN, r.reusedN, r.leftN, r.projected, r.printedTf]);
       if (!FUI.xlsx('PSDP_throw_forward_history.xlsx', [{ name: 'Throw-forward history', header: H, rows: R }])) FUI.csv('PSDP_throw_forward_history.csv', H, R); };
     // E4
     document.querySelectorAll('#e4-tabs [data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === tab)));
@@ -100,7 +101,7 @@ script = '''<script data-purpose="throw-forward">
     const top = vs.slice().sort((a, b) => b.tf - a.tf).slice(0, topN); const tt = tfOf(top);
     $('#e4-topsum').innerHTML = `Top ${topN} schemes carry <b>${money(tt)}</b>, <b>${share(tt)}</b> of the filtered provincial throw-forward. <button type="button" class="fin-btn" id="e4-open">Open in register</button>`;
     $('#e4-open').onclick = reg(`Top ${topN} schemes by remaining liability`, top);
-    FUI.stat($('#e4-toptab'), [{ t: '#', get: (r) => r.i, n: true, u: false }, { t: 'Scheme', get: (r) => r.v.title }, { t: 'Department', get: (r) => r.v.dept }, { t: 'Throw-forward', get: (r) => r.v.tf, n: true }, { t: 'Share', get: (r) => share(r.v.tf), n: true, u: false }],
+    FUI.stat($('#e4-toptab'), [{ t: '#', get: (r) => r.i, n: true, fmt: f0 }, { t: 'Scheme', get: (r) => r.v.title }, { t: 'Department', get: (r) => r.v.dept }, { t: 'Throw-forward', get: (r) => r.v.tf, n: true }, { t: 'Share', get: (r) => share(r.v.tf), n: true, u: false }],
       top.map((v, i) => ({ v, i: i + 1, go: () => { location.href = `scheme.html?id=${encodeURIComponent(v.id)}&fy=2627`; } })), { h: 430 });
     // E5
     if (!S) { $('#e5').innerHTML = '<p class="fin-note">No scenario yet. Open the optimisation page and choose a budget and strategy.</p>'; return; }

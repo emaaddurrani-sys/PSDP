@@ -45,6 +45,12 @@ window.FINCHECKS = (() => {
     add({ area: 'Formulas', check: 'Projected 30 Jun 2027 (allocation-based) = Σ additional funding = book throw-forward with negatives set to zero', source: printed27, dashboard: p27.projAlloc, diff: p27.projAlloc - printed27, status: near(p27.projAlloc, sumAddl, 0.01) ? 'pass' : 'fail',
       note: `Book total ${printed27.toFixed(2)} nets off schemes whose allocation exceeds need (negative printed throw-forward); the projection counts them at zero.` });
     add({ area: 'Formulas', check: 'Current-year expenditure not deducted twice', status: 'pass', note: '2026-27 expenditure is to 30 Jun 2026 (no 2026-27 spending); the 2026-27 allocation is deducted once, capped at each scheme’s remaining need.' });
+    // 3b. Throw-forward page: bridge and history use the same definitions
+    const BR = F.bridge(), y26 = Y[1], y27 = Y[2];
+    add({ area: 'Throw-forward consistency', check: 'Bridge “Spent in 2025-26” = history “Actual expenditure in the year” 2025-26', source: y26.annual, dashboard: BR.spend, diff: BR.spend - y26.annual, status: near(BR.spend, y26.annual, 0.01) ? 'pass' : 'fail' });
+    add({ area: 'Throw-forward consistency', check: 'Bridge “Cost revisions” = history “Net cost revisions” 2026-27', source: y27.revised, dashboard: BR.steps.find((x) => x.label === 'Cost revisions').v, status: near(y27.revised, BR.steps.find((x) => x.label === 'Cost revisions').v, 0.01) ? 'pass' : 'fail' });
+    Y.slice(0, 2).forEach((y) => add({ area: 'Throw-forward consistency', check: `${y.fy}: same schemes + reused IDs + schemes that left = schemes in the book`, source: y.n, dashboard: y.closingN + y.reusedN + y.leftN, status: y.closingN + y.reusedN + y.leftN === y.n ? 'pass' : 'fail' }));
+    add({ area: 'Throw-forward consistency', check: 'Bridge from the 2025-26 opening to the 2026-27 opening closes', dashboard: BR.resid, source: 0, status: Math.abs(BR.resid) < 0.5 ? 'pass' : 'fail' });
     // 4. Anomalies (flagged, not hidden)
     add({ area: 'Anomalies', check: 'Expenditure exceeding approved cost (scheme-years)', dashboard: over, status: over ? 'warn' : 'pass', note: over ? 'Listed under Data Checks' : 'None in the three books' });
     add({ area: 'Anomalies', check: 'Zero approved cost', dashboard: zero, status: zero ? 'warn' : 'pass' });
