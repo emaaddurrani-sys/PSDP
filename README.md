@@ -1,7 +1,28 @@
 # PSDP Pulse: source code
 
 Executive dashboard on Balochistan's Public Sector Development Programme (PSDP), Planning & Development Department, Government of Balochistan.
-This package is the code and data as published on 29 November 2026.
+This package is the code and data as published on 29 November 2026, upgraded in December 2026 with completion, budget optimisation, throw-forward and duplicate modules (see below).
+
+## Decision modules (December 2026 upgrade)
+
+| Page | Module |
+|---|---|
+| `summary.html` | Executive Overview: global filters, 14 clickable decision KPIs, live answers to the management questions |
+| `schemes.html`, `problematic.html`, `legacy.html` | Standard scheme registers (mandatory financial columns, column chooser, frozen name and header, filtered totals, Excel/CSV export) |
+| `completion.html` | FY 2026–2027 Completion Potential, expected completion, schemes with less than 50% throw-forward |
+| `optimize.html` | Strategic Completion & Budget Optimization: low-cost completions, savings/reallocation register, low-allocation affordable schemes, opportunity matrix, budget simulator (strategies A–F) |
+| `throwforward.html` | Provincial Throw-Forward & Development Liability Analysis: history, methodology, headline figures, bridge chart, concentration, post-optimisation throw-forward |
+| `duplicates.html` | Duplicate & Repetitive Schemes from the duplicate-scheme workbook (Categories 1–4) and the three-book history (Category 5), with side-by-side comparison and verification status |
+| `departments.html` | Department & Sector Performance |
+| `scheme.html?id=…` | Individual Scheme Intelligence: full history and profile of one scheme |
+| `validation.html` | Data validation and reconciliation report (live) |
+
+Shared code: `src/fin.js` (every formula), `src/finui.js` (filters, KPI cards, standard table, charts), `src/finchecks.js` (validation checks), `src/fin.css`, `src/xlsx.full.min.js` (SheetJS 0.18.5, Apache-2.0, for Excel export).
+Method: `docs/METHODOLOGY.md`. Reports: `docs/DATA_VALIDATION_REPORT.md`, `docs/DUPLICATE_RECONCILIATION_REPORT.md`. Screenshots: `docs/screenshots/`.
+
+**Rebuild** after changing data or page parts: `bash dashboard/pagegen/build_all.sh`. It runs `build_dupcands.py` (needs `pip install openpyxl rapidfuzz`), `bundle-data.py`, `nav.py`, `landing.py`, `make_pages.py` and the tests.
+**Tests:** `node tests/test_fin.js` (unit, integration and reconciliation tests; no packages needed). **Reports:** `node tests/make_reports.js`.
+**Deploy:** GitHub Pages publishes the `gh-pages` branch. Merge the feature branch into `gh-pages` once it is approved; the site updates within a minute or two.
 
 ## What is in it
 
