@@ -63,4 +63,6 @@ for name, active in (('summary.html', 'overview'), ('app.html', None)):
     p = D / name; s = p.read_text(encoding='utf-8')
     a = s.index('<nav class="p-3 space-y-6">'); b = s.index('</nav>', a) + len('</nav>')
     s = s[:a] + nav(active) + s[b:]
+    if 'src/switch.js' not in s:  # Dashboard | App switch
+        s = s.replace('</body>', '<script src="src/switch.js"></script>\n</body>', 1)
     p.write_text(s, encoding='utf-8'); print('nav written to', name)

@@ -83,7 +83,7 @@ def page(name, title_tag, nav, hdr, body, script):
     out = (h + EXTRA_HEAD + '</head>\n<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">\n'
            + sidebar(nav) + '\n<div class="flex-1 flex flex-col min-w-0">\n' + hdr + '<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">\n' + body + '\n</main>\n</div>\n'
            + '<script src="data/bundle.js"></script>\n<script src="src/tabulator.min.js"></script>\n<script src="src/xlsx.full.min.js"></script>\n<script src="src/tabs.js"></script>\n<script src="src/pages.js"></script>\n'
-           + '<script src="src/fin.js"></script>\n<script src="src/finui.js"></script>\n'
+           + '<script src="src/fin.js"></script>\n<script src="src/finui.js"></script>\n<script src="src/switch.js"></script>\n'
            + script + '\n</body></html>\n')
     (D / name).write_text(out, encoding='utf-8'); print('wrote', name, len(out))
 
