@@ -46,7 +46,7 @@ window.PP = (() => {
 
   // Light / dark (same choice as the Overview page, kept in this browser)
   const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) themeBtn.addEventListener('click', () => {
+  if (themeBtn && !window.PP_NO_THEME) themeBtn.addEventListener('click', () => {
     const light = !document.documentElement.classList.contains('light');
     document.documentElement.classList.toggle('light', light); document.documentElement.classList.toggle('dark', !light);
     try { localStorage.setItem('psdp-theme', light ? 'light' : 'dark'); } catch (e) { /* private window */ }
