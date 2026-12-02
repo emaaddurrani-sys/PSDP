@@ -66,6 +66,8 @@ def render(active=None):
     active = PARENT.get(active, active)
     out = ['<!-- BEGIN: PulseNav -->',
            '<header class="pg-top" data-purpose="pulse-navigation">',
+           '<button class="pg-ib pg-burger" id="pg-side-btn" type="button" aria-label="Open the side panel" aria-expanded="false" aria-controls="pg-side" title="Side panel ( [ )">'
+           '<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button>',
            '<a class="pg-brand" href="summary.html" aria-label="PSDP Pulse, Executive Overview">',
            '<img src="brand/pulse-emblem-128.png" alt="" width="36" height="36">',
            '<span class="pg-word"><b>PSDP</b><i>Pulse</i><span class="pg-dot" aria-hidden="true"></span></span></a>',

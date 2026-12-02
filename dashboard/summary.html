@@ -38,7 +38,8 @@
   // Pulse Glass: apply the saved appearance before the first paint (dark, light or match this device; dark by default)
   (function () { var p = 'dark'; try { p = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
     var t = p === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p;
-    var r = document.documentElement; r.classList.toggle('dark', t !== 'light'); r.classList.toggle('light', t === 'light'); })();
+    var r = document.documentElement; r.classList.toggle('dark', t !== 'light'); r.classList.toggle('light', t === 'light');
+    try { if (localStorage.getItem('psdp-side') === 'pinned' && innerWidth >= 1180) r.classList.add('pg-pinned', 'pg-noanim'); } catch (e) {} })();
 </script>
 <!-- BEGIN: PulseGlassHead -->
 <meta name="theme-color" content="#061D16">
@@ -51,6 +52,7 @@
 <body data-page="home" class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
 <!-- BEGIN: PulseNav -->
 <header class="pg-top" data-purpose="pulse-navigation">
+<button class="pg-ib pg-burger" id="pg-side-btn" type="button" aria-label="Open the side panel" aria-expanded="false" aria-controls="pg-side" title="Side panel ( [ )"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button>
 <a class="pg-brand" href="summary.html" aria-label="PSDP Pulse, Executive Overview">
 <img src="brand/pulse-emblem-128.png" alt="" width="36" height="36">
 <span class="pg-word"><b>PSDP</b><i>Pulse</i><span class="pg-dot" aria-hidden="true"></span></span></a>

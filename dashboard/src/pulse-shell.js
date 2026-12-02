@@ -89,6 +89,45 @@
     });
     document.body.appendChild(bottom);
 
+    /* ---------- side panel: slides in from the left, or stays pinned beside the page ---------- */
+    const side = document.createElement('aside'); side.id = 'pg-side'; side.className = 'pg-side pg-glass-3'; side.setAttribute('aria-label', 'All pages');
+    let sh = `<div class="pg-side-head"><a class="pg-brand" href="summary.html"><img src="brand/pulse-emblem-128.png" alt="" width="34" height="34"><span class="pg-word"><b>PSDP</b><i>Pulse</i><span class="pg-dot" aria-hidden="true"></span></span></a>
+      <button type="button" class="pg-ib pg-pin" aria-pressed="false" title="Keep the side panel open"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 16v5"/></svg></button>
+      <button type="button" class="pg-ib pg-x" aria-label="Close the side panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="pg-side-tag">Balochistan · Development Intelligence</p><nav class="pg-side-nav">`;
+    $$('.pg-menu').forEach((m) => { sh += m.innerHTML; });
+    const atlas = tabs.find((t) => !t.getAttribute('aria-controls'));
+    if (atlas) sh += `<h6>Balochistan development atlas</h6><a href="${atlas.getAttribute('href')}" data-nav="atlas"><span class="ic">${atlas.dataset.icon}</span><b>Development Atlas</b><span>Districts on the map, with money and risk</span></a>`;
+    sh += `</nav><div class="pg-side-foot"><span>Appearance</span><div class="pg-seg" role="radiogroup" aria-label="Appearance">
+      <button type="button" role="radio" data-theme="dark">Dark</button><button type="button" role="radio" data-theme="light">Light</button><button type="button" role="radio" data-theme="system">Device</button></div></div>`;
+    side.innerHTML = sh; document.body.appendChild(side);
+    const sideScrim = document.createElement('div'); sideScrim.className = 'pg-side-scrim'; document.body.appendChild(sideScrim);
+    const sbtn = $('#pg-side-btn');
+    const wide = () => matchMedia('(min-width: 1180px)').matches;
+    const pinned = () => { try { return localStorage.getItem('psdp-side') === 'pinned'; } catch (e) { return false; } };
+    const segMark = () => $$('.pg-seg button', side).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.theme === pref())));
+    const setSide = (open, focus) => {
+      side.classList.toggle('open', open); sideScrim.classList.toggle('open', open && !root.classList.contains('pg-pinned'));
+      sbtn && sbtn.setAttribute('aria-expanded', String(open)); side.inert = !open; segMark();
+      if (open && focus) { const a = $('a[aria-current="page"]', side) || $('a', side); a && a.focus({ preventScroll: true }); }
+    };
+    const setPin = (on) => {
+      try { localStorage.setItem('psdp-side', on ? 'pinned' : ''); } catch (e) {}
+      root.classList.toggle('pg-pinned', on && wide()); $('.pg-pin', side).setAttribute('aria-pressed', String(on));
+      setSide(on && wide(), false); requestAnimationFrame(settle);
+    };
+    sbtn && sbtn.addEventListener('click', (e) => { e.stopPropagation(); if (root.classList.contains('pg-pinned')) { setPin(false); setSide(false); } else setSide(!side.classList.contains('open'), true); });
+    $('.pg-x', side).addEventListener('click', () => { if (root.classList.contains('pg-pinned')) setPin(false); setSide(false); sbtn && sbtn.focus(); });
+    $('.pg-pin', side).addEventListener('click', () => setPin(!root.classList.contains('pg-pinned')));
+    $('.pg-seg', side).addEventListener('click', (e) => { const b = e.target.closest('button[data-theme]'); if (b) { setPref(b.dataset.theme); segMark(); } });
+    sideScrim.addEventListener('click', () => setSide(false));
+    side.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.classList.contains('pg-pinned')) { setSide(false); sbtn && sbtn.focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === '[' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); sbtn && sbtn.click(); } });
+    window.addEventListener('resize', () => { const on = pinned() && wide(); if (on !== root.classList.contains('pg-pinned')) { root.classList.toggle('pg-pinned', on); setSide(on); } });
+    document.addEventListener('pg:theme', segMark);
+    side.inert = true;
+    if (pinned() && wide()) { root.classList.add('pg-pinned', 'pg-noanim'); $('.pg-pin', side).setAttribute('aria-pressed', 'true'); setSide(true); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('pg-noanim'))); }
+
     /* ---------- command palette ---------- */
     const scrim = document.createElement('div'); scrim.className = 'pg-scrim'; scrim.setAttribute('role', 'dialog'); scrim.setAttribute('aria-modal', 'true'); scrim.setAttribute('aria-label', 'Search PSDP Pulse');
     scrim.innerHTML = `<div class="pg-pal pg-glass-3"><div class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>

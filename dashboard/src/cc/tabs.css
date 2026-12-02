@@ -1,0 +1,90 @@
+/* Tabulator grids for every table.
+   Layout rules adapted from Tabulator 6.3.1 (MIT licence, Oli Folkerd); colours follow the dashboard theme. */
+.tbz-src{display:none !important;}
+.tabulator{overflow:hidden;position:relative;text-align:left;transform:translateZ(0);}
+.tabulator[tabulator-layout=fitDataFill] .tabulator-tableholder .tabulator-table{min-width:100%;}
+.tabulator .tabulator-header{box-sizing:border-box;overflow:hidden;position:relative;white-space:nowrap;width:100%;}
+.tabulator .tabulator-header.tabulator-header-hidden{display:none;}
+.tabulator .tabulator-header .tabulator-header-contents{overflow:hidden;position:relative;}
+.tabulator .tabulator-header .tabulator-header-contents .tabulator-headers{display:inline-block;}
+.tabulator .tabulator-header .tabulator-col{box-sizing:border-box;display:inline-flex;flex-direction:column;justify-content:flex-start;overflow:hidden;position:relative;text-align:left;vertical-align:bottom;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content{box-sizing:border-box;position:relative;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title-holder{position:relative;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title{box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap;width:100%;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title.tabulator-col-title-wrap{text-overflow:clip;white-space:normal;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter{align-items:center;bottom:0;display:flex;position:absolute;right:4px;top:0;}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-sorter .tabulator-arrow{height:0;width:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:5px solid currentColor;opacity:.35;}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable.tabulator-col-sorter-element:hover{cursor:pointer;}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=ascending] .tabulator-col-sorter .tabulator-arrow{opacity:1;}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort=descending] .tabulator-col-sorter .tabulator-arrow{opacity:1;border-bottom:none;border-top:5px solid currentColor;}
+.tabulator .tabulator-tableholder{overflow:auto;position:relative;white-space:nowrap;width:100%;}
+.tabulator .tabulator-tableholder .tabulator-placeholder{align-items:center;box-sizing:border-box;display:flex;justify-content:center;min-width:100%;width:100%;}
+.tabulator .tabulator-tableholder .tabulator-table{display:inline-block;overflow:visible;position:relative;white-space:nowrap;}
+.tabulator .tabulator-footer{white-space:nowrap;}
+.tabulator .tabulator-footer .tabulator-footer-contents{align-items:center;display:flex;flex-direction:row;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.tabulator .tabulator-footer .tabulator-footer-contents:empty{display:none;}
+.tabulator .tabulator-footer .tabulator-paginator{flex:1;text-align:right;}
+.tabulator .tabulator-footer .tabulator-page-size{display:inline-block;}
+.tabulator .tabulator-footer .tabulator-page{display:inline-block;}
+.tabulator .tabulator-footer .tabulator-page:not([disabled]):hover{cursor:pointer;}
+.tabulator .tabulator-col-resize-handle{display:inline-block;margin-left:-3px;margin-right:-3px;position:relative;vertical-align:middle;width:6px;z-index:11;}
+.tabulator .tabulator-col-resize-handle:hover{cursor:ew-resize;}
+.tabulator .tabulator-col-resize-handle:last-of-type{margin-right:0;width:3px;}
+.tabulator .tabulator-col-resize-guide{height:100%;position:absolute;top:0;width:4px;background:var(--px-accent);opacity:.5;}
+.tabulator-row{box-sizing:border-box;min-height:22px;position:relative;}
+.tabulator-row .tabulator-cell{box-sizing:border-box;display:inline-block;overflow:hidden;position:relative;text-overflow:ellipsis;vertical-align:middle;white-space:nowrap;}
+
+/* Dashboard look */
+.tbz{font-size:var(--cds-font-size-caption);color:var(--color-fg);background:transparent;border:0;}
+.tbz .tabulator-header{background:color-mix(in srgb,var(--color-fg) 4%,var(--color-panel));border-bottom:1px solid var(--color-border-line);color:var(--color-fg-muted);}
+.tbz .tabulator-header .tabulator-col{background:transparent;border-right:0;}
+.tbz .tabulator-header .tabulator-col .tabulator-col-content{padding:9px 8px;}
+.tbz .tabulator-header .tabulator-col .tabulator-col-title{font-size:11px;font-weight:var(--cds-font-weight-medium);letter-spacing:.06em;text-transform:uppercase;padding-right:12px;white-space:normal;}
+.tbz .tabulator-header .tabulator-col.tabulator-sortable:hover,.tbz .tabulator-header .tabulator-col[aria-sort=ascending],.tbz .tabulator-header .tabulator-col[aria-sort=descending]{color:var(--px-accent);}
+.tbz .tabulator-header .tabulator-col[tabulator-field] .tabulator-col-title{text-align:inherit;}
+.tbz .tabulator-tableholder{background:transparent;}
+.tbz .tabulator-row{background:transparent;border-bottom:1px solid var(--color-border-line);}
+.tbz .tabulator-row.tabulator-row-even{background:color-mix(in srgb,var(--color-fg) 2.5%,transparent);}
+.tbz .tabulator-row:hover{background:color-mix(in srgb,var(--px-accent) 9%,transparent);}
+.tbz .tabulator-row.on{background:color-mix(in srgb,var(--px-accent) 14%,transparent);}
+.tbz .tabulator-cell{border-right:0;padding:7px 8px;white-space:normal;vertical-align:top;line-height:1.4;}
+.tbz .tabulator-cell[style*="text-align: right"]{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.tbz .tabulator-cell.tbz-fix{white-space:nowrap;}
+.tbz .tbz-w{display:contents;}
+.tbz.tbz-click .tabulator-row{cursor:pointer;}
+.tbz .tabulator-row:focus-visible{outline:2px solid var(--px-accent);outline-offset:-2px;}
+.tbz .tabulator-placeholder span{display:block;padding:18px 8px;color:var(--color-fg-muted);font-weight:400;}
+.tbz .tabulator-footer{background:transparent;border-top:1px solid var(--color-border-line);color:var(--color-fg-muted);padding:7px 8px;font-size:12px;}
+.tbz .tabulator-footer .tabulator-page,.tbz .tabulator-footer .tabulator-page-size{font:inherit;color:inherit;background:transparent;border:1px solid var(--color-border-line);border-radius:8px;padding:3px 9px;margin:0 2px;}
+.tbz .tabulator-footer .tabulator-page-size{background:var(--color-panel);margin-right:6px;}
+.tbz .tabulator-footer .tabulator-page.active{background:var(--px-accent);border-color:var(--px-accent);color:#FFFFFF;}
+.tbz .tabulator-footer .tabulator-page[disabled]{opacity:.4;}
+.px-tablewrap:has(> .tbz-box){overflow:visible;max-height:none;border:0;}
+
+/* Each table's own search box */
+.tbz-box{display:flex;flex-direction:column;gap:8px;}
+.tbz-box > .tbz{border:1px solid var(--color-border-line);border-radius:10px;}
+.tbz-bar{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;}
+.tbz-search{order:2;display:flex;align-items:center;gap:7px;flex:0 1 230px;width:230px;max-width:100%;padding:5px 10px;border:1px solid var(--color-border-line);border-radius:10px;background:var(--color-panel);color:var(--color-fg-muted);}
+.tbz-search:focus-within{border-color:var(--px-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--px-accent) 22%,transparent);}
+.tbz-search svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+/* the box is the label; the input inside stays plain (older page rules style every input) */
+.tbz-search input{flex:1;min-width:0;border:0 !important;outline:0;background:transparent !important;box-shadow:none !important;padding:0 !important;height:auto !important;border-radius:0 !important;color:var(--color-fg);font:inherit;font-size:12.5px;}
+.tbz-search input::placeholder{color:var(--color-fg-muted);}
+/* search sits in the top-right corner, the row count just before it */
+.tbz-count{order:1;margin-left:auto;font-size:12px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.dc .tbz-search{background:var(--dc-el);border-color:var(--dc-line);padding:4px 8px;}
+.dc .tbz-box{gap:6px;}
+
+/* Command Center tables keep its own colours */
+.dc .tbz{font-size:12.5px;}
+.dc .tbz .tabulator-header{background:var(--dc-el);border-color:var(--dc-line);color:var(--dc-mut);}
+.dc .tbz .tabulator-row{border-color:color-mix(in srgb,var(--dc-line) 60%,transparent);}
+.dc .tbz .tabulator-cell{padding:6px 8px;}
+.dc .tbz .tabulator-header .tabulator-col .tabulator-col-content{padding:7px 8px;}
+
+/* Year filter in each table's toolbar */
+.tbz-year{order:0;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-fg-muted);white-space:nowrap;}
+.tbz-ysel{padding:5px 8px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-panel);color:var(--color-fg);font:inherit;font-size:13px;}
+.dc .tbz-ysel{background:var(--dc-el);border-color:var(--dc-line);padding:3px 6px;}
+@media (max-width:640px){.tbz-search{flex:1 1 100%;width:auto;}}

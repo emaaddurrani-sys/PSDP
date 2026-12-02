@@ -95,7 +95,7 @@
     view.innerHTML = `<div class="view">
       <section class="hero">
         <span class="eyebrow"><i></i>FY 2026–27 · Balochistan PSDP</span>
-        <div class="ring" title="Financial progress of the portfolio"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="url(#gr)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - fp)}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs></svg><div class="t">${pct(fp)}<span>spent</span></div></div>
+        <div class="ring" title="Financial progress of the portfolio"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${R}" fill="none" stroke="url(#gr)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - fp)}"/><defs><linearGradient id="gr"><stop offset="0" style="stop-color:var(--ok)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient></defs></svg><div class="t">${pct(fp)}<span>spent</span></div></div>
         <div class="big num">${f1(PR.latest)}<small>PKR M</small></div>
         <div class="cap">Throw-forward today: what the province still owes on its development schemes (approved cost − expenditure to 30 Jun 2026)</div>
         <div class="row">
@@ -351,7 +351,7 @@
 
   // ---------- theme, install, offline ----------
   $('#theme').onclick = () => { const light = !document.documentElement.classList.contains('light'); document.documentElement.classList.toggle('light', light); document.documentElement.classList.toggle('dark', !light);
-    try { localStorage.setItem('psdp-theme', light ? 'light' : 'dark'); } catch (e) { /* ignore */ } document.querySelector('meta[name=theme-color]').content = light ? '#F4F6FB' : '#060914'; };
+    try { localStorage.setItem('psdp-theme', light ? 'light' : 'dark'); } catch (e) { /* ignore */ } document.querySelector('meta[name=theme-color]').content = light ? '#F5F6F8' : '#061D16'; };
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   let deferred = null; const inst = $('#install');

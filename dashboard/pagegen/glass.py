@@ -31,7 +31,8 @@ THEME_INIT = '''<script data-purpose="theme-init">
   // Pulse Glass: apply the saved appearance before the first paint (dark, light or match this device; dark by default)
   (function () { var p = 'dark'; try { p = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
     var t = p === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p;
-    var r = document.documentElement; r.classList.toggle('dark', t !== 'light'); r.classList.toggle('light', t === 'light'); })();
+    var r = document.documentElement; r.classList.toggle('dark', t !== 'light'); r.classList.toggle('light', t === 'light');
+    try { if (localStorage.getItem('psdp-side') === 'pinned' && innerWidth >= 1180) r.classList.add('pg-pinned', 'pg-noanim'); } catch (e) {} })();
 </script>'''
 HEAD_LINKS = '''<!-- BEGIN: PulseGlassHead -->
 <meta name="theme-color" content="#061D16">
