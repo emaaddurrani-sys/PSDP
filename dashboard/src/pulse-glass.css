@@ -361,7 +361,7 @@ html.pg-pinned .pg-top .pg-brand, html.pg-pinned .pg-top .pg-nav { display: none
 html.pg-pinned .pg-top .pg-tools { margin-left: auto; }
 html.pg-noanim .pg-side, html.pg-noanim body { transition: none !important; }
 body { transition: padding-left .4s var(--pg-ease); }
-@media (max-width: 1179px) { html.pg-pinned body { padding-left: 0; } }
+@media (max-width: 1023px) { html.pg-pinned body { padding-left: 0; } }
 @media print { .pg-side, .pg-side-scrim { display: none !important; } html.pg-pinned body { padding-left: 0; } }
 
 /* ---------- shared cards on every page: same language as the Overview ---------- */
@@ -393,3 +393,4 @@ body { transition: padding-left .4s var(--pg-ease); }
 .tabulator-row.tabulator-row-even { background: rgb(var(--tw-white) / .018) !important; }
 .tabulator-row:hover { background: rgb(var(--pg-brand-rgb) / .07) !important; }
 .fin-btn.pri { color: var(--pg-accent-ink) !important; }
+@media (max-width: 1360px) { html.pg-pinned .pg-kbd span, html.pg-pinned .pg-kbd kbd { display: none; } html.pg-pinned .ov-hero { grid-template-columns: 1fr; } html.pg-pinned .ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.pg-pinned .ov-row, html.pg-pinned .ov-row2 { grid-template-columns: 1fr; } }

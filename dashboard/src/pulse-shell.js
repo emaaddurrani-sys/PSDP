@@ -103,7 +103,7 @@
     side.innerHTML = sh; document.body.appendChild(side);
     const sideScrim = document.createElement('div'); sideScrim.className = 'pg-side-scrim'; document.body.appendChild(sideScrim);
     const sbtn = $('#pg-side-btn');
-    const wide = () => matchMedia('(min-width: 1180px)').matches;
+    const wide = () => matchMedia('(min-width: 1024px)').matches;
     const pinned = () => { try { return localStorage.getItem('psdp-side') === 'pinned'; } catch (e) { return false; } };
     const segMark = () => $$('.pg-seg button', side).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.theme === pref())));
     const setSide = (open, focus) => {
