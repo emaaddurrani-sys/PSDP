@@ -1,0 +1,1247 @@
+{
+ "recorded": "2026-12-02",
+ "note": "Financial outputs before the Emerald Glass redesign; tests/test_fin.js requires the engine to reproduce them exactly.",
+ "years": [
+  {
+   "fy": "FY 2024–25",
+   "n": 6680,
+   "newN": 2704,
+   "cost": 1354625.29,
+   "exp": 416090.98,
+   "opening": 938534.31,
+   "alloc": 247859.08,
+   "annual": 185074.02,
+   "closing": 749190.09,
+   "projected": 690675.54
+  },
+  {
+   "fy": "FY 2025–26",
+   "n": 6183,
+   "newN": 2550,
+   "cost": 1648312.93,
+   "exp": 504840.3,
+   "opening": 1143472.63,
+   "alloc": 279599.09,
+   "annual": 149196.96,
+   "closing": 822847.04,
+   "projected": 863873.7
+  },
+  {
+   "fy": "FY 2026–27",
+   "n": 5618,
+   "newN": 1857,
+   "cost": 1941539.7,
+   "exp": 622937.28,
+   "opening": 1318602.42,
+   "alloc": 246992.8,
+   "annual": 0,
+   "closing": null,
+   "projected": 1071609.73
+  }
+ ],
+ "portfolio2627": {
+  "n": 5618,
+  "newN": 1857,
+  "cost": 1941539.7,
+  "alloc": 246992.8,
+  "exp": 622937.28,
+  "tf": 1318602.42,
+  "addl": 1071609.73,
+  "surplus": 0.11
+ },
+ "projection": {
+  "opening": 1318602.42,
+  "projAlloc": 1071609.73,
+  "projUtil": 1114078.35
+ },
+ "bridge": [
+  [
+   "Opening 2025-26",
+   1143472.63
+  ],
+  [
+   "Spent in 2025-26",
+   -149196.96
+  ],
+  [
+   "Left after 2025-26",
+   -151176.63
+  ],
+  [
+   "Cost revisions",
+   -2254.93
+  ],
+  [
+   "Reused / re-scoped IDs",
+   1542.81
+  ],
+  [
+   "New schemes 2026-27",
+   387916.77
+  ],
+  [
+   "Re-entered / moved in",
+   88298.76
+  ],
+  [
+   "Opening 2026-27",
+   1318602.42
+  ],
+  [
+   "Allocation 2026-27",
+   -246992.69
+  ],
+  [
+   "Projected 30 Jun 2027",
+   1071609.73
+  ]
+ ],
+ "completion": {
+  "full": {
+   "n": 2011,
+   "newN": 1014,
+   "cost": 86818.65,
+   "alloc": 36465.31,
+   "exp": 50353.45,
+   "tf": 36465.2,
+   "addl": 0,
+   "surplus": 0.11
+  },
+  "minor": {
+   "n": 87,
+   "newN": 2,
+   "cost": 43367.47,
+   "alloc": 1257.53,
+   "exp": 40327.07,
+   "tf": 3040.4,
+   "addl": 1782.87,
+   "surplus": 0
+  },
+  "moderate": {
+   "n": 136,
+   "newN": 18,
+   "cost": 83274.1,
+   "alloc": 4655.44,
+   "exp": 62613.32,
+   "tf": 20660.78,
+   "addl": 16005.34,
+   "surplus": 0
+  },
+  "substantial": {
+   "n": 1014,
+   "newN": 95,
+   "cost": 463397.32,
+   "alloc": 71612.72,
+   "exp": 211152.38,
+   "tf": 252244.94,
+   "addl": 180632.22,
+   "surplus": 0
+  },
+  "uncertain": {
+   "n": 440,
+   "newN": 13,
+   "cost": 167463.3,
+   "alloc": 36738.17,
+   "exp": 111481.72,
+   "tf": 55981.58,
+   "addl": 19243.41,
+   "surplus": 0
+  },
+  "unlikely": {
+   "n": 1930,
+   "newN": 715,
+   "cost": 1097218.86,
+   "alloc": 96263.63,
+   "exp": 147009.34,
+   "tf": 950209.52,
+   "addl": 853945.89,
+   "surplus": 0
+  },
+  "nodata": {
+   "n": 0,
+   "newN": 0,
+   "cost": 0,
+   "alloc": 0,
+   "exp": 0,
+   "tf": 0,
+   "addl": 0,
+   "surplus": 0
+  }
+ },
+ "tfBands": {
+  "z": 0,
+  "vl": 326,
+  "l": 444,
+  "m": 1175,
+  "h": 1108,
+  "vh": 2565
+ },
+ "problematic": 960,
+ "legacy": 421,
+ "lt50": 1945,
+ "duplicates": {
+  "1": 8,
+  "2": 1,
+  "3": 23,
+  "4": 231,
+  "5": 284
+ },
+ "optimiser": {
+  "A@100": {
+   "n": 45,
+   "used": 97.76,
+   "tfAfter": 1071511.97
+  },
+  "B@100": {
+   "n": 24,
+   "used": 98.97,
+   "tfAfter": 1071510.76
+  },
+  "C@100": {
+   "n": 24,
+   "used": 99.12,
+   "tfAfter": 1071510.61
+  },
+  "D@100": {
+   "n": 45,
+   "used": 97.76,
+   "tfAfter": 1071511.97
+  },
+  "E@100": {
+   "n": 24,
+   "used": 99.9,
+   "tfAfter": 1071509.83
+  },
+  "F@100": {
+   "n": 45,
+   "used": 97.76,
+   "tfAfter": 1071511.97
+  },
+  "A@1000": {
+   "n": 153,
+   "used": 992.23,
+   "tfAfter": 1070617.5
+  },
+  "B@1000": {
+   "n": 54,
+   "used": 999.74,
+   "tfAfter": 1070609.99
+  },
+  "C@1000": {
+   "n": 58,
+   "used": 999.49,
+   "tfAfter": 1070610.24
+  },
+  "D@1000": {
+   "n": 153,
+   "used": 992.23,
+   "tfAfter": 1070617.5
+  },
+  "E@1000": {
+   "n": 37,
+   "used": 999.52,
+   "tfAfter": 1070610.21
+  },
+  "F@1000": {
+   "n": 145,
+   "used": 992.8,
+   "tfAfter": 1070616.93
+  },
+  "A@5000": {
+   "n": 375,
+   "used": 4992.57,
+   "tfAfter": 1066617.16
+  },
+  "B@5000": {
+   "n": 107,
+   "used": 4997.46,
+   "tfAfter": 1066612.27
+  },
+  "C@5000": {
+   "n": 144,
+   "used": 4998.62,
+   "tfAfter": 1066611.11
+  },
+  "D@5000": {
+   "n": 375,
+   "used": 4992.57,
+   "tfAfter": 1066617.16
+  },
+  "E@5000": {
+   "n": 45,
+   "used": 4999.28,
+   "tfAfter": 1066610.45
+  },
+  "F@5000": {
+   "n": 340,
+   "used": 4985.54,
+   "tfAfter": 1066624.19
+  }
+ },
+ "departments": {
+  "Agriculture": {
+   "n": 109,
+   "newN": 58,
+   "cost": 61498.3,
+   "alloc": 4451.37,
+   "exp": 16921.4,
+   "tf": 44576.9,
+   "addl": 40125.53,
+   "surplus": 0
+  },
+  "Balochistan Development Authority": {
+   "n": 16,
+   "newN": 0,
+   "cost": 11199.19,
+   "alloc": 208.74,
+   "exp": 7812.74,
+   "tf": 3386.45,
+   "addl": 3177.71,
+   "surplus": 0
+  },
+  "Board Of Revenue": {
+   "n": 19,
+   "newN": 4,
+   "cost": 24502.48,
+   "alloc": 2831.02,
+   "exp": 5373.65,
+   "tf": 19128.83,
+   "addl": 16297.81,
+   "surplus": 0
+  },
+  "Communication & Works": {
+   "n": 1379,
+   "newN": 348,
+   "cost": 388287.84,
+   "alloc": 29389.42,
+   "exp": 158055.89,
+   "tf": 230231.95,
+   "addl": 200842.57,
+   "surplus": 0.04
+  },
+  "Culture, Tourism & Archives": {
+   "n": 44,
+   "newN": 10,
+   "cost": 5638.66,
+   "alloc": 285.02,
+   "exp": 2012.84,
+   "tf": 3625.82,
+   "addl": 3340.8,
+   "surplus": 0
+  },
+  "Energy": {
+   "n": 316,
+   "newN": 95,
+   "cost": 33563.04,
+   "alloc": 5313.29,
+   "exp": 10973.21,
+   "tf": 22589.83,
+   "addl": 17276.54,
+   "surplus": 0
+  },
+  "Environment": {
+   "n": 5,
+   "newN": 1,
+   "cost": 780,
+   "alloc": 62.25,
+   "exp": 190.83,
+   "tf": 589.17,
+   "addl": 526.92,
+   "surplus": 0
+  },
+  "Excise, Taxation": {
+   "n": 4,
+   "newN": 2,
+   "cost": 1472.88,
+   "alloc": 60.18,
+   "exp": 1053.67,
+   "tf": 419.21,
+   "addl": 359.03,
+   "surplus": 0
+  },
+  "Finance": {
+   "n": 2,
+   "newN": 0,
+   "cost": 323.53,
+   "alloc": 15.77,
+   "exp": 25.27,
+   "tf": 298.26,
+   "addl": 282.49,
+   "surplus": 0
+  },
+  "Fishiries": {
+   "n": 21,
+   "newN": 3,
+   "cost": 25996.03,
+   "alloc": 2395.93,
+   "exp": 10781.79,
+   "tf": 15214.24,
+   "addl": 12818.31,
+   "surplus": 0
+  },
+  "Food": {
+   "n": 3,
+   "newN": 0,
+   "cost": 446.36,
+   "alloc": 9,
+   "exp": 330.1,
+   "tf": 116.26,
+   "addl": 107.26,
+   "surplus": 0
+  },
+  "Forest & Wildlife": {
+   "n": 22,
+   "newN": 4,
+   "cost": 13073.09,
+   "alloc": 977.74,
+   "exp": 6593.59,
+   "tf": 6479.5,
+   "addl": 5501.76,
+   "surplus": 0
+  },
+  "Gwadar Development Authority": {
+   "n": 3,
+   "newN": 0,
+   "cost": 3852.5,
+   "alloc": 146.03,
+   "exp": 1581.52,
+   "tf": 2270.98,
+   "addl": 2124.95,
+   "surplus": 0
+  },
+  "Health": {
+   "n": 259,
+   "newN": 65,
+   "cost": 127538.34,
+   "alloc": 6562.47,
+   "exp": 43569.61,
+   "tf": 83968.73,
+   "addl": 77406.26,
+   "surplus": 0
+  },
+  "Higher Education": {
+   "n": 143,
+   "newN": 11,
+   "cost": 59508.97,
+   "alloc": 2329.42,
+   "exp": 31444.78,
+   "tf": 28064.19,
+   "addl": 25734.77,
+   "surplus": 0
+  },
+  "Home & Tribal Affairs": {
+   "n": 45,
+   "newN": 9,
+   "cost": 73975.79,
+   "alloc": 12972,
+   "exp": 6575.38,
+   "tf": 67400.41,
+   "addl": 54428.42,
+   "surplus": 0.01
+  },
+  "Industries & Commerce": {
+   "n": 17,
+   "newN": 2,
+   "cost": 25412.02,
+   "alloc": 4250.92,
+   "exp": 2484.65,
+   "tf": 22927.37,
+   "addl": 18676.45,
+   "surplus": 0
+  },
+  "Information": {
+   "n": 5,
+   "newN": 3,
+   "cost": 3083.71,
+   "alloc": 219.48,
+   "exp": 61.9,
+   "tf": 3021.81,
+   "addl": 2802.33,
+   "surplus": 0
+  },
+  "Irrigation": {
+   "n": 455,
+   "newN": 104,
+   "cost": 268683.61,
+   "alloc": 27842.53,
+   "exp": 84998.27,
+   "tf": 183685.34,
+   "addl": 155842.83,
+   "surplus": 0.02
+  },
+  "Labour & Manpower": {
+   "n": 5,
+   "newN": 1,
+   "cost": 1599.68,
+   "alloc": 58.29,
+   "exp": 820.2,
+   "tf": 779.48,
+   "addl": 721.19,
+   "surplus": 0
+  },
+  "Law & Parlimentary Affairs": {
+   "n": 6,
+   "newN": 4,
+   "cost": 390,
+   "alloc": 49.1,
+   "exp": 76,
+   "tf": 314,
+   "addl": 264.9,
+   "surplus": 0
+  },
+  "Livestock & Dairy Development": {
+   "n": 37,
+   "newN": 5,
+   "cost": 6770.46,
+   "alloc": 1024.05,
+   "exp": 2765.98,
+   "tf": 4004.48,
+   "addl": 2980.43,
+   "surplus": 0
+  },
+  "Local Government & Rural Development": {
+   "n": 645,
+   "newN": 384,
+   "cost": 28213.48,
+   "alloc": 8490.61,
+   "exp": 6980.9,
+   "tf": 21232.58,
+   "addl": 12741.99,
+   "surplus": 0.02
+  },
+  "Mines & Minerals": {
+   "n": 13,
+   "newN": 2,
+   "cost": 3604.63,
+   "alloc": 144.81,
+   "exp": 1454.91,
+   "tf": 2149.72,
+   "addl": 2004.91,
+   "surplus": 0
+  },
+  "Minority Affairs": {
+   "n": 48,
+   "newN": 20,
+   "cost": 2172,
+   "alloc": 663.33,
+   "exp": 793.47,
+   "tf": 1378.53,
+   "addl": 715.2,
+   "surplus": 0
+  },
+  "Multi-Departmental": {
+   "n": 27,
+   "newN": 3,
+   "cost": 277224.09,
+   "alloc": 55806.48,
+   "exp": 79197.66,
+   "tf": 198026.43,
+   "addl": 142219.95,
+   "surplus": 0
+  },
+  "Physical Planning & Housing": {
+   "n": 132,
+   "newN": 39,
+   "cost": 83395.31,
+   "alloc": 8168.95,
+   "exp": 25075.85,
+   "tf": 58319.46,
+   "addl": 50150.51,
+   "surplus": 0
+  },
+  "Planning & Development": {
+   "n": 20,
+   "newN": 13,
+   "cost": 46767.09,
+   "alloc": 11606.62,
+   "exp": 1339.54,
+   "tf": 45427.55,
+   "addl": 33820.93,
+   "surplus": 0
+  },
+  "Population Welfare": {
+   "n": 3,
+   "newN": 1,
+   "cost": 1085,
+   "alloc": 34.33,
+   "exp": 282.5,
+   "tf": 802.5,
+   "addl": 768.17,
+   "surplus": 0
+  },
+  "Prosecution": {
+   "n": 3,
+   "newN": 1,
+   "cost": 3000,
+   "alloc": 243.17,
+   "exp": 561.08,
+   "tf": 2438.92,
+   "addl": 2195.75,
+   "surplus": 0
+  },
+  "Provincial Disaster Management Authority": {
+   "n": 7,
+   "newN": 2,
+   "cost": 27597.96,
+   "alloc": 2766.44,
+   "exp": 8419.84,
+   "tf": 19178.12,
+   "addl": 16411.68,
+   "surplus": 0
+  },
+  "Provincial Transport Authority": {
+   "n": 8,
+   "newN": 1,
+   "cost": 7860.22,
+   "alloc": 2538.96,
+   "exp": 2647.36,
+   "tf": 5212.86,
+   "addl": 2673.9,
+   "surplus": 0
+  },
+  "Public Health Engineering": {
+   "n": 788,
+   "newN": 319,
+   "cost": 59226.94,
+   "alloc": 7605.28,
+   "exp": 28767.96,
+   "tf": 30458.98,
+   "addl": 22853.71,
+   "surplus": 0.01
+  },
+  "Quetta Development Authority": {
+   "n": 20,
+   "newN": 20,
+   "cost": 943,
+   "alloc": 685,
+   "exp": 0,
+   "tf": 943,
+   "addl": 258,
+   "surplus": 0
+  },
+  "Religious Affairs & Inter Faith Harmony": {
+   "n": 9,
+   "newN": 0,
+   "cost": 735,
+   "alloc": 34.14,
+   "exp": 363.62,
+   "tf": 371.38,
+   "addl": 337.24,
+   "surplus": 0
+  },
+  "School Education": {
+   "n": 234,
+   "newN": 53,
+   "cost": 161074.62,
+   "alloc": 21948.17,
+   "exp": 38239.34,
+   "tf": 122835.28,
+   "addl": 100887.12,
+   "surplus": 0.01
+  },
+  "Science & Information Technology": {
+   "n": 15,
+   "newN": 4,
+   "cost": 35357.37,
+   "alloc": 15942.99,
+   "exp": 9430.13,
+   "tf": 25927.24,
+   "addl": 9984.25,
+   "surplus": 0
+  },
+  "Services & General Administration Department": {
+   "n": 15,
+   "newN": 2,
+   "cost": 10115.48,
+   "alloc": 176.39,
+   "exp": 4795.61,
+   "tf": 5319.87,
+   "addl": 5143.48,
+   "surplus": 0
+  },
+  "Social Welfare": {
+   "n": 38,
+   "newN": 5,
+   "cost": 3710.48,
+   "alloc": 399.36,
+   "exp": 1272.59,
+   "tf": 2437.89,
+   "addl": 2038.53,
+   "surplus": 0
+  },
+  "Sports": {
+   "n": 112,
+   "newN": 14,
+   "cost": 16708.87,
+   "alloc": 645.36,
+   "exp": 7615.02,
+   "tf": 9093.85,
+   "addl": 8448.49,
+   "surplus": 0
+  },
+  "Urban Planning & Development": {
+   "n": 549,
+   "newN": 242,
+   "cost": 33196.79,
+   "alloc": 7564.06,
+   "exp": 10068.71,
+   "tf": 23128.08,
+   "addl": 15564.02,
+   "surplus": 0
+  },
+  "Women Developement": {
+   "n": 17,
+   "newN": 3,
+   "cost": 1954.89,
+   "alloc": 74.33,
+   "exp": 1127.92,
+   "tf": 826.97,
+   "addl": 752.64,
+   "surplus": 0
+  }
+ },
+ "sectors": {
+  "Agriculture, Livestock & Environment": {
+   "n": 194,
+   "newN": 71,
+   "cost": 106971.43,
+   "alloc": 8880.31,
+   "exp": 37280.03,
+   "tf": 69691.4,
+   "addl": 60811.09,
+   "surplus": 0
+  },
+  "Economy, Industry & Tourism": {
+   "n": 111,
+   "newN": 32,
+   "cost": 115987.62,
+   "alloc": 29935.41,
+   "exp": 17815.58,
+   "tf": 98172.04,
+   "addl": 68236.63,
+   "surplus": 0
+  },
+  "Education": {
+   "n": 379,
+   "newN": 65,
+   "cost": 221063.59,
+   "alloc": 24367.59,
+   "exp": 69745.71,
+   "tf": 151317.88,
+   "addl": 126950.3,
+   "surplus": 0.01
+  },
+  "Energy": {
+   "n": 316,
+   "newN": 95,
+   "cost": 33563.04,
+   "alloc": 5313.29,
+   "exp": 10973.21,
+   "tf": 22589.83,
+   "addl": 17276.54,
+   "surplus": 0
+  },
+  "Governance & Public Services": {
+   "n": 140,
+   "newN": 32,
+   "cost": 160672.14,
+   "alloc": 20044.22,
+   "exp": 30866.91,
+   "tf": 129805.23,
+   "addl": 109761.02,
+   "surplus": 0.01
+  },
+  "Health": {
+   "n": 261,
+   "newN": 65,
+   "cost": 128593.34,
+   "alloc": 6566.8,
+   "exp": 43852.11,
+   "tf": 84741.23,
+   "addl": 78174.43,
+   "surplus": 0
+  },
+  "Irrigation & Dams": {
+   "n": 453,
+   "newN": 102,
+   "cost": 253473.51,
+   "alloc": 27838.43,
+   "exp": 84998.27,
+   "tf": 168475.24,
+   "addl": 140636.83,
+   "surplus": 0.02
+  },
+  "Multi-Sector & Other": {
+   "n": 27,
+   "newN": 3,
+   "cost": 277224.09,
+   "alloc": 55806.48,
+   "exp": 79197.66,
+   "tf": 198026.43,
+   "addl": 142219.95,
+   "surplus": 0
+  },
+  "Roads & Transport": {
+   "n": 1394,
+   "newN": 345,
+   "cost": 406980.25,
+   "alloc": 32050.62,
+   "exp": 168345.99,
+   "tf": 238634.26,
+   "addl": 206583.68,
+   "surplus": 0.04
+  },
+  "Social Protection & Community": {
+   "n": 224,
+   "newN": 42,
+   "cost": 25281.24,
+   "alloc": 1816.52,
+   "exp": 11172.62,
+   "tf": 14108.62,
+   "addl": 12292.1,
+   "surplus": 0
+  },
+  "Urban & Local Development": {
+   "n": 1329,
+   "newN": 685,
+   "cost": 134307.41,
+   "alloc": 24478.75,
+   "exp": 39433.23,
+   "tf": 94874.18,
+   "addl": 70395.45,
+   "surplus": 0.02
+  },
+  "Water Supply & Sanitation": {
+   "n": 790,
+   "newN": 320,
+   "cost": 77422.04,
+   "alloc": 9894.38,
+   "exp": 29255.96,
+   "tf": 48166.08,
+   "addl": 38271.71,
+   "surplus": 0.01
+  }
+ },
+ "districts": {
+  "Awaran": {
+   "n": 137,
+   "newN": 42,
+   "cost": 46712.58,
+   "alloc": 2975.2,
+   "exp": 15462.38,
+   "tf": 31250.2,
+   "addl": 28275,
+   "surplus": 0
+  },
+  "Barkhan": {
+   "n": 102,
+   "newN": 44,
+   "cost": 11409.92,
+   "alloc": 1143.29,
+   "exp": 3681.35,
+   "tf": 7728.57,
+   "addl": 6585.28,
+   "surplus": 0
+  },
+  "Barshore": {
+   "n": 5,
+   "newN": 5,
+   "cost": 305,
+   "alloc": 180,
+   "exp": 0,
+   "tf": 305,
+   "addl": 125,
+   "surplus": 0
+  },
+  "Bela": {
+   "n": 144,
+   "newN": 30,
+   "cost": 31650.47,
+   "alloc": 1686.94,
+   "exp": 7330.27,
+   "tf": 24320.2,
+   "addl": 22633.26,
+   "surplus": 0
+  },
+  "Chagai": {
+   "n": 80,
+   "newN": 9,
+   "cost": 22271.86,
+   "alloc": 3059.38,
+   "exp": 9791.61,
+   "tf": 12480.25,
+   "addl": 9420.87,
+   "surplus": 0
+  },
+  "Chaman": {
+   "n": 54,
+   "newN": 13,
+   "cost": 10333.23,
+   "alloc": 928.01,
+   "exp": 2176.84,
+   "tf": 8156.39,
+   "addl": 7228.38,
+   "surplus": 0
+  },
+  "Dera Bugti": {
+   "n": 112,
+   "newN": 7,
+   "cost": 43914.48,
+   "alloc": 5680.17,
+   "exp": 26020.36,
+   "tf": 17894.12,
+   "addl": 12213.95,
+   "surplus": 0
+  },
+  "Duki": {
+   "n": 47,
+   "newN": 9,
+   "cost": 7560.04,
+   "alloc": 827.29,
+   "exp": 3984.5,
+   "tf": 3575.54,
+   "addl": 2748.25,
+   "surplus": 0
+  },
+  "Gwadar": {
+   "n": 114,
+   "newN": 23,
+   "cost": 48071.64,
+   "alloc": 7063.11,
+   "exp": 18213.13,
+   "tf": 29858.51,
+   "addl": 22795.4,
+   "surplus": 0
+  },
+  "Harnai": {
+   "n": 30,
+   "newN": 8,
+   "cost": 3184.23,
+   "alloc": 345.93,
+   "exp": 1220.39,
+   "tf": 1963.84,
+   "addl": 1617.91,
+   "surplus": 0
+  },
+  "Hub": {
+   "n": 169,
+   "newN": 29,
+   "cost": 39900.22,
+   "alloc": 2597.5,
+   "exp": 9598.86,
+   "tf": 30301.36,
+   "addl": 27703.88,
+   "surplus": 0.02
+  },
+  "Jaffarabad": {
+   "n": 102,
+   "newN": 27,
+   "cost": 11175.33,
+   "alloc": 975.73,
+   "exp": 5809.49,
+   "tf": 5365.84,
+   "addl": 4390.11,
+   "surplus": 0
+  },
+  "Jhal Magsi": {
+   "n": 36,
+   "newN": 12,
+   "cost": 16081.06,
+   "alloc": 787.11,
+   "exp": 6745.71,
+   "tf": 9335.35,
+   "addl": 8548.24,
+   "surplus": 0
+  },
+  "Kachhi": {
+   "n": 132,
+   "newN": 50,
+   "cost": 14606.48,
+   "alloc": 1810.75,
+   "exp": 6234.14,
+   "tf": 8372.34,
+   "addl": 6561.6,
+   "surplus": 0.01
+  },
+  "Kalat": {
+   "n": 116,
+   "newN": 38,
+   "cost": 13225.89,
+   "alloc": 1196.7,
+   "exp": 5543.39,
+   "tf": 7682.5,
+   "addl": 6485.8,
+   "surplus": 0
+  },
+  "Kech": {
+   "n": 374,
+   "newN": 124,
+   "cost": 80093.37,
+   "alloc": 6729,
+   "exp": 30721.01,
+   "tf": 49372.36,
+   "addl": 42643.37,
+   "surplus": 0.01
+  },
+  "Kharan": {
+   "n": 66,
+   "newN": 11,
+   "cost": 32452.4,
+   "alloc": 2468.42,
+   "exp": 14111.21,
+   "tf": 18341.19,
+   "addl": 15872.78,
+   "surplus": 0.01
+  },
+  "Khuzdar": {
+   "n": 395,
+   "newN": 164,
+   "cost": 25574.7,
+   "alloc": 3447.69,
+   "exp": 9179.59,
+   "tf": 16395.11,
+   "addl": 12947.42,
+   "surplus": 0
+  },
+  "Kohlu": {
+   "n": 68,
+   "newN": 25,
+   "cost": 8826.31,
+   "alloc": 827.84,
+   "exp": 3218.37,
+   "tf": 5607.94,
+   "addl": 4780.1,
+   "surplus": 0
+  },
+  "Loralai": {
+   "n": 85,
+   "newN": 17,
+   "cost": 21795.62,
+   "alloc": 1374.73,
+   "exp": 9687.59,
+   "tf": 12108.03,
+   "addl": 10733.3,
+   "surplus": 0
+  },
+  "Mastung": {
+   "n": 164,
+   "newN": 63,
+   "cost": 11938.26,
+   "alloc": 1761.23,
+   "exp": 4142.53,
+   "tf": 7795.73,
+   "addl": 6034.5,
+   "surplus": 0
+  },
+  "Musa Khail": {
+   "n": 46,
+   "newN": 8,
+   "cost": 11533.76,
+   "alloc": 388.21,
+   "exp": 4771.6,
+   "tf": 6762.16,
+   "addl": 6373.95,
+   "surplus": 0
+  },
+  "Naseerabad": {
+   "n": 148,
+   "newN": 61,
+   "cost": 30703.04,
+   "alloc": 2204.75,
+   "exp": 9051.17,
+   "tf": 21651.87,
+   "addl": 19447.12,
+   "surplus": 0
+  },
+  "Nushki": {
+   "n": 90,
+   "newN": 32,
+   "cost": 8230.19,
+   "alloc": 1156.41,
+   "exp": 3673.67,
+   "tf": 4556.52,
+   "addl": 3400.11,
+   "surplus": 0
+  },
+  "Outside Balochistan": {
+   "n": 1,
+   "newN": 0,
+   "cost": 1861.89,
+   "alloc": 10,
+   "exp": 483,
+   "tf": 1378.89,
+   "addl": 1368.89,
+   "surplus": 0
+  },
+  "Panjgur": {
+   "n": 109,
+   "newN": 46,
+   "cost": 18931.69,
+   "alloc": 1066.13,
+   "exp": 7599.77,
+   "tf": 11331.92,
+   "addl": 10265.8,
+   "surplus": 0.01
+  },
+  "Pishin": {
+   "n": 290,
+   "newN": 109,
+   "cost": 28438.72,
+   "alloc": 3141.85,
+   "exp": 11169.12,
+   "tf": 17269.6,
+   "addl": 14127.78,
+   "surplus": 0.03
+  },
+  "Provincial": {
+   "n": 365,
+   "newN": 56,
+   "cost": 885876.11,
+   "alloc": 144130.52,
+   "exp": 237156.48,
+   "tf": 648719.63,
+   "addl": 504589.11,
+   "surplus": 0
+  },
+  "Qilla Abdullah": {
+   "n": 115,
+   "newN": 50,
+   "cost": 15390.13,
+   "alloc": 1470.73,
+   "exp": 6552.97,
+   "tf": 8837.16,
+   "addl": 7366.43,
+   "surplus": 0
+  },
+  "Qilla Saifullah": {
+   "n": 110,
+   "newN": 29,
+   "cost": 26107.46,
+   "alloc": 2254.29,
+   "exp": 7923.4,
+   "tf": 18184.06,
+   "addl": 15929.77,
+   "surplus": 0
+  },
+  "Quetta": {
+   "n": 1015,
+   "newN": 323,
+   "cost": 259764.24,
+   "alloc": 25299.65,
+   "exp": 106768.25,
+   "tf": 152995.99,
+   "addl": 127696.36,
+   "surplus": 0.02
+  },
+  "Sherani": {
+   "n": 17,
+   "newN": 3,
+   "cost": 7053.23,
+   "alloc": 290.05,
+   "exp": 3564.61,
+   "tf": 3488.62,
+   "addl": 3198.57,
+   "surplus": 0
+  },
+  "Sibi": {
+   "n": 89,
+   "newN": 43,
+   "cost": 8679.37,
+   "alloc": 1282.66,
+   "exp": 3306.25,
+   "tf": 5373.12,
+   "addl": 4090.46,
+   "surplus": 0
+  },
+  "Sohbatpur": {
+   "n": 88,
+   "newN": 61,
+   "cost": 12959.31,
+   "alloc": 2005.09,
+   "exp": 3710.75,
+   "tf": 9248.56,
+   "addl": 7243.47,
+   "surplus": 0
+  },
+  "Surab": {
+   "n": 85,
+   "newN": 48,
+   "cost": 3570.55,
+   "alloc": 592.62,
+   "exp": 1508.11,
+   "tf": 2062.44,
+   "addl": 1469.82,
+   "surplus": 0
+  },
+  "Tump": {
+   "n": 36,
+   "newN": 36,
+   "cost": 1027,
+   "alloc": 795,
+   "exp": 0,
+   "tf": 1027,
+   "addl": 232,
+   "surplus": 0
+  },
+  "Unspecified": {
+   "n": 2,
+   "newN": 2,
+   "cost": 215,
+   "alloc": 115,
+   "exp": 0,
+   "tf": 215,
+   "addl": 100,
+   "surplus": 0
+  },
+  "Upper Dera Bugti": {
+   "n": 59,
+   "newN": 53,
+   "cost": 19358.07,
+   "alloc": 3613.35,
+   "exp": 0,
+   "tf": 19358.07,
+   "addl": 15744.72,
+   "surplus": 0
+  },
+  "Usta Muhammad": {
+   "n": 92,
+   "newN": 42,
+   "cost": 3695.46,
+   "alloc": 896.08,
+   "exp": 1277.23,
+   "tf": 2418.23,
+   "addl": 1522.15,
+   "surplus": 0
+  },
+  "Washuk": {
+   "n": 76,
+   "newN": 27,
+   "cost": 57483.96,
+   "alloc": 4993.91,
+   "exp": 5625.23,
+   "tf": 51858.73,
+   "addl": 46864.82,
+   "surplus": 0
+  },
+  "Zhob": {
+   "n": 174,
+   "newN": 62,
+   "cost": 20912.07,
+   "alloc": 2260.89,
+   "exp": 8785.68,
+   "tf": 12126.39,
+   "addl": 9865.5,
+   "surplus": 0
+  },
+  "Ziarat": {
+   "n": 79,
+   "newN": 16,
+   "cost": 18665.36,
+   "alloc": 1159.59,
+   "exp": 7137.27,
+   "tf": 11528.09,
+   "addl": 10368.5,
+   "surplus": 0
+  }
+ }
+}

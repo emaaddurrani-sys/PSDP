@@ -35,5 +35,14 @@ console.log('Reconciliation: data validation report (src/finchecks.js)');
 const rep = w.FINCHECKS.run();
 rep.forEach((r) => t(`[${r.area}] ${r.check}`, () => assert(r.status !== 'fail', `source ${r.source} dashboard ${r.dashboard} ${r.note || ''}`)));
 
+console.log('Regression: financial outputs unchanged since the redesign baseline (docs/baseline_financials.json)');
+{
+  const fs = require('fs'), path = require('path'); const bf = path.join(__dirname, '..', 'docs', 'baseline_financials.json');
+  if (fs.existsSync(bf)) {
+    const base = JSON.parse(fs.readFileSync(bf, 'utf8')); const now = require('./baseline.js')();
+    Object.keys(now).forEach((k) => t(`baseline: ${k}`, () => assert.deepStrictEqual(JSON.parse(JSON.stringify(now[k])), base[k])));
+  }
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
