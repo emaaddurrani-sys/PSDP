@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Throw-Forward Analysis · PSDP Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    // Pulse Glass: every palette colour reads a CSS channel (src/pulse-glass.css) so light and dark switch without a reload
+    const v = (n) => 'rgb(var(--tw-' + n + ') / <alpha-value>)';
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            white: v('white'),
+            navy: { 950: v('navy-950'), 900: v('navy-900'), 850: v('navy-850'), 800: v('navy-800'), 750: v('navy-750'), 700: v('navy-700'), 600: v('navy-600') },
+            slate: { 200: v('slate-200'), 300: v('slate-300'), 400: v('slate-400'), 500: v('slate-500'), 600: v('slate-600') },
+            orange: { 200: v('orange-200'), 300: v('orange-300'), 400: v('orange-400'), 500: v('orange-500'), 600: v('orange-600') },
+            amber: { 200: v('amber-200'), 300: v('amber-300'), 400: v('amber-400'), 500: v('amber-500'), 600: v('amber-600'), 700: v('amber-700'), 950: v('amber-950') },
+            emerald: { 300: v('emerald-300'), 400: v('emerald-400'), 500: v('emerald-500') },
+            sky: { 300: v('sky-300'), 400: v('sky-400'), 500: v('sky-500') },
+            blue: { 200: v('blue-200'), 400: v('blue-400'), 600: v('blue-600'), 700: v('blue-700') },
+            rose: { 200: v('rose-200'), 300: v('rose-300'), 400: v('rose-400'), 500: v('rose-500') },
+            indigo: { 300: v('indigo-300'), 400: v('indigo-400'), 500: v('indigo-500') },
+            purple: { 300: v('purple-300'), 400: v('purple-400'), 500: v('purple-500') },
+            yellow: { 300: v('yellow-300'), 400: v('yellow-400'), 500: v('yellow-500') }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Iowan Old Style', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+<script data-purpose="theme-init">
+  // Pulse Glass: apply the saved appearance before the first paint (dark, light or match this device; dark by default)
+  (function () { var p = 'dark'; try { p = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
+    var t = p === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p;
+    var r = document.documentElement; r.classList.toggle('dark', t !== 'light'); r.classList.toggle('light', t === 'light');
+    try { if (localStorage.getItem('psdp-side') === 'pinned' && innerWidth >= 1024) r.classList.add('pg-pinned', 'pg-noanim'); } catch (e) {} })();
+</script>
+<!-- BEGIN: PulseGlassHead -->
+<meta name="theme-color" content="#061D16">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/pulse-glass.css">
+<!-- END: PulseGlassHead -->
+<link rel="stylesheet" href="src/tabs.css">
+<link rel="stylesheet" href="src/fin.css">
+<style data-purpose="page-tokens">
+    /* Colours for the table grids and charts, matching the page theme */
+    :root { --color-bg:#061D16; --color-panel:#09251E; --color-fg:#F7F4EA; --color-fg-muted:#A7C5B8; --color-border-line:#26473A;
+      --px-accent:#DCC58C; --cds-font-size-caption:12px; --cds-font-weight-medium:500;
+      --pp-up:#DCC58C; --pp-down:#46D9A0; --pp-total:#78A9E8; --pp-gob:#78A9E8; --pp-fpa:#7E9C8F; --pp-new:#D9AD62; --pp-ong:#6E9FE0; --pp-tf:#D9AD62; }
+    html.light { --color-bg:#F5F6F8; --color-panel:#FFFFFF; --color-fg:#142B24; --color-fg-muted:#7E9C8F; --color-border-line:#D8E1DD; --px-accent:#3568C8;
+      --pp-up:#C9AE6E; --pp-down:#087D58; --pp-total:#3568C8; --pp-gob:#3568C8; --pp-fpa:#A7C5B8; --pp-new:#9C7638; --pp-ong:#3568C8; --pp-tf:#9C7638; }
+    .pp-val { font-size:11px; font-weight:700; fill:var(--color-fg); }
+    .pp-lab { font-size:11px; font-weight:600; fill:var(--color-fg-muted); }
+    .pp-note { font-size:10px; fill:var(--color-fg-muted); }
+    .pp-link { stroke:var(--color-fg-muted); stroke-dasharray:3 3; stroke-width:1; opacity:.6; }
+    .pp-bar { transition:opacity .15s; } .pp-bar:hover { opacity:.8; }
+    .pp-tip { position:absolute; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s; max-width:220px; padding:7px 10px; border-radius:10px;
+      background:var(--color-panel); border:1px solid var(--color-border-line); color:var(--color-fg); font-size:12px; line-height:1.4; box-shadow:0 10px 24px -10px rgb(0 0 0 / .5); }
+    .pp-card { cursor:pointer; text-align:left; }
+    .pp-card[aria-pressed="true"] { outline:2px solid var(--px-accent); outline-offset:2px; }
+    .pp-seg button[aria-pressed="true"] { background:linear-gradient(90deg, rgb(var(--acc-rgb) / .22), rgb(var(--acc2-rgb) / .12)); border-color:rgb(var(--acc-rgb) / .45); color:#F0DDAE; font-weight:600; }
+    html.light .pp-seg button[aria-pressed="true"] { color:#8A6A33; }
+    .pp-tab[aria-selected="true"] { background:rgb(var(--acc-rgb) / .16); border-color:rgb(var(--acc-rgb) / .45); color:#F0DDAE; font-weight:600; }
+    html.light .pp-tab[aria-selected="true"] { color:#8A6A33; }
+    .pp-bar-cell { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+    .pp-bar-cell i { display:inline-block; width:46px; height:6px; border-radius:4px; background:var(--color-border-line); overflow:hidden; }
+    .pp-bar-cell i b { display:block; height:100%; border-radius:4px; }
+    .pp-pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .pp-r-Red { background:rgb(239 68 68 / .16); color:#F0AAAA; border:1px solid rgb(239 68 68 / .4); }
+    .pp-r-Orange { background:rgb(var(--acc-rgb) / .16); color:#E9D9AE; border:1px solid rgb(var(--acc-rgb) / .4); }
+    .pp-r-Yellow { background:rgb(234 179 8 / .16); color:#E8CB8E; border:1px solid rgb(234 179 8 / .4); }
+    .pp-r-Green { background:rgb(34 197 94 / .16); color:#9CE9C6; border:1px solid rgb(34 197 94 / .4); }
+    .pp-r-Grey { background:rgb(148 163 184 / .16); color:#D5E1D9; border:1px solid rgb(148 163 184 / .4); }
+    html.light .pp-r-Red { color:#B04E4E; } html.light .pp-r-Orange { color:#2B57A8; } html.light .pp-r-Yellow { color:#8A6A33; }
+    html.light .pp-r-Green { color:#087D58; } html.light .pp-r-Grey { color:#536C61; }
+    select.pp-f { appearance:auto; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+<!-- BEGIN: PulseNav -->
+<header class="pg-top" data-purpose="pulse-navigation">
+<button class="pg-ib pg-burger" id="pg-side-btn" type="button" aria-label="Open the side panel" aria-expanded="false" aria-controls="pg-side" title="Side panel ( [ )"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button>
+<a class="pg-brand" href="summary.html" aria-label="PSDP Pulse, Executive Overview">
+<img src="brand/pulse-emblem-128.png" alt="" width="36" height="36">
+<span class="pg-word"><b>PSDP</b><i>Pulse</i><span class="pg-dot" aria-hidden="true"></span></span></a>
+<span class="pg-gov">Balochistan · Development<br>Intelligence</span>
+<nav class="pg-nav" aria-label="Main"><span class="pg-ind" aria-hidden="true"></span>
+<div class="pg-g" style="position:relative"><button class="pg-tab" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pg-m-overview" data-icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5&quot;/&gt;&lt;path d=&quot;M10 20v-5h4v5&quot;/&gt;&lt;/svg&gt;">Overview<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-menu pg-glass-3" id="pg-m-overview" role="menu"><h6>Executive intelligence</h6><a href="summary.html" role="menuitem" data-nav="overview"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><b>Executive Overview</b><span>The financial pulse of PSDP 2026-27</span></a><a href="insights.html" role="menuitem" data-nav="insights"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Historical PSDP Analysis</b><span>Three PSDP books compared, 2024–25 to 2026–27</span></a><a href="app.html#dcc" role="menuitem" data-nav="command-center"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg></span><b>Command Center</b><span>Live map, briefings and the data assistant</span></a></div></div>
+<div class="pg-g" style="position:relative"><button class="pg-tab" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pg-m-schemes" data-icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01&quot;/&gt;&lt;/svg&gt;">Schemes<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-menu pg-glass-3" id="pg-m-schemes" role="menu"><h6>Project diagnostics</h6><a href="schemes.html" role="menuitem" data-nav="schemes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01"/></svg></span><b>All PSDP Schemes</b><span>Every scheme with filters and export</span></a><a href="problematic.html" role="menuitem" data-nav="problematic-reg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></svg></span><b>Problematic Schemes</b><span>Red and Orange risk tiers</span></a><a href="legacy.html" role="menuitem" data-nav="legacy-reg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></span><b>Legacy Schemes</b><span>Long-running schemes by age and cost</span></a><a href="duplicates.html" role="menuitem" data-nav="duplicates"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><b>Duplicate & Repetitive Schemes</b><span>Candidate pairs awaiting verification</span></a><a href="scheme.html" role="menuitem" data-nav="scheme"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></span><b>Scheme Passport</b><span>One scheme: history, money and risk</span></a></div></div>
+<div class="pg-g" style="position:relative"><button class="pg-tab on" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pg-m-finance" data-icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 19h16M6 16V9M10 16V6M14 16v-5M18 16V8&quot;/&gt;&lt;/svg&gt;" aria-current="true">Finance<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-menu pg-glass-3" id="pg-m-finance" role="menu"><h6>Financial intelligence</h6><a href="throwforward.html" role="menuitem" data-nav="throwforward" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6c4 0 4 10 8 10h4M3 17h6c1.6 0 2.5-1.6 3.2-3.5M21 7h-4c-1.6 0-2.5 1.6-3.2 3.5"/></svg></span><b>Throw-Forward Analysis</b><span>What remains to be paid, and where it goes</span></a><a href="completion.html" role="menuitem" data-nav="completion"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.3 4.6-4.9"/></svg></span><b>FY 2026–27 Completion</b><span>Which schemes can finish this year</span></a><a href="optimize.html" role="menuitem" data-nav="optimize"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><b>Capital Allocation Studio</b><span>Complete the most schemes with the money available</span></a></div></div>
+<div class="pg-g" style="position:relative"><button class="pg-tab" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pg-m-analytics" data-icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 20V11M10 20V5M16 20v-7M22 20H2&quot;/&gt;&lt;/svg&gt;">Analytics<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pg-menu pg-glass-3" id="pg-m-analytics" role="menu"><h6>Performance intelligence</h6><a href="departments.html" role="menuitem" data-nav="departments"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg></span><b>Department & Sector Performance</b><span>Who delivers, who carries the backlog</span></a><a href="app.html#compare" role="menuitem" data-nav="provinces"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg></span><b>Balochistan vs Provinces</b><span>Development spending across Pakistan</span></a><h6>Resources</h6><a href="validation.html" role="menuitem" data-nav="validation"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Data Validation</b><span>Reconciliation against the printed PSDP books</span></a><a href="pulse.html" role="menuitem" data-nav="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>PSDP Pulse App</b><span>Install on phone or desktop</span></a></div></div>
+<div class="pg-g"><a class="pg-tab" href="app.html#dcc" data-icon="&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m9 4-5 2v14l5-2 6 2 5-2V4l-5 2z&quot;/&gt;&lt;path d=&quot;M9 4v14M15 6v14&quot;/&gt;&lt;/svg&gt;">Atlas</a></div>
+</nav>
+<div class="pg-tools"><button class="pg-kbd" type="button" data-pg-search aria-label="Search (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>Ctrl K</kbd></button><span id="pg-switch-slot"></span><div class="pg-theme"><button class="pg-ib" id="pg-theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Appearance"></button><div class="pg-theme-menu pg-glass-3" role="menu" aria-label="Appearance"><button type="button" role="menuitemradio" data-theme="dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Emerald Glass · dark</button><button type="button" role="menuitemradio" data-theme="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Pearl Glass · light</button><button type="button" role="menuitemradio" data-theme="system"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Match this device</button></div></div></div>
+</header>
+<!-- END: PulseNav -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: TopHeaderBar -->
+<header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-xl border-b border-navy-750/70 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4" data-purpose="top-header">
+<div>
+<h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">Provincial Throw-Forward & Development Liability Analysis
+<span class="text-[11px] font-normal text-slate-400 px-2 py-0.5 rounded-full bg-navy-850 border border-navy-750" id="page-badge">Actual and projected</span>
+</h1>
+<p class="text-xs text-slate-400">What Balochistan still owes on its development schemes, and where it will stand on 30 June 2027</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<button class="p-2 rounded-xl bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Switch light or dark theme" aria-label="Switch light or dark theme" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</header>
+<!-- END: TopHeaderBar -->
+<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<section class="fin-panel" id="filters" aria-label="Filters"></section>
+<section class="fin-panel" id="e3" data-purpose="e3">
+<header><div><h2>Final provincial throw-forward</h2><p>Headline liabilities for the filtered portfolio. Actual figures and projections are kept apart; scenario figures come from the Budget Optimisation simulator. Click a card for its schemes.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
+<div id="e3-kpis"></div>
+</section>
+<section class="fin-panel" id="e3w" data-purpose="e3w">
+<header><div><h2>From opening to projected closing throw-forward</h2><p>How the liability moved from the 2025-26 opening to the 2026-27 opening, then to the projected position on 30 June 2027. Hover a bar for its definition.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
+<div id="e3-wf"></div><p class="fin-note mt-2" id="e3-wf-note"></p>
+</section>
+<section class="fin-panel" id="e1" data-purpose="e1">
+<header><div><h2>Historical throw-forward by PSDP year</h2><p>Year-wise position for every available book, read down each column. Each year counts the schemes in that book once.</p></div><div class="flex items-center gap-2 flex-wrap"><button type="button" class="fin-btn" id="e1-x">Excel</button></div></header>
+<div id="e1-table"></div>
+</section>
+<section class="fin-panel" id="e2" data-purpose="e2">
+<header><div><h2>How throw-forward is calculated</h2><p>Methodology used everywhere on this page.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
+<div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="fin-note"><b>Opening throw-forward</b> = approved cost at the opening date − cumulative expenditure at the opening date (30 June before the year), from that year’s book.</div>
+<div class="fin-note"><b>Current actual throw-forward</b> = latest approved cost − latest verified cumulative expenditure. The latest verified expenditure is to 30 June 2026, so today it equals the 2026-27 opening figure. No 2026-27 spending is reported yet.</div>
+<div class="fin-note"><b>Projected year-end throw-forward</b> = current actual − forecast spending during the year. Two forecasts, both labelled estimates: <i>allocation-based</i> (every allocation fully used, never beyond what a scheme still needs; this equals the book’s printed throw-forward) and <i>utilisation-adjusted</i> (each department spends the share of its allocation it actually spent in FY 2025-26).</div>
+<div class="fin-note"><b>No double deduction.</b> The 2026-27 allocation is deducted once, from liability measured with expenditure to 30 June 2026, which contains no 2026-27 spending. Revisions, new schemes, closures and re-entries are reconciled in the bridge below. Negative values are listed as data checks, not hidden.</div>
+</div>
+</section>
+<section class="fin-panel" id="e4" data-purpose="e4">
+<header><div><h2>Throw-forward concentration (FY 2026–27)</h2><p>Who carries the remaining liability. Each scheme is counted once (2026-27 book). Percentages are shares of the filtered provincial throw-forward. Click a bar for its schemes.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
+<div class="fin-fy mb-3" id="e4-tabs"><button type="button" class="fin-chip" data-t="dept">Department</button><button type="button" class="fin-chip" data-t="sector">Sector</button><button type="button" class="fin-chip" data-t="district">District</button>
+<button type="button" class="fin-chip" data-t="type">New vs ongoing</button><button type="button" class="fin-chip" data-t="prob">Problematic vs not</button><button type="button" class="fin-chip" data-t="age">Project age</button></div>
+<div class="fin-grid2"><div id="e4-bars"></div><div><div class="fin-fy mb-2" id="e4-top"><span class="fin-lab" style="margin:0 6px 0 0">Largest liabilities</span><button type="button" class="fin-chip" data-n="25">Top 25</button><button type="button" class="fin-chip" data-n="50">Top 50</button><button type="button" class="fin-chip" data-n="100">Top 100</button></div><div id="e4-topsum" class="fin-note mb-2"></div><div id="e4-toptab"></div></div></div>
+</section>
+<section class="fin-panel" id="e5" data-purpose="e5">
+<header><div><h2>Throw-forward after budget optimisation</h2><p>The scenario chosen on the Strategic Completion & Budget Optimization page, recomputed for the current filters. Actual and scenario figures side by side.</p></div><div class="flex items-center gap-2 flex-wrap"><a class="fin-btn" href="optimize.html#d7">Change scenario →</a></div></header>
+<div id="e5"></div>
+</section>
+</main>
+</div>
+<script src="data/bundle.js"></script>
+<script src="src/tabulator.min.js"></script>
+<script src="src/xlsx.full.min.js"></script>
+<script src="src/tabs.js"></script>
+<script src="src/pages.js"></script>
+<script src="src/fin.js"></script>
+<script src="src/finui.js"></script>
+<script src="src/switch.js"></script>
+<script src="src/pulse-shell.js"></script>
+<script data-purpose="throw-forward">
+(() => {
+  const { $, f0, f1, money, pct, esc } = FUI;
+  FUI.filterBar($('#filters'), { fixedFy: 'History covers all three books; headline, bridge and concentration use the 2026-27 book.' });
+  let tab = 'dept', topN = 25;
+  const reg = (t, l, sub) => () => FUI.openRegister(t, sub || '', l, { sort: ['tf', 'desc'] });
+  const AGE = (v) => (v.isNew ? 'New in 2026-27' : v.age <= 3 ? '1–3 years' : v.age <= 5 ? '4–5 years' : v.age <= 10 ? '6–10 years' : v.age <= 15 ? '11–15 years' : 'Over 15 years');
+  const draw = () => {
+    const f = FIN.getF(); const vs = FIN.cur(f); const A = FIN.agg(vs); const P = FIN.project(vs);
+    let sc = null; try { sc = JSON.parse(localStorage.getItem('psdp-scenario') || 'null'); } catch (e) { /* ignore */ }
+    if (!sc) sc = { budget: 1000, k: 'A', label: 'A · Maximum number of schemes (default scenario: PKR 1 Bn)' };
+    const S = sc ? FIN.optimize(sc.budget, sc.k, { feasibleOnly: true }, f) : null;
+    const part = (fn) => vs.filter(fn); const tfOf = (l) => FIN.sum(l, 'tf');
+    const nw = part((v) => v.isNew), on = part((v) => !v.isNew), pr = part((v) => v.problematic), lg = part((v) => v.legacy);
+    const share = (x) => pct(A.tf ? x / A.tf : 0);
+    FUI.kpis($('#e3-kpis'), [
+      { label: 'Opening provincial throw-forward', value: money(P.opening, { bare: true }), unit: FUI.unitLabel(), sub: `1 Jul 2026 · ${f0(A.n)} schemes · approved cost − expenditure to 30 Jun 2026`, tone: 'amber', go: reg('Opening throw-forward, FY 2026-27', vs) },
+      { label: 'Latest actual throw-forward', value: money(P.latest, { bare: true }), unit: FUI.unitLabel(), sub: 'latest verified expenditure is to 30 Jun 2026, so equal to opening', tone: 'orange', go: reg('Latest actual throw-forward', vs) },
+      { label: 'Projected 30 Jun 2027 · allocation-based', value: money(P.projAlloc, { bare: true }), unit: FUI.unitLabel(), sub: 'estimate assuming full eligible use of allocations', tone: 'rose', title: 'Equals the throw-forward printed in the 2026-27 book' },
+      { label: 'Projected 30 Jun 2027 · utilisation-adjusted', value: money(P.projUtil, { bare: true }), unit: FUI.unitLabel(), sub: `estimate at each department’s FY 2025-26 spend ÷ allocation (province ${pct(FIN.deptUtil._all)})`, tone: 'rose' },
+      { label: 'After proposed budget optimisation', value: S ? money(S.tfAfter, { bare: true }) : '—', unit: S ? FUI.unitLabel() : '', sub: S ? `scenario: ${esc(sc.label)}, PKR ${f1(sc.budget)} M` : 'run a scenario on the optimisation page', tone: 'purple', go: () => { location.href = 'optimize.html#d7'; } },
+      { label: 'Potential reduction (scenario)', value: S ? money(S.used, { bare: true }) : '—', unit: S ? FUI.unitLabel() : '', sub: S ? `${f0(S.n)} schemes financially completed · ${pct(P.projAlloc ? S.used / P.projAlloc : 0, 2)} of projection` : '', tone: 'emerald', go: S ? () => FUI.openRegister('Scenario schemes: ' + sc.label, '', S.sel) : null },
+      { label: 'Attributable to new schemes', value: money(tfOf(nw), { bare: true }), unit: FUI.unitLabel(), sub: `${share(tfOf(nw))} · ${f0(nw.length)} schemes`, tone: 'yellow', go: reg('Throw-forward of new schemes', nw) },
+      { label: 'Attributable to ongoing schemes', value: money(tfOf(on), { bare: true }), unit: FUI.unitLabel(), sub: `${share(tfOf(on))} · ${f0(on.length)} schemes`, tone: 'sky', go: reg('Throw-forward of ongoing schemes', on) },
+      { label: 'Attributable to problematic schemes', value: money(tfOf(pr), { bare: true }), unit: FUI.unitLabel(), sub: `${share(tfOf(pr))} · Red/Orange`, tone: 'rose', go: reg('Throw-forward of problematic schemes', pr) },
+      { label: 'Attributable to legacy schemes', value: money(tfOf(lg), { bare: true }), unit: FUI.unitLabel(), sub: `${share(tfOf(lg))} · ongoing > 5 years`, tone: 'slate', go: reg('Throw-forward of legacy schemes', lg) },
+      { label: 'Annual development budget capacity', value: money(A.alloc, { bare: true }), unit: FUI.unitLabel(), sub: 'total 2026-27 allocation (filtered)', tone: 'teal' },
+      { label: 'Throw-forward ÷ annual budget', value: A.alloc ? f1(P.opening / A.alloc) : '—', unit: 'years', sub: `opening liability in years of the 2026-27 allocation; ${A.alloc ? f1(P.projAlloc / A.alloc) : '—'} years after this year`, tone: 'indigo' }
+    ]);
+    // waterfall
+    const B = FIN.bridge(f); const steps = B.steps.slice();
+    if (S) steps.push({ label: 'Optimisation scenario', v: -S.used, kind: 'down', tip: `Scenario only: ${sc.label}` }, { label: 'After scenario', v: S.tfAfter, kind: 'end', tip: 'Scenario, not actual' });
+    const inB = FUI.unit === 'B';
+    PP.waterfall($('#e3-wf'), steps.map((s) => ({ ...s, v: inB ? s.v / 1000 : s.v, tip: `${s.tip || ''} · PKR ${f1(s.v)} M` })), { h: 300, aria: 'Throw-forward bridge, ' + (inB ? 'PKR billion' : 'PKR million'), fmt: inB ? f1 : f0 });
+    $('#e3-wf-note').innerHTML = `${inB ? 'PKR billion' : 'PKR million'}. Of the ${f0(B.counts.p)} schemes in 2025-26: ${f0(B.counts.same)} carried into 2026-27 as the same scheme, ${f0(B.counts.reused)} PSDP IDs reused or re-scoped, ${f0(B.counts.left)} left. Added in 2026-27: ${f0(B.counts.newN)} new and ${f0(B.counts.reent)} re-entered or moved in. ` +
+      (B.restated ? `“Spent in 2025-26” is net of PKR ${f1(-B.restSum)} M of expenditure the books restated downward in ${f0(B.restated)} schemes. ` : '') +
+      (Math.abs(B.resid) > 0.5 ? `Other adjustments of PKR ${f1(B.resid)} M (restated expenditure, reused IDs) are shown as their own bar.` : 'The bridge closes exactly; no balancing figure was needed.') + ' Bars after “Opening 2026-27” are estimates.';
+    // E1
+    const Y = FIN.tfYears(f);
+    // Years across, measures down: fits the panel without sideways scrolling
+    const M = (v) => (v == null ? '—' : money(v, { bare: true }));
+    const chg = (a, b) => (a == null || b == null || !a ? '' : `${b >= a ? '+' : ''}${((b - a) / a * 100).toFixed(1)}%`);
+    const NA = (t) => `<span class="fin-note">${t}</span>`;
+    const ROWS = [
+      { g: 'Portfolio' },
+      { t: 'Schemes in the book', d: 'each counted once', get: (r) => r.n, fmt: f0, ch: true },
+      { t: 'of which new', d: 'PSDP ID of that year', get: (r) => r.newN, fmt: f0, ch: true },
+      { t: 'Approved cost', get: (r) => r.cost, fmt: M, ch: true },
+      { g: 'Opening position (1 July)' },
+      { t: 'Cumulative expenditure at opening', d: 'to 30 June before the year', get: (r) => r.exp, fmt: M, ch: true },
+      { t: 'Opening throw-forward', d: 'approved cost − expenditure', get: (r) => r.opening, fmt: M, ch: true, strong: true },
+      { g: 'During the year' },
+      { t: 'Annual allocation', d: 'original', get: (r) => r.alloc, fmt: M, ch: true },
+      { t: 'Actual releases', d: 'not printed in the books', cell: () => NA('not reported') },
+      { t: 'Actual expenditure in the year', d: 'same schemes in the next book; net of restatements', cell: (r) => (r.b === '2627' ? NA('not yet reported') : `${M(r.annual)}<span class="fin-note block">${f0(r.annualN)} schemes${r.restN ? ` · incl. ${M(r.restSum)} restated` : ''}</span>`) },
+      { t: 'Net cost revisions', d: 'same schemes, vs previous book', cell: (r) => (r.revised == null ? NA('no earlier book') : (r.revised >= 0 ? '+' : '') + M(r.revised)) },
+      { g: 'Closing position (30 June)' },
+      { t: 'Closing throw-forward, actual', d: 'same schemes only, at the next book’s revised cost', cell: (r) => (r.closingCarried == null ? NA('year not closed') : `${M(r.closingCarried)}<span class="fin-note block">${f0(r.closingN)} same · ${f0(r.reusedN)} IDs reused · ${f0(r.leftN)} left</span>`) },
+      { t: 'Projected closing throw-forward', d: 'all schemes, at that year’s cost, if allocations were fully used (the book’s printed throw-forward)', get: (r) => r.projected, fmt: M, ch: true, strong: true },
+      { t: 'Throw-forward ÷ allocation', d: 'years of funding already committed', get: (r) => (r.alloc ? r.opening / r.alloc : null), fmt: (v) => (v == null ? '—' : f1(v) + ' yrs'), ch: true }
+    ];
+    const ncol = Y.length + 2;
+    $('#e1-table').innerHTML = `<div class="fin-scroll" style="max-height:none"><table class="fin-st"><thead><tr><th style="width:34%">${esc(FUI.unitLabel())} unless stated</th>${Y.map((r) => `<th class="n">${esc(r.fy)}</th>`).join('')}<th class="n" title="${esc(Y[0].fy)} to ${esc(Y[Y.length - 1].fy)}">Change over the period</th></tr></thead><tbody>
+      ${ROWS.map((x) => x.g ? `<tr><td colspan="${ncol}" style="padding-top:12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--px-accent);font-weight:700">${esc(x.g)}</td></tr>`
+        : `<tr><td><span style="${x.strong ? 'font-weight:700' : ''}">${esc(x.t)}</span>${x.d ? `<span class="fin-note block">${esc(x.d)}</span>` : ''}</td>${Y.map((r) => `<td class="n" style="${x.strong ? 'font-weight:700' : ''}">${x.cell ? x.cell(r) : x.fmt(x.get(r))}</td>`).join('')}<td class="n fin-note">${x.ch ? chg(x.get(Y[0]), x.get(Y[Y.length - 1])) : ''}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    $('#e1-x').onclick = () => { const H = ['Financial year', 'Unique schemes', 'New schemes', 'Approved cost', 'Cumulative expenditure at opening', 'Opening throw-forward', 'Annual allocation', 'Actual releases', 'Actual annual expenditure', 'Schemes with actual expenditure', 'Revised approved costs (net)', 'Closing throw-forward (same schemes, actual)', 'Same schemes carried', 'PSDP IDs reused or re-scoped', 'Schemes that left', 'Projected closing (allocation-based)', 'Book printed throw-forward'];
+      const R = Y.map((r) => [r.fy, r.n, r.newN, r.cost, r.exp, r.opening, r.alloc, 'Not reported', r.b === '2627' ? 'Not yet reported' : r.annual, r.annualN, r.revised, r.closingCarried, r.closingN, r.reusedN, r.leftN, r.projected, r.printedTf]);
+      if (!FUI.xlsx('PSDP_throw_forward_history.xlsx', [{ name: 'Throw-forward history', header: H, rows: R }])) FUI.csv('PSDP_throw_forward_history.csv', H, R); };
+    // E4
+    document.querySelectorAll('#e4-tabs [data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === tab)));
+    const key = { dept: (v) => v.dept, sector: (v) => v.sector, district: (v) => v.district, type: (v) => v.type, prob: (v) => (v.problematic ? 'Problematic (Red/Orange)' : 'Not problematic'), age: AGE }[tab];
+    const G = Array.from(FIN.groupBy(vs, key)).map(([k, l]) => ({ k, l, tf: tfOf(l) })).sort((a, b) => b.tf - a.tf);
+    FUI.hbars($('#e4-bars'), G.slice(0, tab === 'district' || tab === 'dept' ? 25 : 40).map((g) => ({ label: g.k, value: g.tf, right: `${money(g.tf)} · ${share(g.tf)}`, go: reg(`Throw-forward: ${g.k}`, g.l, `${f0(g.l.length)} schemes · ${share(g.tf)} of the filtered provincial throw-forward`) })), { fmt: money });
+    if (G.length > 25 && (tab === 'district' || tab === 'dept')) $('#e4-bars').insertAdjacentHTML('beforeend', `<span class="fin-note" style="grid-column:1/-1">Top 25 of ${G.length} shown.</span>`);
+    document.querySelectorAll('#e4-top [data-n]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === topN)));
+    const top = vs.slice().sort((a, b) => b.tf - a.tf).slice(0, topN); const tt = tfOf(top);
+    $('#e4-topsum').innerHTML = `Top ${topN} schemes carry <b>${money(tt)}</b>, <b>${share(tt)}</b> of the filtered provincial throw-forward. <button type="button" class="fin-btn" id="e4-open">Open in register</button>`;
+    $('#e4-open').onclick = reg(`Top ${topN} schemes by remaining liability`, top);
+    FUI.stat($('#e4-toptab'), [{ t: '#', get: (r) => r.i, n: true, fmt: f0 }, { t: 'Scheme', get: (r) => r.v.title }, { t: 'Department', get: (r) => r.v.dept }, { t: 'Throw-forward', get: (r) => r.v.tf, n: true }, { t: 'Share', get: (r) => share(r.v.tf), n: true, u: false }],
+      top.map((v, i) => ({ v, i: i + 1, go: () => { location.href = `scheme.html?id=${encodeURIComponent(v.id)}&fy=2627`; } })), { h: 430 });
+    // E5
+    if (!S) { $('#e5').innerHTML = '<p class="fin-note">No scenario yet. Open the optimisation page and choose a budget and strategy.</p>'; return; }
+    const red = S.used;
+    $('#e5').innerHTML = `<div class="fin-scroll" style="max-height:none"><table class="fin-st"><thead><tr><th>Indicator (PKR M)</th><th class="n">Actual</th><th class="n">Projection (estimate)</th><th class="n">Scenario: ${esc(sc.label)}</th></tr></thead><tbody>
+      <tr><td>Existing provincial throw-forward</td><td class="n">${f1(P.latest)}</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Throw-forward on 30 Jun 2027</td><td class="n">not yet known</td><td class="n">${f1(P.projAlloc)}</td><td class="n">${f1(S.tfAfter)}</td></tr>
+      <tr><td>Additional development funding</td><td class="n">—</td><td class="n">—</td><td class="n">${f1(S.budget)}</td></tr>
+      <tr><td>Expected eligible expenditure</td><td class="n">—</td><td class="n">${f1(P.allocUse)} (allocations)</td><td class="n">+ ${f1(S.used)}</td></tr>
+      <tr><td>Schemes financially completable</td><td class="n">—</td><td class="n">${f0(vs.filter((v) => v.addl <= 0.0005 && v.cls !== 'nodata').length)} (allocation covers them)</td><td class="n">+ ${f0(S.n)}</td></tr>
+      <tr><td>Projected reduction in liabilities</td><td class="n">—</td><td class="n">${f1(P.allocUse)}</td><td class="n">+ ${f1(red)}</td></tr>
+      <tr><td>Revised provincial throw-forward</td><td class="n">${f1(P.latest)}</td><td class="n">${f1(P.projAlloc)}</td><td class="n">${f1(S.tfAfter)}</td></tr>
+      <tr><td>Percentage reduction in throw-forward</td><td class="n">—</td><td class="n">${pct(P.latest ? P.allocUse / P.latest : 0, 2)} of actual</td><td class="n">${pct(P.projAlloc ? red / P.projAlloc : 0, 2)} of projection</td></tr>
+      </tbody></table></div><p class="fin-warn mt-2"><b>An extra allocation alone does not reduce the actual throw-forward.</b> It falls only when the money is released, spent and the expenditure is verified in the next book or in PMTS / AG records.</p>`;
+  };
+  $('#e4-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
+  $('#e4-top').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { topN = Number(b.dataset.n); draw(); } });
+  FIN.onF(draw); FUI.onUnit(draw); draw();
+})();
+</script>
+</body></html>

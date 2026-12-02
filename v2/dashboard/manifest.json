@@ -1,0 +1,24 @@
+{
+  "name": "PSDP Pulse · Balochistan",
+  "short_name": "PSDP Pulse",
+  "description": "Balochistan's development portfolio: throw-forward, completion, budget optimisation and every PSDP scheme.",
+  "id": "./pulse.html",
+  "start_url": "./pulse.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#061D16",
+  "theme_color": "#061D16",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Schemes", "url": "./pulse.html#/schemes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Completion FY 2026-27", "url": "./pulse.html#/complete", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Budget simulator", "url": "./pulse.html#/budget", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
