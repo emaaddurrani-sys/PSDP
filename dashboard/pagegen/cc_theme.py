@@ -60,6 +60,14 @@ img.logo{background:none!important;box-shadow:0 6px 16px -6px rgb(0 0 0 / .5)!im
 '''
 
 
+# map and chart ramps that should read as the emerald palette rather than blue (applied before recolouring)
+RAMPS = {
+    'iq.js': [("d3.interpolateRgb('#123f78', '#9dc8f7') : d3.interpolateRgb('#cce3fd', '#1757ac')", "d3.interpolateRgb('#0E3A2D', '#9CE9C6') : d3.interpolateRgb('#D9F2E7', '#0A6B4C')")],
+    'dcc.js': [("d3.interpolateRgb(d ? '#0f3550' : '#dbeefe', d ? '#7dd3fc' : '#0369a1')", "d3.interpolateRgb(d ? '#0E3A2D' : '#D9F2E7', d ? '#8FE8C4' : '#0A6B4C')")],
+    'ui.js': [("px.blues = d3.interpolateRgb('#A9C1F7', '#1F3F99')", "px.blues = d3.interpolateRgb('#BFE9D6', '#0A6B4C')")],
+}
+
+
 def main():
     lp = (D / 'local-preview.html').read_text(encoding='utf-8')
     css = re.findall(r"href='src/([\w-]+\.css)'", lp); js = re.findall(r"src='src/([\w-]+\.js)'", lp) + ['d3.min.js']
@@ -70,7 +78,10 @@ def main():
         (OUT / f).write_text(t, encoding='utf-8')
     for f in js:
         if f in ('d3.min.js', 'tabulator.min.js'): continue
-        (OUT / f).write_text(recolour((D / 'src' / f).read_text(encoding='utf-8'), False), encoding='utf-8')
+        src = (D / 'src' / f).read_text(encoding='utf-8')
+        for a, b in RAMPS.get(f, []):
+            assert a in src, (f, a); src = src.replace(a, b)
+        (OUT / f).write_text(recolour(src, False), encoding='utf-8')
     out = lp
     for f in css: out = out.replace(f"href='src/{f}'", f"href='src/cc/{f}'")
     for f in js:

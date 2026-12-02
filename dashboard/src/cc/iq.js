@@ -41,7 +41,7 @@ iq.drawMap = (el, feats0, H0) => {
   const fc = { type: 'FeatureCollection', features: feats0 }, isP = (d) => d.properties.kind === 'province';
   const proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], fc), path = d3.geoPath(proj);
   const vals = H0.map((r) => r[k]).filter((v) => v != null), lo = d3.min(vals), hi = d3.max(vals);
-  const ramp = iq.dark() ? d3.interpolateRgb('#153F75', '#A5C5EF') : d3.interpolateRgb('#D2E2F7', '#1D58A6');
+  const ramp = iq.dark() ? d3.interpolateRgb('#0E3A28', '#9CE9CA') : d3.interpolateRgb('#D9F2E8', '#126343');
   const col = (v) => (v == null ? null : ramp(hi > lo ? (v - lo) / (hi - lo) : 1));
   const svg = iq.svg(el, W, H, `Map of Pakistan’s four provinces coloured by ${label}. Jammu and Kashmir is shown as disputed territory and Islamabad in grey; neither is compared.`);
   const n0 = ++iq.uid, hid = 'iqh' + n0, did = 'iqd' + n0, gid = 'iqg' + n0, defs = svg.append('defs');

@@ -106,7 +106,7 @@ dc.ramp = (grp) => { const d = dc.dark();
   if (grp === 'risk') return d3.interpolateRgb(d ? '#52401B' : '#E8D6B0', d ? '#E18888' : '#D04848');
   if (grp === 'eq') return d3.interpolateRgb(d ? '#123D2C' : '#D0F7E7', d ? '#64E4B1' : '#143C71');
   if (grp === 'port') return d3.interpolateRgb(d ? '#493918' : '#F5EEDE', d ? '#E6D3A9' : '#C7A458');
-  return d3.interpolateRgb(d ? '#144532' : '#E0EBF9', d ? '#8EB6EB' : '#194A8B'); };
+  return d3.interpolateRgb(d ? '#0E3A28' : '#D9F2E8', d ? '#8FE8C4' : '#126343'); };
 dc.name = () => { const lv = dc.level(), p = dc.p(); return lv === 'nation' ? 'Pakistan' : lv === 'province' ? dc.prov() : lv === 'district' ? p.district + ' district' : lv === 'division' ? p.division + ' division' : 'Balochistan'; };
 dc.geoSet = (o) => dash.setParams({ dcp: '', division: '', district: '', ...o });
 

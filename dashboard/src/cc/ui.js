@@ -84,7 +84,7 @@ px.tip = (el) => {
 
 // Horizontal bars
 px.colors = { Red: 'var(--px-red)', Orange: 'var(--px-orange)', Yellow: 'var(--px-gold)', Green: 'var(--px-green)', Grey: 'var(--px-grey)' };
-px.blues = d3.interpolateRgb('#AFCCF1', '#1F5499');
+px.blues = d3.interpolateRgb('#BFE9D8', '#126343');
 px.hbars = (el, rows, o) => {
   el.replaceChildren();
   if (!rows.length) { const p = document.createElement('p'); p.className = 'px-note'; p.textContent = 'Nothing under these filters.'; el.appendChild(p); return; }
