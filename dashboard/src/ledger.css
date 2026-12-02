@@ -1,0 +1,111 @@
+/* PSDP Pulse visual theme ("Ledger & Saffron"), file src/ledger.css. Loaded last on every dashboard page. (src/theme.css is the Command Center's own stylesheet.)
+   Palette from the province: Quetta night indigo, ledger navy, desert saffron, lapis, turquoise, pomegranate, parchment.
+   Type: IBM Plex Serif for titles and headline figures (the gravity of the printed PSDP book), IBM Plex Sans for the rest.
+   Selectors are prefixed with `html body` so they win over the Tailwind styles injected at runtime. */
+html:root{
+  --ink:#0A0F22; --ledger:#10173A; --ledger-2:#141C3F; --rule:#232E58; --rule-2:#2E3B6B;
+  --saffron:#E3A03A; --saffron-hi:#F2C77E; --lapis:#5B83DE; --turq:#2BB3A3; --pome:#D65A63;
+  --parch:#ECE6D9; --parch-2:#CFC8B9; --dust:#A39D90;
+  --serif:'IBM Plex Serif',Georgia,'Times New Roman',serif; --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --color-bg:var(--ink); --color-panel:var(--ledger); --color-fg:var(--parch); --color-fg-muted:var(--dust); --color-border-line:var(--rule); --px-accent:var(--saffron);
+  --pp-up:#E3A03A; --pp-down:#2BB3A3; --pp-total:#5B83DE; --pp-gob:#5B83DE; --pp-fpa:#6F6A60; --pp-new:#E3A03A; --pp-ong:#5B83DE; --pp-tf:#E3A03A;
+}
+html.light:root{
+  --ink:#F5F2EA; --ledger:#FFFFFF; --ledger-2:#FBF9F4; --rule:#E2DCCD; --rule-2:#D3CBB7;
+  --saffron:#B8741A; --saffron-hi:#94590C; --lapis:#2F5BB7; --turq:#13877A; --pome:#B3343F;
+  --parch:#1B2036; --parch-2:#3C4256; --dust:#6E6858;
+  --pp-up:#B8741A; --pp-down:#13877A; --pp-total:#2F5BB7; --pp-gob:#2F5BB7; --pp-new:#B8741A; --pp-ong:#2F5BB7; --pp-tf:#B8741A;
+}
+
+/* ---- type ---- */
+html body{font-family:var(--sans) !important;font-feature-settings:"tnum" 1,"lnum" 1;background-color:var(--ink) !important;color:var(--parch);letter-spacing:0}
+html body header[data-purpose="top-header"] h1{font-family:var(--serif) !important;font-weight:600 !important;font-size:21px !important;letter-spacing:-.01em !important}
+html body .fin-panel h2,html body .fin-panel > header h2{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.005em}
+html body .fin-panel h2 + p{font-size:13px;line-height:1.55;max-width:74ch}
+html body .fin-kpi .k-v,html body .fin-mx td b{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+html body .fin-kpi .k-v{font-size:27px}
+/* sentence case instead of tracked capitals */
+html body .uppercase{text-transform:none !important}
+html body .tracking-wider,html body .tracking-widest,html body .tracking-wide{letter-spacing:.01em !important}
+html body .fin-lab,html body .fin-flab,html body .fin-kpi .k-l,html body .fin-fy-lab,html body table.fin-st th,html body table.fin-mx th,html body .fin-pop h4,
+html body .tabulator .tabulator-col-title,html body .tbz .tabulator-col-title{text-transform:none !important;letter-spacing:0 !important}
+html body .fin-kpi .k-l{font-size:12.5px;font-weight:600;color:var(--parch-2)}
+html body .fin-lab,html body .fin-flab{font-size:12px;font-weight:600;color:var(--parch-2)}
+html body table.fin-st th,html body table.fin-mx th{font-size:12px;font-weight:600;color:var(--dust)}
+html body .tabulator .tabulator-col-title{font-size:12px;font-weight:600}
+
+/* ---- sidebar: a quiet ledger spine; the active module is marked by a saffron rule, not a glowing pill ---- */
+html body #sidebar{background:var(--ink) !important;border-right:1px solid var(--rule) !important}
+html body #sidebar nav .text-\[10px\]{font-size:11.5px !important;color:var(--dust) !important;font-weight:600 !important;padding-top:4px}
+html body #sidebar .nav-link{border-radius:10px !important;color:var(--parch-2) !important;font-size:13px !important;font-weight:500 !important;border:0 !important;box-shadow:none !important;position:relative;background:transparent !important}
+html body #sidebar .nav-link:hover{background:color-mix(in srgb,var(--parch) 5%,transparent) !important;color:var(--parch) !important}
+html body #sidebar .nav-link.active,html body #sidebar .nav-link[aria-current="page"]{background:color-mix(in srgb,var(--saffron) 11%,transparent) !important;color:var(--parch) !important;font-weight:600 !important}
+html body #sidebar .nav-link.active::before,html body #sidebar .nav-link[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--saffron)}
+html body #sidebar .nav-link svg{color:var(--dust) !important;opacity:.9}
+html body #sidebar .nav-link.active svg,html body #sidebar .nav-link[aria-current="page"] svg{color:var(--saffron) !important}
+
+/* ---- header ---- */
+html body header[data-purpose="top-header"]{background:color-mix(in srgb,var(--ink) 86%,transparent) !important;border-bottom:1px solid var(--rule) !important}
+html body header[data-purpose="top-header"] p{color:var(--dust) !important}
+
+/* ---- panels and cards: flat, separated by tone and a single rule ---- */
+html body .fin-panel{background:var(--ledger) !important;border:1px solid var(--rule) !important;border-radius:16px !important;box-shadow:none !important}
+html body .fin-panel > header{border-bottom:1px solid var(--rule) !important}
+html body .fin-kpi{background:var(--ledger-2) !important;border:1px solid var(--rule) !important;border-radius:12px !important;min-height:104px;padding:14px 16px 13px !important}
+html body .fin-kpi::before{top:16px !important;bottom:auto !important;left:16px !important;width:7px !important;height:7px !important;border-radius:2px !important;transform:rotate(45deg)}
+html body .fin-kpi .k-l{padding-left:16px}
+html body .fin-kpi[data-go]:hover{transform:none !important;border-color:color-mix(in srgb,var(--kt,var(--saffron)) 70%,var(--rule)) !important;background:color-mix(in srgb,var(--kt,var(--saffron)) 5%,var(--ledger-2)) !important}
+html body .fin-kpi .k-v small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--dust)}
+html body .t-emerald{--kt:var(--turq)} html body .t-sky{--kt:var(--lapis)} html body .t-rose{--kt:var(--pome)} html body .t-orange{--kt:var(--saffron)} html body .t-amber{--kt:#D9A441} html body .t-yellow{--kt:#D8C25A}
+html body .t-teal{--kt:#3FA7B5} html body .t-indigo{--kt:#7D8FD8} html body .t-purple{--kt:#A98BD6} html body .t-slate{--kt:var(--dust)}
+
+/* chips, buttons, inputs */
+html body .fin-chip{border-radius:8px !important;background:transparent !important;border-color:var(--rule) !important;color:var(--parch-2) !important;font-weight:500}
+html body .fin-chip[aria-pressed="true"]{background:var(--saffron) !important;border-color:var(--saffron) !important;color:#1A1405 !important;font-weight:600}
+html.light body .fin-chip[aria-pressed="true"]{color:#fff !important}
+html body .fin-btn{border-radius:9px !important;background:transparent !important;border-color:var(--rule) !important;color:var(--parch) !important}
+html body .fin-btn:hover{border-color:var(--saffron) !important;color:var(--saffron) !important}
+html body .fin-btn.pri{background:var(--saffron) !important;border-color:var(--saffron) !important;color:#1A1405 !important}
+html.light body .fin-btn.pri{color:#fff !important}
+html body .fin-ftoggle{background:transparent !important;border-color:var(--rule-2) !important;border-radius:9px !important}
+html body .fin-ftoggle svg{stroke:var(--saffron) !important}
+html body .fin-ftoggle b{background:var(--saffron) !important;color:#1A1405 !important}
+html body .fin-fchip{background:color-mix(in srgb,var(--saffron) 10%,transparent) !important;border-color:color-mix(in srgb,var(--saffron) 45%,transparent) !important;border-radius:8px !important}
+html body .fin-fsearch,html body .fin-fsel select,html body .fin-sel{background-color:var(--ink) !important;border-color:var(--rule) !important;border-radius:9px !important}
+html body .fin-fsel.on select{background-color:color-mix(in srgb,var(--saffron) 9%,var(--ink)) !important;border-color:color-mix(in srgb,var(--saffron) 60%,transparent) !important}
+html body .fin-fsel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23E3A03A' stroke-width='2'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E") !important}
+html body .fin-filter{background:var(--ledger) !important}
+html body .fin-pill{border-radius:6px !important}
+html body .fin-warn{border-color:color-mix(in srgb,var(--saffron) 40%,transparent);background:color-mix(in srgb,var(--saffron) 7%,transparent);border-radius:10px}
+html body .fin-warn b{color:var(--saffron-hi)}
+html body *:focus-visible{outline:2px solid var(--saffron) !important;outline-offset:2px}
+
+/* tables */
+html body .fin-tbl .tabulator-header,html body .tbz .tabulator-header{background:var(--ledger-2) !important;border-bottom:1px solid var(--rule) !important}
+html body .fin-tbl .tabulator-calcs-holder{background:color-mix(in srgb,var(--saffron) 7%,var(--ledger)) !important}
+html body table.fin-st th{background:var(--ledger-2) !important}
+html body table.fin-st tfoot td{background:color-mix(in srgb,var(--saffron) 7%,transparent) !important}
+html body .fin-scroll{border-radius:10px;border-color:var(--rule)}
+html body table.fin-mx td:not(.z):hover{transform:none !important;box-shadow:inset 0 0 0 2px var(--saffron) !important}
+html body .fin-drawer .pane{background:var(--ink) !important}
+
+/* ---- the one bold moment: Balochi mirror-work lattice behind the Overview headline ---- */
+html body [data-purpose="executive-briefing-banner"]{position:relative;overflow:hidden;background:var(--ledger) !important;border:1px solid var(--rule) !important;border-radius:18px !important;box-shadow:none !important}
+html body [data-purpose="executive-briefing-banner"]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23E3A03A' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M22 2 42 22 22 42 2 22z'/%3E%3Cpath d='M22 11 33 22 22 33 11 22z'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='2.6' fill='%23E3A03A' fill-opacity='.35'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23E3A03A' fill-opacity='.25'/%3E%3Ccircle cx='44' cy='0' r='1.6' fill='%23E3A03A' fill-opacity='.25'/%3E%3Ccircle cx='0' cy='44' r='1.6' fill='%23E3A03A' fill-opacity='.25'/%3E%3Ccircle cx='44' cy='44' r='1.6' fill='%23E3A03A' fill-opacity='.25'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 95%);mask-image:linear-gradient(100deg,transparent 30%,#000 95%)}
+html body [data-purpose="executive-briefing-banner"] > *{position:relative}
+html body [data-purpose="executive-briefing-banner"] h2,html body [data-purpose="executive-briefing-banner"] h1{font-family:var(--serif) !important;font-weight:600 !important;letter-spacing:-.02em !important;line-height:1.12 !important}
+
+/* other original overview sections share the flat ledger look */
+html body main section.rounded-3xl:not([data-purpose="executive-briefing-banner"]),html body main section.rounded-2xl{background:var(--ledger) !important;border-color:var(--rule) !important;box-shadow:none !important}
+
+/* Dashboard | App switch in the palette */
+html body .vsw{border-color:var(--rule) !important;background:var(--ink) !important;border-radius:10px !important}
+html body .vsw > .on{background:var(--saffron) !important;box-shadow:none !important;border-radius:7px !important}
+html body .vsw > .on,html body .vsw > .on *{color:#1A1405 !important}
+html.light body .vsw > .on,html.light body .vsw > .on *{color:#fff !important}
+
+@media (prefers-reduced-motion: reduce){html body *{transition:none !important;animation:none !important}}
+html body header[data-purpose="top-header"] h1 > span,html body header[data-purpose="top-header"] h1 span{font-family:var(--sans) !important;font-weight:500 !important}
+html body .fin-kpi .k-v small{white-space:nowrap}

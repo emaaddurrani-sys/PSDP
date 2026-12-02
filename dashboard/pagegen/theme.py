@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Applies the PSDP Pulse visual theme ("Ledger & Saffron") to summary.html and app.html (the other pages copy
-their <head> from summary.html in make_pages.py): Tailwind palette and fonts, IBM Plex fonts and src/theme.css.
+their <head> from summary.html in make_pages.py): Tailwind palette and fonts, IBM Plex fonts and src/ledger.css.
 Idempotent. Run after nav.py:  python3 pagegen/theme.py"""
 import pathlib, re
 D = pathlib.Path(__file__).resolve().parent.parent
@@ -20,7 +20,7 @@ PALETTE = """colors: {
           }"""
 FONTS = ('<!-- BEGIN: Theme -->\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">\n'
-         '<link rel="stylesheet" href="src/theme.css">\n<!-- END: Theme -->\n')
+         '<link rel="stylesheet" href="src/ledger.css">\n<!-- END: Theme -->\n')
 for name in ('summary.html', 'app.html'):
     p = D / name; s = p.read_text(encoding='utf-8')
     s = re.sub(r"colors:\s*\{\s*navy:.*?fontFamily:\s*\{.*?\}", PALETTE, s, count=1, flags=re.S)
