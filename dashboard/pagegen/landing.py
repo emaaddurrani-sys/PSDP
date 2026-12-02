@@ -13,7 +13,7 @@ SECTION = '''<!-- BEGIN: DecisionDashboard -->
 <style data-purpose="no-repeats">/* the global filter bar below replaces the older search-and-filter block */ section[data-purpose="streamlined-filters"]{display:none !important}</style>
 ''' + tokens + '''
 <section class="fin-panel" id="filters" aria-label="Filters"></section>
-<section class="fin-panel" data-purpose="decision-kpis"><header><div><h2>Decision dashboard</h2><p>The figures senior management asks for first. Every card opens the scheme register behind it. PKR as selected; completion, duplicate and optimisation figures use the 2026-27 book.</p></div>
+<section class="fin-panel" data-purpose="decision-kpis"><header><div><h2>More decision figures</h2><p>The rest of the figures senior management asks for. Every card opens the scheme register behind it. PKR as selected; completion, duplicate and optimisation figures use the 2026-27 book.</p></div>
 <div class="flex gap-2 flex-wrap"><a class="fin-btn" href="completion.html">FY 2026–27 Completion →</a><a class="fin-btn" href="optimize.html">Budget optimisation →</a><a class="fin-btn" href="throwforward.html">Throw-forward →</a></div></header>
 <div id="dk"></div></section>
 <section class="fin-panel" data-purpose="decision-questions"><header><div><h2>Answers in seconds</h2><p>Live answers from the PSDP books for the current filters. Click an answer to see the schemes, or go to the module for the detail.</p></div></header><div id="dq" class="grid gap-3" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div></section>
@@ -53,7 +53,9 @@ SCRIPTS = '''<!-- BEGIN: DecisionScripts -->
       { label: 'Additional funding for priority completion', value: money(FIN.sum(pri, 'addl'), { bare: true }), unit: FUI.unitLabel(), sub: `${f0(pri.length)} schemes needing a minor or moderate top-up`, tone: 'orange', go: reg('Priority completions: minor or moderate top-up', pri, '', { sort: ['addl', 'asc'], show: ['clsL'] }) },
       { label: 'Potential allocation surplus', value: money(FIN.sum(sur, 'surplus'), { bare: true }), unit: FUI.unitLabel(), sub: `${f0(sur.length)} schemes · verify before reallocating`, tone: 'slate', go: reg('Potential allocation surplus (verify)', sur, '', { show: ['surplus'], sort: ['surplus', 'desc'] }) }
     ];
-    FUI.kpis($('#dk'), C);
+    // figures already shown in the Pulse Glass opening above are not repeated here
+    const ABOVE = new Set(['Current-year allocation', 'Cumulative expenditure', 'Current actual throw-forward', 'Problematic schemes', 'Potential duplicate schemes', 'Expected to complete in FY 2026-27', 'Less than 50% throw-forward', 'Additional funding for priority completion']);
+    FUI.kpis($('#dk'), document.querySelector('.ov-kpis') ? C.filter((k) => !ABOVE.has(k.label)) : C);
     // questions
     const o1 = FIN.optimize(1000, 'A', { feasibleOnly: true }, f), oc = FIN.optimize(1000, 'C', { feasibleOnly: true }, f);
     const by = (k) => Array.from(FIN.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= 0.0005) || v.cls === 'minor').length })).sort((x, y) => y.n - x.n)[0] || { g: '—', n: 0 };

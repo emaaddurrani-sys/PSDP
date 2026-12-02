@@ -7,7 +7,7 @@ S = (D / 'summary.html').read_text(encoding='utf-8')
 HERE = pathlib.Path(__file__).parent
 
 head = S[:S.index('</head>')]
-side = S[S.index('<!-- BEGIN: LeftSidebar -->'):S.index('<!-- END: LeftSidebar -->') + len('<!-- END: LeftSidebar -->')]
+sys.path.insert(0, str(HERE)); import pulsenav
 IDLE = 'nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition'
 ACTIVE = 'nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10'
 ICON_ON = '<svg class="w-4 h-4 text-orange-400"'
@@ -15,13 +15,7 @@ ICON_ON = '<svg class="w-4 h-4 text-orange-400"'
 PARENT = {'projects': 'schemes'}  # pages reached from inside a module highlight that module
 
 def sidebar(active):
-    s = side.replace(' aria-current="page"', '').replace(ACTIVE, IDLE).replace(ICON_ON, '<svg class="w-4 h-4 text-slate-400"', 1)
-    active = PARENT.get(active, active)
-    if f'data-nav="{active}"' not in s: return s
-    i = s.index(f'data-nav="{active}"'); a = s.rindex('<a class="', 0, i)
-    s = s[:a] + f'<a class="{ACTIVE}" aria-current="page" ' + s[a + len(f'<a class="{IDLE}" '):]
-    j = s.index('<svg class="w-4 h-4 text-slate-400"', a)
-    return s[:j] + ICON_ON + s[j + len('<svg class="w-4 h-4 text-slate-400"'):]
+    return pulsenav.render(active)
 
 EXTRA_HEAD = '''<link rel="stylesheet" href="src/tabs.css">
 <link rel="stylesheet" href="src/fin.css">
@@ -83,7 +77,7 @@ def page(name, title_tag, nav, hdr, body, script):
     out = (h + EXTRA_HEAD + '</head>\n<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">\n'
            + sidebar(nav) + '\n<div class="flex-1 flex flex-col min-w-0">\n' + hdr + '<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">\n' + body + '\n</main>\n</div>\n'
            + '<script src="data/bundle.js"></script>\n<script src="src/tabulator.min.js"></script>\n<script src="src/xlsx.full.min.js"></script>\n<script src="src/tabs.js"></script>\n<script src="src/pages.js"></script>\n'
-           + '<script src="src/fin.js"></script>\n<script src="src/finui.js"></script>\n<script src="src/switch.js"></script>\n'
+           + '<script src="src/fin.js"></script>\n<script src="src/finui.js"></script>\n<script src="src/switch.js"></script>\n<script src="src/pulse-shell.js"></script>\n'
            + script + '\n</body></html>\n')
     (D / name).write_text(out, encoding='utf-8'); print('wrote', name, len(out))
 

@@ -40,6 +40,7 @@
   };
   draw();
   if (inApp) { window.addEventListener('hashchange', draw); const t = document.getElementById('theme'); if (t) t.before(el); else document.body.appendChild(el); return; }
+  const slot = document.getElementById('pg-switch-slot'); if (slot) { slot.appendChild(el); return; }
   const hdr = document.querySelector('header[data-purpose="top-header"]');
   const tgl = hdr && hdr.querySelector('#theme-toggle');
   if (tgl) tgl.before(el); else { el.classList.add('vsw-float'); document.body.appendChild(el); }
