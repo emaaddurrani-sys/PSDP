@@ -24,9 +24,9 @@
   };
   const css = `.vsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:12px;border:1px solid var(--color-border-line,var(--line,#1D2A52));background:var(--color-panel,var(--panel,#0D1326));font:600 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap}
   .vsw>a,.vsw>span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:9px;color:var(--color-fg-muted,var(--mut,#94A3B8));text-decoration:none;transition:all .15s}
-  .vsw>a:hover{color:var(--color-fg,var(--fg,#E2E8F0));background:color-mix(in srgb,#F97316 10%,transparent)}
+  .vsw>a:hover{color:var(--color-fg,var(--fg,#E2E8F0));background:color-mix(in srgb,#E3A03A 10%,transparent)}
   .vsw>.on,.vsw>.on *{color:#fff}
-  .vsw>.on{background:linear-gradient(135deg,#F59E0B,#F97316);box-shadow:0 6px 16px -8px #F97316}
+  .vsw>.on{background:linear-gradient(135deg,#ECB65F,#E3A03A);box-shadow:0 6px 16px -8px #E3A03A}
   .vsw svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .vsw-float{position:fixed;left:16px;bottom:16px;z-index:60;box-shadow:0 12px 30px -12px rgb(0 0 0 / .6)}
   @media (max-width:520px){.vsw .t{display:none}.vsw>a,.vsw>span{padding:0 9px}}`;

@@ -351,7 +351,7 @@
 
   // ---------- theme, install, offline ----------
   $('#theme').onclick = () => { const light = !document.documentElement.classList.contains('light'); document.documentElement.classList.toggle('light', light); document.documentElement.classList.toggle('dark', !light);
-    try { localStorage.setItem('psdp-theme', light ? 'light' : 'dark'); } catch (e) { /* ignore */ } document.querySelector('meta[name=theme-color]').content = light ? '#F4F6FB' : '#060914'; };
+    try { localStorage.setItem('psdp-theme', light ? 'light' : 'dark'); } catch (e) { /* ignore */ } document.querySelector('meta[name=theme-color]').content = light ? '#F5F2EA' : '#0A0F22'; };
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   let deferred = null; const inst = $('#install');

@@ -1,7 +1,7 @@
 // PSDP Pulse service worker: the app opens instantly and works offline.
 // App files are saved on install; everything else (workspace pages, the Tailwind CDN they use) is saved the
 // first time it is opened. Saved copies are served at once and refreshed in the background.
-const VERSION = 'pulse-v3-2026-12-02';
+const VERSION = 'pulse-v4-2026-12-02';
 const CORE = ['./pulse.html', './manifest.json', './src/pulse.css', './src/pulse.js', './src/switch.js', './src/pages.js', './src/fin.js', './src/xlsx.full.min.js', './data/bundle.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });

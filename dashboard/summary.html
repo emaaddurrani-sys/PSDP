@@ -11,22 +11,18 @@
       theme: {
         extend: {
           colors: {
-            navy: {
-              950: '#070a16',
-              900: '#0d1326',
-              850: '#121a35',
-              800: '#172242',
-              750: '#1d2a52',
-              700: '#263666',
-              600: '#384d87',
-            },
-            accent: {
-              orange: '#f97316',
-              amber: '#f59e0b',
-            }
+            navy: { 950: '#0A0F22', 900: '#10173A', 850: '#141C3F', 800: '#192246', 750: '#232E58', 700: '#2E3B6B', 600: '#465489' },
+            accent: { orange: '#E3A03A', amber: '#ECB65F' },
+            orange: { 300: '#F2C77E', 400: '#EDB458', 500: '#E3A03A', 600: '#C98722' },
+            amber: { 100: '#F8EAD0', 200: '#F6DDAF', 300: '#F2CB86', 400: '#ECB65F', 500: '#E3A03A' },
+            slate: { 100: '#F1ECE2', 200: '#E6E0D3', 300: '#CFC8B9', 400: '#A39D90', 500: '#7E796F', 600: '#5E5A53' },
+            sky: { 300: '#A9BFF0', 400: '#7D9DE6', 500: '#5B83DE' },
+            emerald: { 300: '#8EDCD2', 400: '#4CC7B8', 500: '#2BB3A3' },
+            rose: { 300: '#F0A9AE', 400: '#E47F86', 500: '#D65A63' }
           },
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['IBM Plex Serif', 'Georgia', 'serif'],
           }
         }
       }
@@ -108,6 +104,11 @@
     html.light .group:hover [class*="group-hover:text-"] { color: #C2410C; }
     html.light input::placeholder { color: #94A3B8; }
   </style>
+<!-- BEGIN: Theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<link rel="stylesheet" href="src/theme.css">
+<!-- END: Theme -->
 </head>
 <body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
 <!-- BEGIN: LeftSidebar -->
