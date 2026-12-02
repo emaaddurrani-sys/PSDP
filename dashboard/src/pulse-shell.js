@@ -128,6 +128,15 @@
     side.inert = true;
     if (pinned() && wide()) { root.classList.add('pg-pinned', 'pg-noanim'); $('.pg-pin', side).setAttribute('aria-pressed', 'true'); setSide(true); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('pg-noanim'))); }
 
+    /* inside app.html the page is chosen by the address (#dcc, #compare); mark the matching link everywhere */
+    if (/app\.html$/.test(location.pathname)) {
+      const markHash = () => {
+        const h = location.hash || '#dcc';
+        $$('a[href^="app.html#"]').forEach((a) => { const on = a.getAttribute('href') === 'app.html' + h; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      };
+      markHash(); window.addEventListener('hashchange', markHash); window.addEventListener('popstate', markHash);
+    }
+
     /* ---------- command palette ---------- */
     const scrim = document.createElement('div'); scrim.className = 'pg-scrim'; scrim.setAttribute('role', 'dialog'); scrim.setAttribute('aria-modal', 'true'); scrim.setAttribute('aria-label', 'Search PSDP Pulse');
     scrim.innerHTML = `<div class="pg-pal pg-glass-3"><div class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
