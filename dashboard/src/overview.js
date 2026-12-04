@@ -89,7 +89,7 @@
     K('exp').querySelector('.ov-ring') ? (K('exp').querySelector('.ov-ring').outerHTML = ring(cY.cost ? cY.exp / cY.cost : 0)) : K('exp').insertAdjacentHTML('beforeend', ring(cY.cost ? cY.exp / cY.cost : 0));
     set('tf', `Throw-forward at ${B(b).expTo}`, amt(cY.opening), `<span>${pc(cY.cost ? cY.opening / cY.cost : 0)} of portfolio</span>`, Y.map((y) => y.opening), '--pg-amber');
     const full = c.filter((v) => v.cls === 'full');
-    set('done', 'Expected completions, FY 2026–27', f0(full.length), `<span>of ${f0(c.length)} schemes · fully funded, no execution concern</span>`, null);
+    set('done', 'Expected to complete by 30 Jun 2027', f0(full.length), `<span>FY 2026–27 · of ${f0(c.length)} schemes · fully funded, no execution concern</span>`, null);
     const bar = FIN.CLS.map((k) => ({ k, n: c.filter((v) => v.cls === k.k).length })).filter((o) => o.n);
     const done = K('done'); const sp = done.querySelector('[data-spark]');
     sp.outerHTML = `<span class="ov-stack" data-spark>${bar.map((o) => `<i style="flex:${o.n};background:var(${TONE[o.k.k]})" title="${esc(o.k.short)}: ${f0(o.n)}"></i>`).join('')}</span>`;
@@ -99,6 +99,10 @@
     K('done').onclick = () => reg('Schemes expected to complete in FY 2026-27', full, '', { show: ['clsL'] });
 
     trend(Y); donut(c);
+    const YT = { emerald: '--pg-brand', purple: '--pg-teal', sky: '--pg-sapphire', indigo: '--pg-sapphire', yellow: '--pg-amber', amber: '--pg-champagne', rose: '--pg-coral', slate: '--pg-faint' };
+    const fy = FIN.finishYears(c);
+    FUI.hbars($('#ov-years'), fy.map((o) => ({ label: o.c.short, value: o.l.length, right: `${f0(o.l.length)} schemes · ${FUI.money(o.a.tf)} remaining`,
+      go: () => reg(`Expected to finish: ${o.c.label}`, o.l, o.c.note, { sort: ['tf', 'asc'] }), segs: [{ v: o.l.length, color: `var(${YT[o.c.tone]})`, name: o.c.label }] })));
 
     const o1 = FIN.optimize(1000, 'A', { feasibleOnly: true }, f);
     $('#ov-studio').innerHTML = `An extra PKR 1 Bn, spent on the cheapest completions first, would finish <b>${f0(o1.n)}</b> schemes.`;

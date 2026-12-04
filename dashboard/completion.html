@@ -132,6 +132,10 @@
 <header><div><h2>Expected completion in FY 2026–27</h2><p>Schemes genuinely expected to finish: fully funded by their 2026-27 allocation and with no execution concern in the books. The five groups below overlap by design; each answers a different question.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
 <div id="a3-kpis"></div><h3 class="fin-lab mt-5 mb-2">Distinctions</h3><div id="a3-groups"></div>
 </section>
+<section class="fin-panel" id="yrs" data-purpose="yrs">
+<header><div><h2>Expected completion year</h2><p>When each scheme in the 2026-27 book is expected to finish. FY 2026–27 comes from the completion assessment above. Later years assume the scheme keeps receiving its 2026-27 allocation every year (years = remaining requirement ÷ allocation, rounded up); real allocations change each year, so those years are indicative. Click a bar or row for its schemes.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
+<div id="yrs-bars"></div><div class="mt-4" id="yrs-table"></div>
+</section>
 <section class="fin-panel" id="a4" data-purpose="a4">
 <header><div><h2>Schemes with less than 50% throw-forward</h2><p>Throw-forward % = remaining financial liability ÷ latest approved cost. Under 50% means more than half of the approved cost has been spent; it is financial, not physical, completion. The register lists them cheapest to finish first.</p></div><div class="flex items-center gap-2 flex-wrap"></div></header>
 <div id="a4-cards"></div><div class="mt-4" id="a4-reg"></div>
@@ -172,6 +176,12 @@
     $('#a2-bars').querySelectorAll('.t').forEach((t, i) => { t.classList.add('t-' + cls[i].c.tone); t.querySelector('b').style.background = 'var(--kt)'; });
     FUI.stat($('#a2-table'), [{ t: 'Class', k: 'label' }, { t: 'Schemes', k: 'n', n: true, fmt: f0 }, { t: 'Approved cost', k: 'cost', n: true }, { t: 'Exp. to Jun-26', k: 'exp', n: true }, { t: 'Allocation 26-27', k: 'alloc', n: true }, { t: 'Remaining', k: 'tf', n: true }, { t: 'Additional required', k: 'addl', n: true }],
       cls.map(({ c, l, a }) => ({ label: c.short, ...a, go: reg(c.label, l) })), { foot: { label: 'Total', ...A }, h: 360 });
+    // expected completion year
+    const fy = FIN.finishYears(vs);
+    const YT = { emerald: '--pp-ong', purple: '--pg-teal', sky: '--pg-sapphire', indigo: '--pg-sapphire', yellow: '--pg-amber', amber: '--pg-champagne', rose: '--pg-coral', slate: '--pg-faint' };
+    FUI.hbars($('#yrs-bars'), fy.map((o) => ({ label: o.c.short, value: o.l.length, right: `${f0(o.l.length)} schemes · ${money(o.a.tf)} remaining`, go: reg('Expected to finish: ' + o.c.label, o.l, o.c.note, { sort: ['tf', 'asc'] }), segs: [{ v: o.l.length, color: `var(${YT[o.c.tone]})`, name: o.c.label }] })));
+    FUI.stat($('#yrs-table'), [{ t: 'Expected to finish', k: 'label' }, { t: 'Basis', k: 'note' }, { t: 'Schemes', k: 'n', n: true, fmt: f0 }, { t: 'Remaining requirement', k: 'tf', n: true }, { t: 'Allocation 26-27', k: 'alloc', n: true }],
+      fy.map((o) => ({ label: o.c.label, note: o.c.note, ...o.a, go: reg('Expected to finish: ' + o.c.label, o.l, o.c.note, { sort: ['tf', 'asc'] }) })), { foot: { label: 'Total', note: '', ...A }, h: 380 });
     // A3
     const exp = vs.filter((v) => v.cls === 'full');
     const capable = vs.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005);

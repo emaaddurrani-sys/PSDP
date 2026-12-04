@@ -63,6 +63,10 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 <div class="ov-donut-wrap"><div class="ov-donut" id="ov-donut"></div><ul class="ov-dl" id="ov-dl"></ul></div>
 </div>
 </section>
+<section class="ov-panel pg-glass-2 ov-years" aria-labelledby="ov-yh">
+<header><div><h2 id="ov-yh">When schemes are expected to finish</h2><p>FY 2026–27 from the completion assessment; later years assume each scheme keeps receiving its 2026–27 allocation every year, so they are indicative</p></div><a class="ov-ib" href="completion.html#yrs" aria-label="Open the completion analysis">{i('expand')}</a></header>
+<div id="ov-years"></div>
+</section>
 <section class="ov-row ov-row2">
 <a class="ov-studio pg-glass-2" href="optimize.html">
 <span class="ov-sic">{i('target')}</span>

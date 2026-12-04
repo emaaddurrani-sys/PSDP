@@ -166,6 +166,30 @@ window.FIN = (() => {
     return out;
   };
 
+
+  // ---- Expected completion year (indicative). FY 2026-27 comes from the completion classes above; later years
+  // assume the scheme keeps receiving its 2026-27 allocation every year: years = remaining requirement ÷ allocation.
+  const FINISH = [
+    { k: 'y1', label: 'FY 2026–27 · expected to complete', short: 'FY 2026–27', note: 'fully funded, no execution concern', tone: 'emerald' },
+    { k: 'y1u', label: 'FY 2026–27 · funded, delivery uncertain', short: 'FY 2026–27 (uncertain)', note: 'allocation covers the remaining cost, spending record raises a concern', tone: 'purple' },
+    { k: 'y2', label: 'FY 2027–28', short: 'FY 2027–28', note: 'at the 2026-27 allocation pace', tone: 'sky' },
+    { k: 'y3', label: 'FY 2028–29', short: 'FY 2028–29', note: 'at the 2026-27 allocation pace', tone: 'indigo' },
+    { k: 'y4', label: 'FY 2029–30', short: 'FY 2029–30', note: 'at the 2026-27 allocation pace', tone: 'yellow' },
+    { k: 'y5', label: 'FY 2030–31', short: 'FY 2030–31', note: 'at the 2026-27 allocation pace', tone: 'amber' },
+    { k: 'y6', label: 'FY 2031–32 or later', short: 'FY 2031–32 +', note: 'six or more years at the 2026-27 allocation pace', tone: 'rose' },
+    { k: 'none', label: 'No allocation in 2026–27', short: 'No allocation', note: 'cannot be projected', tone: 'slate' },
+    { k: 'nodata', label: 'Insufficient data', short: 'No data', note: 'cost, expenditure or allocation missing', tone: 'slate' }
+  ];
+  const finishOf = (v) => {
+    if (!v.cls || v.cls === 'nodata') return 'nodata';
+    if (v.cls === 'full') return 'y1';
+    if (v.addl <= 0.0005) return 'y1u';
+    if (!(v.alloc > 0)) return 'none';
+    const n = Math.ceil(Math.max(0, v.tf) / v.alloc - 1e-9);
+    return n <= 1 ? 'y1u' : n >= 6 ? 'y6' : 'y' + n;
+  };
+  const finishYears = (vs) => { const by = groupBy(vs, finishOf); return FINISH.map((c) => { const l = by.get(c.k) || []; return { c, l, a: agg(l) }; }).filter((o) => o.l.length); };
+
   // ---- Filters (shared by every page; kept in this browser and in the address)
   const DEF = { fy: ['2627'], dept: '', sector: '', sub: '', division: '', district: '', group: '', comp: '', tf: '', q: '' };
   const LS = 'psdp-fin-filters';
@@ -361,7 +385,7 @@ window.FIN = (() => {
   };
   const pairs = () => DC.pairs.map(pairView);
 
-  return { FYS, FY, CUR, T, CLS, CLS_BY, TFB, TFF, GROUPS, SECTOR_OF, sectorOf, rows, byId, view, views, latest, cur, agg, sum, groupBy, tfBand,
+  return { FINISH, finishOf, finishYears, FYS, FY, CUR, T, CLS, CLS_BY, TFB, TFF, GROUPS, SECTOR_OF, sectorOf, rows, byId, view, views, latest, cur, agg, sum, groupBy, tfBand,
     getF, setF, resetF, onF, DEF, pass, deptUtil, project, STRATS, pool, optimize, summarize, tfYears, bridge,
     DC, CATS, VER, pairs, pairKey, getVer, setVer, clearCache: () => cache.clear(), isNum };
 })();

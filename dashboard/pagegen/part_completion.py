@@ -13,6 +13,8 @@ body = FILTERS + '\n' + \
           '<details class="fin-note mb-4"><summary class="cursor-pointer" style="color:var(--px-accent)">How it is calculated</summary><div class="mt-2" style="max-width:900px">' + METHOD + '<p class="mt-1.5"><b>Thresholds:</b> minor top-up up to 10% of approved cost, moderate up to 25%, substantial up to 50% (above = unlikely); execution concern when finishing needs more than 1.5× the best year of actual spending, or for a new scheme of PKR 100 M or more with no spending history.</p></div></details><div id="a2-cards"></div><div class="fin-grid2 mt-4"><div><h3 class="fin-lab mb-2">Additional funding required by class</h3><div id="a2-bars"></div></div><div id="a2-table"></div></div>', '<a class="fin-btn" href="app.html#completion">Age & multi-year forecast →</a>') + '\n' + \
     panel('a3', 'Expected completion in FY 2026–27', 'Schemes genuinely expected to finish: fully funded by their 2026-27 allocation and with no execution concern in the books. The five groups below overlap by design; each answers a different question.',
           '<div id="a3-kpis"></div><h3 class="fin-lab mt-5 mb-2">Distinctions</h3><div id="a3-groups"></div>') + '\n' + \
+    panel('yrs', 'Expected completion year', 'When each scheme in the 2026-27 book is expected to finish. FY 2026–27 comes from the completion assessment above. Later years assume the scheme keeps receiving its 2026-27 allocation every year (years = remaining requirement ÷ allocation, rounded up); real allocations change each year, so those years are indicative. Click a bar or row for its schemes.',
+          '<div id="yrs-bars"></div><div class="mt-4" id="yrs-table"></div>') + '\n' + \
     panel('a4', 'Schemes with less than 50% throw-forward', 'Throw-forward % = remaining financial liability ÷ latest approved cost. Under 50% means more than half of the approved cost has been spent; it is financial, not physical, completion. The register lists them cheapest to finish first.',
           '<div id="a4-cards"></div><div class="mt-4" id="a4-reg"></div>') + '\n' + \
     panel('reg', 'Completion register', 'All filtered schemes with their completion class and the execution evidence behind it.', '<div id="c-reg"></div>')
@@ -38,6 +40,12 @@ script = '''<script data-purpose="completion">
     $('#a2-bars').querySelectorAll('.t').forEach((t, i) => { t.classList.add('t-' + cls[i].c.tone); t.querySelector('b').style.background = 'var(--kt)'; });
     FUI.stat($('#a2-table'), [{ t: 'Class', k: 'label' }, { t: 'Schemes', k: 'n', n: true, fmt: f0 }, { t: 'Approved cost', k: 'cost', n: true }, { t: 'Exp. to Jun-26', k: 'exp', n: true }, { t: 'Allocation 26-27', k: 'alloc', n: true }, { t: 'Remaining', k: 'tf', n: true }, { t: 'Additional required', k: 'addl', n: true }],
       cls.map(({ c, l, a }) => ({ label: c.short, ...a, go: reg(c.label, l) })), { foot: { label: 'Total', ...A }, h: 360 });
+    // expected completion year
+    const fy = FIN.finishYears(vs);
+    const YT = { emerald: '--pp-ong', purple: '--pg-teal', sky: '--pg-sapphire', indigo: '--pg-sapphire', yellow: '--pg-amber', amber: '--pg-champagne', rose: '--pg-coral', slate: '--pg-faint' };
+    FUI.hbars($('#yrs-bars'), fy.map((o) => ({ label: o.c.short, value: o.l.length, right: `${f0(o.l.length)} schemes · ${money(o.a.tf)} remaining`, go: reg('Expected to finish: ' + o.c.label, o.l, o.c.note, { sort: ['tf', 'asc'] }), segs: [{ v: o.l.length, color: `var(${YT[o.c.tone]})`, name: o.c.label }] })));
+    FUI.stat($('#yrs-table'), [{ t: 'Expected to finish', k: 'label' }, { t: 'Basis', k: 'note' }, { t: 'Schemes', k: 'n', n: true, fmt: f0 }, { t: 'Remaining requirement', k: 'tf', n: true }, { t: 'Allocation 26-27', k: 'alloc', n: true }],
+      fy.map((o) => ({ label: o.c.label, note: o.c.note, ...o.a, go: reg('Expected to finish: ' + o.c.label, o.l, o.c.note, { sort: ['tf', 'asc'] }) })), { foot: { label: 'Total', note: '', ...A }, h: 380 });
     // A3
     const exp = vs.filter((v) => v.cls === 'full');
     const capable = vs.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005);
