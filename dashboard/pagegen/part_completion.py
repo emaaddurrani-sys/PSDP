@@ -16,7 +16,9 @@ body = FILTERS + '\n' + \
     panel('yrs', 'Expected completion year', 'When each scheme in the 2026-27 book is expected to finish. FY 2026–27 comes from the completion assessment above. Later years assume the scheme keeps receiving its 2026-27 allocation every year (years = remaining requirement ÷ allocation, rounded up); real allocations change each year, so those years are indicative. Click a bar or row for its schemes.',
           '<div id="yrs-bars"></div><div class="mt-4" id="yrs-table"></div>') + '\n' + \
     panel('a4', 'Schemes with less than 50% throw-forward', 'Throw-forward % = remaining financial liability ÷ latest approved cost. Under 50% means more than half of the approved cost has been spent; it is financial, not physical, completion. The register lists them cheapest to finish first.',
-          '<div id="a4-cards"></div><div class="mt-4" id="a4-reg"></div>') + '\n' + \
+          '<h3 class="fin-lab mb-2">At 30 June 2026 · opening, as printed in the 2026-27 book (expenditure to 30 Jun 2026)</h3><div id="a4-cards"></div>'
+          '<h3 class="fin-lab mt-6 mb-2">At 30 June 2027 · after the 2026-27 allocation is spent in full</h3><p class="fin-note mb-3">Remaining liability after this year = approved cost − expenditure to 30 Jun 2026 − allocation 2026-27, never below zero. Zero means the allocation covers the whole remaining cost: the scheme can be financially completed this year. Whether it is physically completed is not reported in the books.</p><div id="a4-after"></div>'
+          '<div class="mt-4" id="a4-reg"></div>') + '\n' + \
     panel('reg', 'Completion register', 'All filtered schemes with their completion class and the execution evidence behind it.', '<div id="c-reg"></div>')
 
 script = '''<script data-purpose="completion">
@@ -75,9 +77,19 @@ script = '''<script data-purpose="completion">
     const lt = all.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50);
     const anom = all.filter((v) => v.anomalies.length);
     FUI.kpis($('#a4-cards'), [
-      { label: 'Less than 50% throw-forward', value: f0(lt.length), sub: `remaining ${money(FIN.sum(lt, 'tf'))} · extra ${money(FIN.sum(lt, 'addl'))}`, tone: 'emerald', go: reg('Schemes with less than 50% throw-forward', lt, 'Sorted by additional funding required, smallest first') },
+      { label: 'Less than 50% throw-forward at 30 Jun 2026', value: f0(lt.length), sub: `remaining ${money(FIN.sum(lt, 'tf'))} · extra ${money(FIN.sum(lt, 'addl'))}`, tone: 'emerald', go: reg('Schemes with less than 50% throw-forward', lt, 'Sorted by additional funding required, smallest first') },
       ...bands.map(({ b, l }, i) => ({ label: b.label, value: f0(l.length), sub: `remaining ${money(FIN.sum(l, 'tf'))}`, tone: ['emerald', 'teal', 'sky', 'yellow', 'amber', 'rose'][i], go: reg('Throw-forward ' + b.label, l) })),
       { label: 'Data anomalies to verify', value: f0(anom.length), sub: 'negative liability, zero cost, expenditure above cost or allocation above need', tone: 'slate', go: reg('Throw-forward data anomalies', anom) }
+    ]);
+    const tfa = (v) => Math.max(0, v.tfAfter || 0);
+    const after = FIN.TFB.map((b) => ({ b, l: all.filter((v) => v.tfBandAfter === b.k) }));
+    const lta = all.filter((v) => v.tfAfterPct != null && v.tfAfterPct < 50);
+    const sumA = (l) => l.reduce((s, v) => s + tfa(v), 0);
+    FUI.kpis($('#a4-after'), [
+      { label: 'Less than 50% throw-forward at 30 Jun 2027', value: f0(lta.length), sub: `remaining after allocation ${money(sumA(lta))}`, tone: 'emerald', go: reg('Less than 50% throw-forward after the 2026-27 allocation', lta) },
+      ...after.map(({ b, l }, i) => ({ label: b.label + (b.k === 'z' ? ' · financially completed if the allocation is spent' : ''), value: f0(l.length),
+        sub: b.k === 'z' ? `allocation ${money(FIN.sum(l, 'alloc'))} covers remaining ${money(FIN.sum(l, 'tf'))}` : `remaining after allocation ${money(sumA(l))}`,
+        tone: ['emerald', 'teal', 'sky', 'yellow', 'amber', 'rose'][i], go: reg('Throw-forward at 30 Jun 2027: ' + b.label, l) }))
     ]);
     FUI.table($('#a4-reg'), lt, { name: 'Less than 50 percent throw-forward', sort: ['addl', 'asc'], show: ['clsL'], extra: EXTRA, height: '460px' });
     FUI.table($('#c-reg'), vs, { name: 'FY 2026-27 completion register', sort: ['addl', 'asc'], show: ['clsL'], extra: EXTRA });

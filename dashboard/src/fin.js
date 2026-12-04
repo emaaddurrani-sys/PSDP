@@ -132,6 +132,8 @@ window.FIN = (() => {
       type: isNew ? 'New' : 'Ongoing', isNew, idYear: r.id_year, initFy: r.first_fy || '', firstBook: r.first_book || '', age,
       cost: ok ? cost : null, alloc: ok ? alloc : null, exp: ok ? exp : null, annual, releases: null,
       fp, tf, tfPct, tfBand: ok ? tfBand(tfPct) : 'anom', addl, surplus, target, tfAfter: ok ? cost - exp - alloc : null,
+      // throw-forward left at the end of the year if the year's allocation is spent in full (never below zero)
+      tfAfterPct: ok && cost > 0 ? (Math.max(0, cost - exp - alloc) / cost) * 100 : null,
       cover: ok && tf > 0 ? alloc / tf : null,
       status, inNext, risk: b === CUR ? (r.risk || '') : '',
       problematic: b === CUR && (r.risk === 'Red' || r.risk === 'Orange'),
@@ -139,6 +141,7 @@ window.FIN = (() => {
       completed: b !== CUR && !inNext && r.status === 'Left PSDP: likely completed',
       anomalies, raw: r
     };
+    v.tfBandAfter = v.tfAfterPct == null ? 'anom' : tfBand(v.tfAfterPct);
     if (b === CUR) Object.assign(v, completion(v, r));
     cache.set(key, v);
     return v;

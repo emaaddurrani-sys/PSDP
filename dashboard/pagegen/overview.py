@@ -75,7 +75,7 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 <div class="ov-diag pg-glass-2" role="group" aria-label="Portfolio diagnostics">
 {DIAG('prob', 'warn', 'coral', 'Problematic')}
 {DIAG('dup', 'copy', 'sapphire', 'Potential duplicates')}
-{DIAG('lt50', 'bolt', 'amber', '&lt; 50% throw-forward')}
+{DIAG('lt50', 'bolt', 'amber', '&lt; 50% throw-forward at 30 Jun 2026')}
 {DIAG('pri', 'coins', 'brand', 'Additional funding for priority completion')}
 </div>
 </section>
