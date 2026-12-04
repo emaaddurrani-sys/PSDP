@@ -472,3 +472,9 @@ html.light main :is(input[type="checkbox"], input[type="radio"]) { background-co
 html main input[type="radio"] { border-radius: 99px; }
 html main :is(input[type="checkbox"], input[type="radio"]):checked { background-color: var(--pg-brand) !important; border-color: var(--pg-brand) !important; }
 html main :is(input[type="checkbox"], input[type="radio"]):focus-visible { box-shadow: 0 0 0 3px rgb(var(--pg-brand-rgb) / .3) !important; }
+/* table search: the label is the box, the input inside stays bare */
+html main .tbz-search { border-radius: 12px !important; border-color: var(--pg-border) !important; background: rgb(var(--tw-navy-950) / .55) !important; }
+html.light main .tbz-search { background: #fff !important; }
+html body main label.tbz-search:focus-within { border-color: var(--pg-brand) !important; box-shadow: 0 0 0 3px rgb(var(--pg-brand-rgb) / .22) !important; }
+html body main label.tbz-search input[type="search"][placeholder] { background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0; padding: 0 !important; }
+html body main label.tbz-search input[type="search"][placeholder]:focus, html body main label.tbz-search input[type="search"][placeholder]:hover { border: 0 !important; box-shadow: none !important; }

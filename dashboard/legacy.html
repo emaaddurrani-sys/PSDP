@@ -165,9 +165,27 @@
       { label: 'Less than 50% throw-forward', value: FUI.f0(lt50), sub: 'remaining liability under half of cost', tone: 'teal', go: open('Schemes with less than 50% throw-forward', u.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50)) },
       { label: 'Data checks to verify', value: FUI.f0(an), sub: 'missing values, allocation above need, restated expenditure', tone: 'slate', go: open('Schemes with data checks', u.filter((v) => v.anomalies.length), 'Open the Data Checks column to see each issue.') }
     ]);
+    if (document.getElementById('how')) drawHow(f);
     if (document.getElementById('mx')) drawMx(u);
     FUI.table($('#reg'), vs, { name: 'Legacy schemes', sort: ['tf', 'desc'], show: LOCK && LOCK.group === 'problematic' ? ['risk'] : LOCK ? ['age'] : [] });
   };
+  function drawHow(f) {
+    const { f0 } = FUI, cur = FIN.cur({ ...f, group: '' }), R = (v) => v.raw || {};
+    const reg = (t, l, sub) => () => FUI.openRegister(t, sub || '', l, { show: ['risk'], sort: ['tf', 'desc'] });
+    const C = [['Red', '80 or more, or overridden to Red', 'rose'], ['Orange', 'score 60 to 79.9', 'amber'], ['Yellow', 'score 40 to 59.9', 'yellow'], ['Green', 'score below 40', 'emerald'], ['Grey', 'new in 2026-27: not rated', 'slate']];
+    FUI.kpis($('#how-cls'), C.map(([k, s, tone]) => { const l = cur.filter((v) => v.risk === k || (k === 'Grey' && v.isNew && !v.risk));
+      return { label: k + (k === 'Red' || k === 'Orange' ? ' · problematic' : ''), value: f0(l.length), sub: `${s} · remaining ${FUI.money(FIN.sum(l, 'tf'))}`, tone, go: reg(k + ' schemes', l, s) }; }));
+    const red = cur.filter((v) => v.risk === 'Red');
+    const hi = red.filter((v) => R(v).pdi >= 80), stall = red.filter((v) => R(v).pdi < 80 && R(v).no_spend_years >= 2), other = red.filter((v) => R(v).pdi < 80 && !(R(v).no_spend_years >= 2));
+    FUI.kpis($('#how-red'), [
+      { label: 'Distress score 80 or more', value: f0(hi.length), sub: `remaining ${FUI.money(FIN.sum(hi, 'tf'))}`, tone: 'rose', go: reg('Red: distress score 80 or more', hi) },
+      { label: 'No spending for two years (score below 80)', value: f0(stall.length), sub: `would otherwise be Orange or lower · remaining ${FUI.money(FIN.sum(stall, 'tf'))}`, tone: 'amber', go: reg('Red: no spending for two years', stall) },
+      { label: 'Long-delayed, little progress (score below 80)', value: f0(other.length), sub: `rule set in the source data · remaining ${FUI.money(FIN.sum(other, 'tf'))}`, tone: 'slate', go: reg('Red: long-delayed schemes with little progress', other) }
+    ]);
+    const prob = cur.filter((v) => v.problematic);
+    const by = Array.from(FIN.groupBy(prob, (v) => R(v).driver || 'Not stated')).sort((a, b) => b[1].length - a[1].length);
+    FUI.hbars($('#how-drv'), by.map(([d, l]) => ({ label: d, value: l.length, right: `${f0(l.length)} schemes · ${FUI.money(FIN.sum(l, 'tf'))} remaining`, go: reg('Problematic schemes: ' + d, l) })), { color: 'var(--pg-coral)' });
+  }
   function drawMx(u) {
     const AGE = [['6–10 years', 6, 10], ['11–15 years', 11, 15], ['16–20 years', 16, 20], ['Over 20 years', 21, 999]].map(([label, lo, hi]) => ({ k: label, label, fn: (v) => v.age >= lo && v.age <= hi }));
     const top = (key, n) => { const m = FIN.groupBy(u, key); const L = Array.from(m).sort((a, b) => FIN.sum(b[1], 'tf') - FIN.sum(a[1], 'tf')); const keep = L.slice(0, n).map((x) => x[0]);
