@@ -34,7 +34,7 @@
   };
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-  const TONE = { full: '--pg-brand', minor: '--pg-sapphire', moderate: '--pg-teal', substantial: '--pg-amber', uncertain: '--pg-champagne', unlikely: '--pg-coral', nodata: '--pg-faint' };
+  const TONE = { full: '--pg-brand', minor: '--pg-sapphire', moderate: '--pg-teal', substantial: '--pg-amber', unlikely: '--pg-coral', nodata: '--pg-faint' };
 
   const trend = (Y) => {
     const box = $('#ov-trend'); const W = Math.max(320, box.clientWidth), H = Math.max(220, box.clientHeight || 260);
@@ -89,7 +89,7 @@
     K('exp').querySelector('.ov-ring') ? (K('exp').querySelector('.ov-ring').outerHTML = ring(cY.cost ? cY.exp / cY.cost : 0)) : K('exp').insertAdjacentHTML('beforeend', ring(cY.cost ? cY.exp / cY.cost : 0));
     set('tf', `Throw-forward at ${B(b).expTo}`, amt(cY.opening), `<span>${pc(cY.cost ? cY.opening / cY.cost : 0)} of portfolio</span>`, Y.map((y) => y.opening), '--pg-amber');
     const full = c.filter((v) => v.cls === 'full');
-    set('done', 'Expected to complete by 30 Jun 2027', f0(full.length), `<span>FY 2026–27 · of ${f0(c.length)} schemes · fully funded, no execution concern</span>`, null);
+    set('done', 'Expected to complete by 30 Jun 2027', f0(full.length), `<span>FY 2026–27 · of ${f0(c.length)} schemes · allocation covers the remaining cost</span>`, null);
     const bar = FIN.CLS.map((k) => ({ k, n: c.filter((v) => v.cls === k.k).length })).filter((o) => o.n);
     const done = K('done'); const sp = done.querySelector('[data-spark]');
     sp.outerHTML = `<span class="ov-stack" data-spark>${bar.map((o) => `<i style="flex:${o.n};background:var(${TONE[o.k.k]})" title="${esc(o.k.short)}: ${f0(o.n)}"></i>`).join('')}</span>`;

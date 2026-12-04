@@ -36,6 +36,7 @@ TABS = [
             ('problematic-reg', 'problematic.html', 'warn', 'Problematic Schemes', 'Red and Orange risk tiers'),
             ('legacy-reg', 'legacy.html', 'legacy', 'Legacy Schemes', 'Long-running schemes by age and cost'),
             ('duplicates', 'duplicates.html', 'copy', 'Duplicate & Repetitive Schemes', 'Candidate pairs awaiting verification'),
+            ('spending', 'spending.html', 'finance', 'Spending Record', 'Actual spending of each scheme, for information'),
             ('scheme', 'scheme.html', 'passport', 'Scheme Passport', 'One scheme: history, money and risk'),
         ])]),
     ('Finance', 'finance', 'pg-m-finance', [

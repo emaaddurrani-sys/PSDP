@@ -16,7 +16,7 @@ t('A needs less additional funding than B despite lower progress', () => assert(
 const S = F.view(mk('TEST-S', 100, 95, 8), '2627');
 t('Surplus = max(0, allocation − remaining) = 3; additional = 0', () => { assert(near(S.surplus, 3)); assert(near(S.addl, 0)); assert(S.anomalies.includes('Allocation exceeds remaining liability')); });
 t('Throw-forward bands', () => { assert.strictEqual(F.tfBand(0), 'z'); assert.strictEqual(F.tfBand(10), 'vl'); assert.strictEqual(F.tfBand(25), 'l'); assert.strictEqual(F.tfBand(49.99), 'm'); assert.strictEqual(F.tfBand(50), 'h'); assert.strictEqual(F.tfBand(75.01), 'vh'); });
-t('Fully funded scheme with a stalled record is not taken as completable', () => { const v = F.view(mk('TEST-ST', 50, 40, 10, { no_spend_2526: 1, spend_2526: 0, spend_2425: 5 }), '2627'); assert.strictEqual(v.addl, 0); assert.strictEqual(v.cls, 'uncertain'); });
+t('Fully funded scheme counts as expected to complete whatever its spending record (decision 2026-12-04)', () => { const v = F.view(mk('TEST-ST', 50, 40, 10, { no_spend_2526: 1, spend_2526: 0, spend_2425: 5 }), '2627'); assert.strictEqual(v.addl, 0); assert.strictEqual(v.cls, 'full'); assert(v.execNote.length > 0 && v.execOk === false); });
 t('Missing values give "nodata", not zero', () => { const v = F.view(mk('TEST-N', null, null, null), '2627'); assert.strictEqual(v.cls, 'nodata'); assert.strictEqual(v.tf, null); });
 
 console.log('Integration: filters, years, optimiser');

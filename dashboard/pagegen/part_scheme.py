@@ -31,7 +31,7 @@ script = '''<script data-purpose="scheme-profile">
       { label: `Allocation ${L.fy}`, value: f1(L.alloc), unit: 'PKR M', sub: L.cover != null ? `covers ${pct(L.cover)} of what remains` : '', tone: 'orange' },
       { label: 'Throw-forward (remaining liability)', value: f1(L.tf), unit: 'PKR M', sub: `${L.tfPct == null ? '—' : L.tfPct.toFixed(1) + '%'} of approved cost`, tone: 'amber' },
       { label: 'Additional funding required', value: f1(L.addl), unit: 'PKR M', sub: L.surplus > 0.005 ? `potential surplus PKR ${f1(L.surplus)} M (verify)` : 'after the year’s allocation', tone: 'rose' },
-      { label: 'Completion potential FY 2026-27', value: L.cls ? esc(FIN.CLS_BY[L.cls].short) : '—', sub: L.cls ? (L.execNote.length ? 'Concern: ' + esc(L.execNote.join('; ')) : 'No execution concern in the books') : 'not in the 2026-27 book', tone: L.cls ? FIN.CLS_BY[L.cls].tone : 'slate' }
+      { label: 'Completion potential FY 2026-27', value: L.cls ? esc(FIN.CLS_BY[L.cls].short) : '—', sub: L.cls ? (L.execNote.length ? 'Spending record: ' + esc(L.execNote.join('; ')) : 'Spending record: nothing to note') : 'not in the 2026-27 book', tone: L.cls ? FIN.CLS_BY[L.cls].tone : 'slate' }
     ];
     const hist = V.map((v, i) => { const prev = i ? V[i - 1] : null; return { fy: v.fy, page: r['page_' + v.b], ttl: title(v.b), type: v.type, cost: v.cost, chg: prev ? v.cost - prev.cost : null, exp: v.exp, expTo: v.expTo, alloc: v.alloc, annual: v.annual, tf: v.tf, tfPct: v.tfPct, addl: v.addl, status: v.status }; });
     box.innerHTML = `<section class="fin-panel"><header><div><h2>${esc(r.title)}</h2><p><b>${esc(r.id)}</b> · ${esc(L.dept)} · ${esc(L.sector)} / ${esc(L.subsector)} · ${esc(L.district)} (${esc(L.division)} division) · ${esc(L.type)} in ${esc(L.fy)}</p>

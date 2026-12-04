@@ -65,7 +65,7 @@
   const Home = () => {
     const c = all27(), A = F.agg(c), PR = F.project(c);
     const exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005), prob = c.filter((v) => v.problematic);
-    const lt = c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > 0.0005 && v.addl <= 10 && v.execOk);
+    const lt = c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > 0.0005 && v.addl <= 10);
     const pairs = F.DC.pairs.filter((p) => p.cat < 5), dupN = new Set(pairs.map((p) => p.b)).size, sur = c.filter((v) => v.surplus > 0.005);
     const o1 = F.optimize(1000, 'A', { feasibleOnly: true }, F.DEF), oc = F.optimize(1000, 'C', { feasibleOnly: true }, F.DEF);
     const top = (k) => Array.from(F.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= 0.0005) || v.cls === 'minor').length })).sort((a, b) => b.n - a.n)[0];
@@ -80,7 +80,7 @@
       ['Potential duplicates', f0(dupN), `${f0(pairs.length)} pairs to verify`, 'pur', () => go('insights', { tab: 'dups' })]
     ];
     const Q = [
-      ['Which schemes can be completed during FY 2026–27?', `<strong>${f0(exp.length)}</strong> expected (fully funded, no execution concern); <strong>${f0(cap.length)}</strong> financially capable.`, () => go('schemes', { comp: 'full' })],
+      ['Which schemes can be completed during FY 2026–27?', `<strong>${f0(exp.length)}</strong> schemes: their 2026-27 allocation covers what remains.`, () => go('schemes', { comp: 'full' })],
       ['Which can be completed with existing allocations?', `<strong>${f0(cap.length)}</strong> schemes: this year's allocation covers what remains.`, () => go('schemes', { extra: 'capable' })],
       ['Which need the least additional funding?', `<strong>${f0(c.filter((v) => v.addl > 0.0005 && v.addl <= 1).length)}</strong> need PKR 1 M or less; <strong>${f0(c.filter((v) => v.addl > 0.0005 && v.addl <= 5).length)}</strong> need PKR 5 M or less.`, () => go('schemes', { extra: 'needs', sort: 'addl' })],
       ['Which have less than 50% throw-forward?', `<strong>${f0(lt.length)}</strong> schemes, ${pkr(F.sum(lt, 'addl'))} still needed after allocations.`, () => go('schemes', { tf: 'lt50', sort: 'addl' })],
@@ -116,7 +116,7 @@
 
   // ---------- SCHEMES ----------
   const EXTRA = {
-    low: ['Low-cost completions (≤ PKR 10 M)', (v) => v.addl > 0.0005 && v.addl <= 10 && v.execOk],
+    low: ['Low-cost completions (≤ PKR 10 M)', (v) => v.addl > 0.0005 && v.addl <= 10],
     capable: ['Completable with existing allocation', (v) => v.cls !== 'nodata' && v.addl <= 0.0005],
     needs: ['Still needing money', (v) => v.addl > 0.0005],
     surplus: ['Allocation above remaining cost', (v) => v.surplus > 0.005]
@@ -197,7 +197,7 @@
         <div><span>Additional funding</span><b class="num">${fa(L.addl)}</b><small>PKR M after the allocation</small></div>
         <div><span>In the PSDP since</span><b>${esc(L.initFy)}</b><small>ID year · seen from ${esc(r.first_book)}</small></div>
       </div>
-      ${L.cls ? `<div class="warn" style="margin-top:12px"><b>${esc(F.CLS_BY[L.cls].label)}.</b> ${L.execNote && L.execNote.length ? 'Concern: ' + esc(L.execNote.join('; ')) + '.' : 'No execution concern in the books.'} Physical progress is not reported in the PSDP books.</div>` : ''}
+      ${L.cls ? `<div class="warn" style="margin-top:12px"><b>${esc(F.CLS_BY[L.cls].label)}.</b> ${L.execNote && L.execNote.length ? 'Spending record: ' + esc(L.execNote.join('; ')) + '.' : 'Spending record: nothing to note.'} Physical progress is not reported in the PSDP books.</div>` : ''}
       <h2 class="sec">Year by year (PKR M)</h2>
       <table class="ht"><thead><tr><th>Book</th><th>Cost</th><th>Spent to 30 Jun</th><th>Allocation</th><th>Spent in year</th><th>Throw-fwd</th></tr></thead><tbody>
       ${V.map((v) => `<tr><td>${esc(v.fy)}</td><td class="num">${f1(v.cost)}</td><td class="num">${f1(v.exp)}</td><td class="num">${f1(v.alloc)}</td><td class="num">${v.annual == null ? '<span class="mut">' + (v.b === '2627' ? 'not yet' : '—') + '</span>' : f1(v.annual)}</td><td class="num">${f1(v.tf)}</td></tr>`).join('')}</tbody></table>
@@ -214,13 +214,13 @@
     const exp = c.filter((v) => v.cls === 'full'), E = F.agg(exp), tg = c.filter((v) => v.cls === 'minor' || v.cls === 'moderate');
     const bands = F.TFB.map((b) => ({ b, l: c.filter((v) => v.tfBand === b.k) }));
     view.innerHTML = `<div class="view">
-      <h1 class="vt">Completion FY 2026–27</h1><p class="vs">What it takes to finish each scheme financially by 30 June 2027, and whether its spending record supports it.</p>
+      <h1 class="vt">Completion FY 2026–27</h1><p class="vs">What it takes to finish each scheme by 30 June 2027. If the allocation covers the remaining cost, it is expected to finish.</p>
       <div class="card"><div class="note">5,618 schemes by completion potential</div>
         <div class="stack">${cls.map(({ k, l }) => `<i style="width:${l.length / n * 100}%;background:var(--${{ ok: 'ok', sky: 'sky', yel: 'yel', amb: 'amb', pur: 'pur', rose: 'rose', slate: 'slate' }[CLS_TONE[k.k]]})" title="${esc(k.label)}: ${f0(l.length)}"></i>`).join('')}</div>
         <div class="list">${cls.map(({ k, l }) => `<div class="card sc" data-comp="${k.k}" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div>${tag(k.short, CLS_TONE[k.k])}<div class="t" style="margin-top:6px">${esc(k.label)}</div></div><div style="text-align:right"><div class="bignum num" style="font-size:24px">${f0(l.length)}</div><div class="note">extra ${pkr(F.sum(l, 'addl'))}</div></div></div></div>`).join('')}</div></div>
       <div class="two" style="margin-top:14px">
         <div><h2 class="sec">Expected to complete</h2><div class="grid2">
-          <div class="card kpi t-ok" data-go="full"><div class="l"><i></i>Schemes</div><div class="v num">${f0(E.n)}</div><div class="s">fully funded, no execution concern</div></div>
+          <div class="card kpi t-ok" data-go="full"><div class="l"><i></i>Schemes</div><div class="v num">${f0(E.n)}</div><div class="s">allocation covers the remaining cost</div></div>
           <div class="card kpi t-ind"><div class="l"><i></i>Their approved cost</div><div class="v num">${f1(E.cost)}<small>PKR M</small></div><div class="s">spent ${pkr(E.exp)}</div></div>
           <div class="card kpi t-acc"><div class="l"><i></i>Allocation 2026-27</div><div class="v num">${f1(E.alloc)}<small>PKR M</small></div><div class="s">covers the remaining ${pkr(E.tf)}</div></div>
           <div class="card kpi t-yel" data-go="targeted"><div class="l"><i></i>Need a top-up</div><div class="v num">${f0(tg.length)}</div><div class="s">minor or moderate · ${pkr(F.sum(tg, 'addl'))}</div></div>
@@ -249,7 +249,7 @@
           <div class="note" style="margin-top:12px">Strategy</div>
           <div class="chips">${F.STRATS.map((s) => `<button class="chip" type="button" data-k="${s.k}">${s.k} · ${SHORT[s.k]}</button>`).join('')}</div>
           <p class="note" id="snote"></p>
-          <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="feas" ${B.feas ? 'checked' : ''}> Only schemes with no execution concern</label>
+          <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="feas" ${B.feas ? 'checked' : ''}> Leave out schemes needing a very large top-up</label>
         </div>
         <h2 class="sec">All strategies at this budget</h2><div class="card cmp" id="cmp"></div>
       </div><div>
@@ -266,7 +266,7 @@
       $('#snote').textContent = F.STRATS.find((s) => s.k === B.k).note + (B.k === 'D' ? ' Priority: Education, Health, Roads, Water supply.' : '');
       const mx = Math.max(1, ...R.map((x) => x.r.n));
       $('#cmp').innerHTML = R.map(({ s, r }) => `<div class="r ${s.k === B.k ? 'on' : ''}" data-s="${s.k}"><span>${s.k} · ${SHORT[s.k]}</span><div class="tr"><i style="width:${r.n / mx * 100}%"></i></div><b class="num">${f0(r.n)}</b></div>`).join('') + '<p class="note" style="margin:4px 8px 0">Schemes financially completed. Tap a strategy to see its list.</p>';
-      $('#res').innerHTML = [['Schemes completed', f0(cur.n), `${f0(cur.conf.low)} with an execution concern`, 'ok'], ['Budget used', f1(cur.used) + '<small>PKR M</small>', `${pkr(cur.left)} left over`, 'acc'],
+      $('#res').innerHTML = [['Schemes completed', f0(cur.n), 'lowest cost first', 'ok'], ['Budget used', f1(cur.used) + '<small>PKR M</small>', `${pkr(cur.left)} left over`, 'acc'],
         ['Investment completed', f1(cur.cost) + '<small>PKR M</small>', 'approved cost of these schemes', 'ind'], ['Throw-forward 30 Jun 2027', f1(cur.tfAfter) + '<small>PKR M</small>', `scenario · was ${pkr(cur.tfBefore)}`, 'pur']]
         .map(([l, v, s, t]) => `<div class="card kpi t-${t}"><div class="l"><i></i>${l}</div><div class="v num">${v}</div><div class="s">${s}</div></div>`).join('');
       B.cur = cur; B.shown = 30; list();

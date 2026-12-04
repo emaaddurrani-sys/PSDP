@@ -5,13 +5,13 @@ exec((HERE / 'fincommon.py').read_text(encoding='utf-8'))
 METHOD = '''<div class="fin-note space-y-1.5">
 <p><b>Remaining financial requirement</b> = latest approved cost − cumulative expenditure to 30 June 2026 (both from the 2026-27 book).</p>
 <p><b>Additional allocation required</b> = max(0, remaining requirement − available unspent allocation). The available allocation is the full 2026-27 allocation: the 2026-27 book’s cumulative expenditure stops at 30 June 2026, so no 2026-27 spending is deducted from it and none is counted twice.</p>
-<p><b>Execution evidence.</b> The books print no physical progress, procurement status or remaining scope. The only execution evidence is actual spending: the rise in cumulative expenditure for the same scheme in FY 2024-25 and FY 2025-26. A scheme that is financially feasible is marked <i>physical completion uncertain</i> when it spent nothing in FY 2025-26, when finishing needs more than the set multiple of its best year of spending, when it is a large new scheme with no spending history, or when it is in the Red risk class. Full funding is never taken as proof of completion.</p>
+<p><b>Spending record.</b> Not used to decide completion: if the allocation covers the remaining cost, the scheme is counted as expected to complete. Each scheme’s spending record (actual spending in FY 2024-25 and FY 2025-26) is shown separately on the Spending Record page.</p>
 <p><b>Officially scheduled</b> means the 2026-27 book’s own financial target (expenditure + allocation ÷ cost) reaches 100%. The books print no completion dates.</p></div>'''
 
 body = FILTERS + '\n' + \
-    panel('a2', 'FY 2026–2027 Completion Potential', 'Every scheme in the 2026-27 book, classified by what it would take to finish financially by 30 June 2027 and whether its spending record supports it. Click a card for its scheme register.',
+    panel('a2', 'FY 2026–2027 Completion Potential', 'Every scheme in the 2026-27 book, classified by the money it would take to finish by 30 June 2027. The spending record is not used here; it is on the Spending Record page. Click a card for its scheme register.',
           '<details class="fin-note mb-4"><summary class="cursor-pointer" style="color:var(--px-accent)">How it is calculated</summary><div class="mt-2" style="max-width:900px">' + METHOD + '<p class="mt-1.5"><b>Thresholds:</b> minor top-up up to 10% of approved cost, moderate up to 25%, substantial up to 50% (above = unlikely); execution concern when finishing needs more than 1.5× the best year of actual spending, or for a new scheme of PKR 100 M or more with no spending history.</p></div></details><div id="a2-cards"></div><div class="fin-grid2 mt-4"><div><h3 class="fin-lab mb-2">Additional funding required by class</h3><div id="a2-bars"></div></div><div id="a2-table"></div></div>', '<a class="fin-btn" href="app.html#completion">Age & multi-year forecast →</a>') + '\n' + \
-    panel('a3', 'Expected completion in FY 2026–27', 'Schemes genuinely expected to finish: fully funded by their 2026-27 allocation and with no execution concern in the books. The five groups below overlap by design; each answers a different question.',
+    panel('a3', 'Expected completion in FY 2026–27', 'Schemes expected to finish: their 2026-27 allocation covers the whole remaining cost. The groups below overlap by design; each answers a different question.',
           '<div id="a3-kpis"></div><h3 class="fin-lab mt-5 mb-2">Distinctions</h3><div id="a3-groups"></div>') + '\n' + \
     panel('yrs', 'Expected completion year', 'When each scheme in the 2026-27 book is expected to finish. FY 2026–27 comes from the completion assessment above. Later years assume the scheme keeps receiving its 2026-27 allocation every year (years = remaining requirement ÷ allocation, rounded up); real allocations change each year, so those years are indicative. Click a bar or row for its schemes.',
           '<div id="yrs-bars"></div><div class="mt-4" id="yrs-table"></div>') + '\n' + \
@@ -54,21 +54,19 @@ script = '''<script data-purpose="completion">
     const targeted = vs.filter((v) => v.cls === 'minor' || v.cls === 'moderate');
     const E = FIN.agg(exp);
     FUI.kpis($('#a3-kpis'), [
-      { label: 'Schemes expected to complete', value: f0(E.n), sub: 'fully funded, no execution concern', tone: 'emerald', go: reg('Schemes expected to complete in FY 2026-27', exp) },
+      { label: 'Schemes expected to complete', value: f0(E.n), sub: 'the 2026-27 allocation covers the remaining cost', tone: 'emerald', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Approved cost of these schemes', value: money(E.cost, { bare: true }), unit: FUI.unitLabel(), tone: 'indigo', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Cumulative expenditure', value: money(E.exp, { bare: true }), unit: FUI.unitLabel(), sub: 'to 30 Jun 2026', tone: 'sky', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Current-year allocation', value: money(E.alloc, { bare: true }), unit: FUI.unitLabel(), sub: 'FY 2026-27', tone: 'orange', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Remaining financial requirement', value: money(E.tf, { bare: true }), unit: FUI.unitLabel(), tone: 'amber', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Additional funding required', value: money(E.addl, { bare: true }), unit: FUI.unitLabel(), sub: 'zero by definition of this group', tone: 'slate' },
-      { label: 'Completable without additional allocation', value: f0(capable.length), sub: 'allocation covers the remaining cost (incl. uncertain)', tone: 'teal', go: reg('Schemes completable without additional allocation', capable) },
       { label: 'Need targeted financial intervention', value: f0(targeted.length), sub: `minor or moderate top-up · ${money(FIN.sum(targeted, 'addl'))}`, tone: 'yellow', go: reg('Schemes needing a targeted top-up (minor or moderate)', targeted) }
     ]);
     const G = [
       ['Officially scheduled for completion', 'The book’s financial target for 2026-27 reaches 100%', vs.filter((v) => v.sched), 'sky'],
-      ['Expected to complete (spending record)', 'Fully funded and no execution concern in the books (physical progress is not reported)', exp, 'emerald'],
-      ['Financially capable of completion', 'Allocation 2026-27 ≥ remaining requirement, whatever the spending record', capable, 'teal'],
+      ['Expected to complete', 'Allocation 2026-27 covers the remaining cost (physical progress is not reported in the books)', exp, 'emerald'],
       ['Require additional funding to complete', 'Minor, moderate or substantial top-up needed', vs.filter((v) => ['minor', 'moderate', 'substantial'].includes(v.cls)), 'amber'],
-      ['Uncertain completion status', 'Financially feasible but the spending record raises doubt, or no data', vs.filter((v) => v.cls === 'uncertain' || v.cls === 'nodata'), 'purple']
+      ['Insufficient data', 'Cost, expenditure or allocation missing', vs.filter((v) => v.cls === 'nodata'), 'slate']
     ];
     FUI.kpis($('#a3-groups'), G.map(([t, s, l, tone]) => ({ label: t, value: f0(l.length), sub: `${s}<br>cost ${money(FIN.sum(l, 'cost'))} · extra ${money(FIN.sum(l, 'addl'))}`, tone, go: reg(t, l, s) })));
     // A4
