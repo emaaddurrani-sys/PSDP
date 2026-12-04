@@ -47,6 +47,7 @@ TABS = [
         ])]),
     ('Analytics', 'bars', 'pg-m-analytics', [
         ('Performance intelligence', [
+            ('deptwise', 'department-wise.html', 'list', 'Department-wise Portfolio', 'Schemes, cost and allocation of every department'),
             ('departments', 'departments.html', 'bars', 'Department & Sector Performance', 'Who delivers, who carries the backlog'),
             ('provinces', 'app.html#compare', 'compare', 'Balochistan vs Provinces', 'Development spending across Pakistan'),
         ]),

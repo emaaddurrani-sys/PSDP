@@ -439,3 +439,5 @@ body { transition: padding-left .4s var(--pg-ease); }
   .ov-seg { order: 3; width: 100%; } .ov-seg button { flex: 1; padding: 7px 6px; }
   .ov-dsum span { font-size: 11.5px; }
 }
+/* the department card on its own page */
+body:not([data-page="home"]) .ov-dept { padding: 24px 26px; }

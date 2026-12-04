@@ -63,14 +63,6 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 <div class="ov-donut-wrap"><div class="ov-donut" id="ov-donut"></div><ul class="ov-dl" id="ov-dl"></ul></div>
 </div>
 </section>
-<section class="ov-panel pg-glass-2 ov-dept" aria-labelledby="ov-dh">
-<header><div><h2 id="ov-dh">Department-wise portfolio</h2><p>Schemes, approved cost and 2026–27 allocation of every department. Choose what to rank by; click a department for its schemes.</p></div>
-<div class="ov-seg" role="radiogroup" aria-label="Rank departments by"><button type="button" role="radio" data-m="alloc">Allocation</button><button type="button" role="radio" data-m="cost">Approved cost</button><button type="button" role="radio" data-m="n">Schemes</button></div>
-<a class="ov-ib" href="departments.html" aria-label="Open Department &amp; Sector Performance">{i('expand')}</a></header>
-<div class="ov-dsum" id="ov-dsum"></div>
-<div class="ov-dt" id="ov-dt" role="table" aria-label="Departments"></div>
-<button type="button" class="ov-more" id="ov-dmore"></button>
-</section>
 <section class="ov-panel pg-glass-2 ov-years" aria-labelledby="ov-yh">
 <header><div><h2 id="ov-yh">When schemes are expected to finish</h2><p>FY 2026–27 from the completion assessment; later years assume each scheme keeps receiving its 2026–27 allocation every year, so they are indicative</p></div><a class="ov-ib" href="completion.html#yrs" aria-label="Open the completion analysis">{i('expand')}</a></header>
 <div id="ov-years"></div>
