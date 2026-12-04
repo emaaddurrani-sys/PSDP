@@ -1,0 +1,24 @@
+{
+  "name": "psdp-pulse-server",
+  "version": "1.0.0",
+  "description": "Login-protected server for the PSDP Pulse dashboard",
+  "main": "bin/server.js",
+  "scripts": {
+    "start": "node bin/server.js",
+    "admin": "node bin/admin.js",
+    "test": "node test/e2e.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

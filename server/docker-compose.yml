@@ -1,0 +1,38 @@
+# Runs the dashboard behind its login, with automatic HTTPS from Let's Encrypt.
+# On the server, from the repository root:
+#   cp server/.env.example server/.env   (then edit it)
+#   docker compose -f server/docker-compose.yml up -d --build
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      COOKIE_SECURE: "true"
+      TRUST_PROXY: "true"
+    volumes:
+      - pulse-data:/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pulse-data:
+  caddy-data:
+  caddy-config:

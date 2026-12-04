@@ -1,0 +1,11 @@
+.git
+**/node_modules
+data sources
+mirror
+docs
+tests
+server/data
+server/test
+server/.env
+*.xlsx
+*.pdf
