@@ -1335,5 +1335,40 @@
   "expected": 960,
   "got": 960,
   "status": "PASS"
+ },
+ {
+  "area": "GoB / FPA split",
+  "check": "workbook schemes = book schemes",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "GoB / FPA split",
+  "check": "zero throw-forward, total column",
+  "expected": 2280,
+  "got": 2280,
+  "status": "PASS"
+ },
+ {
+  "area": "GoB / FPA split",
+  "check": "zero throw-forward, GoB column",
+  "expected": 2292,
+  "got": 2292,
+  "status": "PASS"
+ },
+ {
+  "area": "GoB / FPA split",
+  "check": "GoB funded, waiting on donor funds",
+  "expected": 12,
+  "got": 12,
+  "status": "PASS"
+ },
+ {
+  "area": "GoB / FPA split",
+  "check": "FPA still needed by those schemes (PKR M)",
+  "expected": 73580.4,
+  "got": 73580.4,
+  "status": "PASS"
  }
 ]

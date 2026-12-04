@@ -16,6 +16,7 @@ Object.assign(out.cur, {
   problematic: cnt(c.filter((v) => v.problematic)), red: cnt(c.filter((v) => v.risk === 'Red')), orange: cnt(c.filter((v) => v.risk === 'Orange')),
   legacy: cnt(c.filter((v) => v.legacy)), lt50: cnt(c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50)),
   zeroAfter: cnt(c.filter((v) => v.tfBandAfter === 'z')), lowcost: cnt(c.filter((v) => v.addl > F.T.zero && v.addl <= 10)),
+  gobDone: cnt(c.filter((v) => v.gobDone)), waitDonor: cnt(c.filter((v) => v.gobDone && v.cls !== 'full')), waitDonorFpa: r1(F.sum(c.filter((v) => v.gobDone && v.cls !== 'full'), 'fpaAddl')),
   dept, dist, finish: fin, depts: Object.keys(dept).length
 });
 console.log(JSON.stringify(out));

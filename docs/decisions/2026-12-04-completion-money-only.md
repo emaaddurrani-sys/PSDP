@@ -59,3 +59,15 @@ The PSDP books print amounts in PKR million to two decimals. For 16 schemes, app
 | Strategy C, extra PKR 1 Bn | 66 schemes | 50 schemes |
 
 The money figures are unchanged. Throw-forward, additional funding and the projected throw-forward (PKR 1,071,609.7 M) keep the exact arithmetic; the 16 × PKR 0.01 M are left in. Only the classification uses the tolerance. Before this change the optimiser counted these 16 as "completed" for PKR 0.01 M each, which inflated its scheme counts.
+
+## Addendum: GoB and FPA shown separately
+
+At the owner's request, the dashboard now also counts schemes by the **GoB (provincial) share** alone. The split comes from the GoB and FPA columns of the 2026-27 book (`data/fpa2627.json`, from Master_DB in `PSDP data base .xlsx`). 33 schemes carry foreign project assistance (FPA).
+
+| Figure | Schemes |
+|---|---|
+| Expected to complete (GoB + FPA throw-forward zero after 2026-27) | 2,280 |
+| No provincial (GoB) liability left after 2026-27 | 2,292 |
+| GoB share funded, waiting on donor (FPA) funds | 12 (FPA still needed PKR 73,580.4 M) |
+
+The 12 are not counted as expected to complete. The GoB throw-forward worked out by the dashboard matches the printed GoB column for all 33 FPA schemes, and this is checked on the Data Validation page.

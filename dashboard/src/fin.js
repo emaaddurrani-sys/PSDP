@@ -96,6 +96,16 @@ window.FIN = (() => {
 
   // ---- One scheme as reported in one PSDP book
   const cache = new Map();
+  // ---- GoB / FPA split of the 2026-27 book (foreign project assistance; data/fpa2627.json). Schemes not listed are
+  // wholly GoB-funded. gobAddl / fpaAddl = what each side still needs after its own 2026-27 allocation.
+  const FPA = ((window.__PSDP_DATA || {}).fpa2627 || {}).rows || {};
+  const fpaSplit = (v) => {
+    const x = FPA[v.id];
+    if (!x || v.cost == null) return { costFpa: 0, allocFpa: 0, fpaAddl: 0, gobAddl: v.addl, gobDone: v.addl != null && v.addl <= T.zero, hasFpa: false };
+    const [cF, eF, aF] = x; const cG = v.cost - cF, eG = v.exp - eF, aG = v.alloc - aF;
+    const gobAddl = Math.max(0, cG - eG - aG), fpaAddl = Math.max(0, cF - eF - aF);
+    return { costFpa: cF, expFpa: eF, allocFpa: aF, fpaAddl, gobAddl, gobDone: gobAddl <= T.zero, hasFpa: true };
+  };
   const view = (r, b) => {
     const key = r.id + '|' + b; if (cache.has(key)) return cache.get(key);
     const B = FY[b];
@@ -143,7 +153,7 @@ window.FIN = (() => {
       anomalies, raw: r
     };
     v.tfBandAfter = v.tfAfterPct == null ? 'anom' : v.addl <= T.zero ? 'z' : tfBand(v.tfAfterPct);
-    if (b === CUR) Object.assign(v, completion(v, r));
+    if (b === CUR) { Object.assign(v, completion(v, r)); Object.assign(v, fpaSplit(v)); }
     cache.set(key, v);
     return v;
   };

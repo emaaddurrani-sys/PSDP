@@ -74,6 +74,21 @@ chk('Expected completion year', 'FY 2026-27 = fully funded schemes', fy['y1']['n
 chk('Completion classes', 'classes add up to all schemes', I['full'] + I['minor'] + I['moderate'] + I['substantial'] + I['unlikely'], I['n'], 0)
 chk('Risk bands', 'problematic = Red + Orange', I['red'] + I['orange'], I['problematic'], 0)
 
+# GoB / FPA split, straight from the database workbook (Master_DB: printed GoB and FPA throw-forward columns)
+try:
+    import openpyxl
+    wb = openpyxl.load_workbook(T.parent / 'data sources' / 'PSDP data base .xlsx', read_only=True, data_only=True)
+    mrows = list(wb['Master_DB'].iter_rows(values_only=True)); mh = mrows[0]; M = [dict(zip(mh, r)) for r in mrows[1:] if r[1]]
+    fv = lambda x: float(x) if x not in (None, '') else 0.0
+    chk('GoB / FPA split', 'workbook schemes = book schemes', len(M), I['n'], 0)
+    chk('GoB / FPA split', 'zero throw-forward, total column', sum(fv(r['Throw-fwd Total']) <= 0.011 for r in M), E['cur']['full'], 0)
+    chk('GoB / FPA split', 'zero throw-forward, GoB column', sum(fv(r['Throw-fwd GOB']) <= 0.011 for r in M), E['cur']['gobDone'], 0)
+    wait = [r for r in M if fv(r['Throw-fwd GOB']) <= 0.011 and fv(r['Throw-fwd Total']) > 0.011]
+    chk('GoB / FPA split', 'GoB funded, waiting on donor funds', len(wait), E['cur']['waitDonor'], 0)
+    chk('GoB / FPA split', 'FPA still needed by those schemes (PKR M)', round(sum(fv(r['Throw-fwd FPA']) for r in wait), 1), E['cur']['waitDonorFpa'], 0.15)
+except FileNotFoundError:
+    pass
+
 fails = [x for x in res if x[4] == 'FAIL']
 w = max(len(x[1]) for x in res)
 for a, n, e, g, st in res:

@@ -10,10 +10,10 @@ T = pathlib.Path(__file__).resolve().parent; D = T.parent / 'dashboard'
 E = json.loads(subprocess.run(['node', str(T / 'engine_figures.js')], capture_output=True, text=True, check=True).stdout)['cur']
 f0 = lambda x: f'{x:,.0f}'; f1 = lambda x: f'{x:,.1f}'; bn = lambda x: f'{x / 1000:,.2f}'
 PAGES = {  # page -> figures that must appear in its text
-    'summary.html': [bn(E['cost']), bn(E['alloc']), bn(E['tf']), f0(E['full']), f0(E['problematic'])],
+    'summary.html': [bn(E['cost']), bn(E['alloc']), bn(E['tf']), f0(E['full']), f0(E['problematic']), f0(E['gobDone'])],
     'schemes.html': [f0(E['n']) + ' schemes'], 'problematic.html': [f0(E['problematic']) + ' schemes', f0(E['red']), f0(E['orange'])],
     'legacy.html': [f0(E['legacy'])], 'duplicates.html': [], 'spending.html': [], 'scheme.html?id=Z2019.0352': ['Nawa Killi'],
-    'throwforward.html': [f1(E['tf']), f1(E['projAlloc'])], 'completion.html': [f0(E['full']), f0(E['zeroAfter'])],
+    'throwforward.html': [f1(E['tf']), f1(E['projAlloc'])], 'completion.html': [f0(E['full']), f0(E['zeroAfter']), f0(E['gobDone'])],
     'optimize.html': [], 'departments.html': [], 'department-wise.html': [f1(E['cost']), f1(E['alloc']), f0(E['n'])],
     'insights.html': [], 'projects.html': [f0(E['n'])], 'validation.html': [], 'pulse.html': [f0(E['full']), f0(E['n'])],
     'app.html#dcc': [], 'app.html#compare': [], 'app.html#problems': [], 'app.html#causes': [], 'app.html#recovery': [], 'app.html#legacy': [],

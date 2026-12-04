@@ -21,6 +21,10 @@ window.FINCHECKS = (() => {
       ];
       rows.forEach(([k, s, d, tol]) => add({ area: 'Source totals', check: `${B.long}: ${k}`, source: s, dashboard: d, diff: d - s, status: near(s, d, tol) ? 'pass' : 'fail', note: near(s, d, tol) ? (Math.abs(d - s) > 0.001 ? 'Rounding of scheme values to 2 decimals' : '') : 'Does not reconcile' }));
     });
+    // 1b. GoB / FPA split of the 2026-27 book: the GoB throw-forward worked out here matches the printed GoB column
+    { const X = (D0.fpa2627 || {}).rows || {}; const ids = Object.keys(X); let bad = 0;
+      ids.forEach((id) => { const r = F.byId.get(id); if (!r) { bad++; return; } const v = F.view(r, F.CUR); if (Math.abs(v.gobAddl - Math.max(0, X[id][3])) > 0.02) bad++; });
+      add({ area: 'Source totals', check: 'FY 2026-27: GoB throw-forward of schemes with foreign assistance = printed GoB column', source: ids.length, dashboard: ids.length - bad, diff: -bad, status: bad ? 'fail' : 'pass', note: `${ids.length} schemes carry foreign project assistance (FPA)` }); }
     // 2. Units
     add({ area: 'Units', check: 'All scheme amounts in PKR million; printed totals converted from PKR billion × 1,000', status: 'pass', note: 'Register meta: ' + ((D0.register.meta || []).find((m) => m.label === 'Units') || {}).value });
     // 3. Formulas, per scheme-year

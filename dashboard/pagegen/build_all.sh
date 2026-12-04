@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 pagegen/build_dupcands.py          # duplicate candidates from the workbook + register history
+python3 pagegen/build_fpa.py              # GoB / FPA split of the 2026-27 book
 python3 bundle-data.py                     # data/*.json -> data/bundle.js
 python3 pagegen/nav.py                     # top navigation in summary.html and app.html
 python3 pagegen/glass.py src               # Pulse Glass head, theme and shell in summary.html and app.html

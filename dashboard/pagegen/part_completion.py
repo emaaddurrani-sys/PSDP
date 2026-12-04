@@ -53,13 +53,18 @@ script = '''<script data-purpose="completion">
     const capable = vs.filter((v) => v.cls !== 'nodata' && v.addl <= FIN.T.zero);
     const targeted = vs.filter((v) => v.cls === 'minor' || v.cls === 'moderate');
     const E = FIN.agg(exp);
+    const gob = vs.filter((v) => v.gobDone), wait = gob.filter((v) => v.cls !== 'full');
+    const FPAX = [{ k: 'cFpa', title: 'FPA cost', money: true, w: 110, get: (v) => v.costFpa }, { k: 'aFpa', title: 'FPA allocation 26-27', money: true, w: 120, get: (v) => v.allocFpa },
+      { k: 'gNeed', title: 'GoB still needed', money: true, w: 110, get: (v) => v.gobAddl }, { k: 'fNeed', title: 'FPA still needed', money: true, w: 110, get: (v) => v.fpaAddl }];
     FUI.kpis($('#a3-kpis'), [
       { label: 'Schemes expected to complete', value: f0(E.n), sub: 'the 2026-27 allocation covers the remaining cost', tone: 'emerald', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Approved cost of these schemes', value: money(E.cost, { bare: true }), unit: FUI.unitLabel(), tone: 'indigo', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Cumulative expenditure', value: money(E.exp, { bare: true }), unit: FUI.unitLabel(), sub: 'to 30 Jun 2026', tone: 'sky', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Current-year allocation', value: money(E.alloc, { bare: true }), unit: FUI.unitLabel(), sub: 'FY 2026-27', tone: 'orange', go: reg('Schemes expected to complete in FY 2026-27', exp) },
       { label: 'Remaining financial requirement', value: money(E.tf, { bare: true }), unit: FUI.unitLabel(), tone: 'amber', go: reg('Schemes expected to complete in FY 2026-27', exp) },
-      { label: 'Additional funding required', value: money(E.addl, { bare: true }), unit: FUI.unitLabel(), sub: 'zero by definition of this group', tone: 'slate' },
+      { label: 'Additional funding required', value: money(E.addl, { bare: true }), unit: FUI.unitLabel(), sub: E.addl > 0.0005 ? 'only book rounding (PKR 0.01 M on a few schemes)' : 'zero by definition of this group', tone: 'slate' },
+      { label: 'No provincial (GoB) liability left', value: f0(gob.length), sub: `the GoB allocation covers the GoB share · ${f0(E.n)} fully funded + ${f0(wait.length)} awaiting donor funds`, tone: 'teal', go: reg('Schemes with no GoB liability left after 2026-27', gob, 'GoB share fully funded; foreign project assistance (FPA) shown separately', { extra: FPAX }) },
+      { label: 'Waiting on donor (FPA) funds', value: f0(wait.length), sub: `GoB share funded; FPA still needs ${money(FIN.sum(wait, 'fpaAddl'))}`, tone: 'sky', go: reg('GoB share funded, waiting on donor (FPA) funds', wait, 'Not counted as expected to complete: the foreign-funded share still has money to pay', { extra: FPAX, sort: ['addl', 'desc'] }) },
       { label: 'Need targeted financial intervention', value: f0(targeted.length), sub: `minor or moderate top-up · ${money(FIN.sum(targeted, 'addl'))}`, tone: 'yellow', go: reg('Schemes needing a targeted top-up (minor or moderate)', targeted) }
     ]);
     const G = [
@@ -86,7 +91,7 @@ script = '''<script data-purpose="completion">
     FUI.kpis($('#a4-after'), [
       { label: 'Less than 50% throw-forward at 30 Jun 2027', value: f0(lta.length), sub: `remaining after allocation ${money(sumA(lta))}`, tone: 'emerald', go: reg('Less than 50% throw-forward after the 2026-27 allocation', lta) },
       ...after.map(({ b, l }, i) => ({ label: b.label + (b.k === 'z' ? ' · financially completed if the allocation is spent' : ''), value: f0(l.length),
-        sub: b.k === 'z' ? `allocation ${money(FIN.sum(l, 'alloc'))} covers remaining ${money(FIN.sum(l, 'tf'))}` : `remaining after allocation ${money(sumA(l))}`,
+        sub: b.k === 'z' ? `allocation ${money(FIN.sum(l, 'alloc'))} covers remaining ${money(FIN.sum(l, 'tf'))} · ${f0(all.filter((v) => v.gobDone).length)} counting the GoB share only` : `remaining after allocation ${money(sumA(l))}`,
         tone: ['emerald', 'teal', 'sky', 'yellow', 'amber', 'rose'][i], go: reg('Throw-forward at 30 Jun 2027: ' + b.label, l) }))
     ]);
     FUI.table($('#a4-reg'), lt, { name: 'Less than 50 percent throw-forward', sort: ['addl', 'asc'], show: ['clsL'], extra: EXTRA, height: '460px' });
