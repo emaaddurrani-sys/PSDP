@@ -499,3 +499,6 @@ html body main label.tbz-search input[type="search"][placeholder]:focus, html bo
 header[data-purpose="top-header"] p { font-size: 14.5px !important; }
 .fin-kpi .k-s { font-size: 12.5px !important; line-height: 1.45 !important; }
 .fin-hbar { font-size: 13px; }
+/* top bar fits narrower laptop screens: Dashboard | App shows icons only, nothing spills sideways */
+@media (max-width: 1280px) { #pg-switch-slot .vsw > a, #pg-switch-slot .vsw > span { font-size: 0 !important; gap: 0 !important; padding: 0 10px !important; } #pg-switch-slot .vsw svg { margin: 0 !important; } .pg-tab { padding: 0 12px; } }
+html, body { overflow-x: clip; }
