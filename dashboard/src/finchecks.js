@@ -25,6 +25,12 @@ window.FINCHECKS = (() => {
     { const X = (D0.fpa2627 || {}).rows || {}; const ids = Object.keys(X); let bad = 0;
       ids.forEach((id) => { const r = F.byId.get(id); if (!r) { bad++; return; } const v = F.view(r, F.CUR); if (Math.abs(v.gobAddl - Math.max(0, X[id][3])) > 0.02) bad++; });
       add({ area: 'Source totals', check: 'FY 2026-27: GoB throw-forward of schemes with foreign assistance = printed GoB column', source: ids.length, dashboard: ids.length - bad, diff: -bad, status: bad ? 'fail' : 'pass', note: `${ids.length} schemes carry foreign project assistance (FPA)` }); }
+    // 1c. GoB / FPA totals of the 2026-27 book against the printed totals
+    { const p = books.find((r) => r.book === F.FY[F.CUR].label); const c = F.cur(F.DEF);
+      if (p) { const fs = (k) => c.reduce((s, v) => s + (v.hasFpa ? v[k] || 0 : 0), 0);
+        [['FPA approved cost', p.cost_fpa_bn * 1000, fs('costFpa')], ['FPA expenditure to 30 Jun 2026', p.exp_fpa_bn * 1000, fs('expFpa')], ['FPA allocation 2026-27', p.alloc_fpa_bn * 1000, fs('allocFpa')],
+         ['GoB throw-forward after 2026-27 (printed)', p.tf_gob_bn * 1000, F.sum(c, 'gobAddl')], ['FPA throw-forward after 2026-27 (printed)', p.tf_fpa_bn * 1000, F.sum(c, 'fpaAddl')]].forEach(([k, src, d]) =>
+          add({ area: 'Source totals', check: `FY 2026-27: ${k} (PKR M)`, source: src, dashboard: d, diff: d - src, status: near(src, d, 1) ? 'pass' : 'fail' })); } }
     // 2. Units
     add({ area: 'Units', check: 'All scheme amounts in PKR million; printed totals converted from PKR billion × 1,000', status: 'pass', note: 'Register meta: ' + ((D0.register.meta || []).find((m) => m.label === 'Units') || {}).value });
     // 3. Formulas, per scheme-year

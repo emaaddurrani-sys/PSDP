@@ -502,3 +502,22 @@ header[data-purpose="top-header"] p { font-size: 14.5px !important; }
 /* top bar fits narrower laptop screens: Dashboard | App shows icons only, nothing spills sideways */
 @media (max-width: 1280px) { #pg-switch-slot .vsw > a, #pg-switch-slot .vsw > span { font-size: 0 !important; gap: 0 !important; padding: 0 10px !important; } #pg-switch-slot .vsw svg { margin: 0 !important; } .pg-tab { padding: 0 12px; } }
 html, body { overflow-x: clip; }
+
+/* ---------- Completion and funding by source (Overview) ---------- */
+.ov-fund-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; align-items: start; margin-top: 6px; }
+.ov-fstats { display: grid; gap: 10px; }
+.ov-fs { text-align: left; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "l v" "s s"; gap: 2px 14px; align-items: baseline; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid var(--pg-hair); background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 12%, transparent), transparent 70%); color: var(--pg-text); cursor: pointer; transition: border-color .2s, transform .2s var(--pg-ease); }
+.ov-fs:hover { border-color: color-mix(in srgb, var(--tone) 55%, transparent); transform: translateY(-1px); }
+.ov-fs span { grid-area: l; font-size: 14px; color: var(--pg-muted); }
+.ov-fs b { grid-area: v; font-family: var(--pg-serif); font-size: 30px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: var(--pg-text); }
+.ov-fs em { grid-area: s; font-style: normal; font-size: 12.5px; color: var(--pg-muted); }
+.ov-fs::before { content: ''; position: absolute; }
+.ov-fleg { display: flex; gap: 16px; font-size: 12.5px; margin-bottom: 4px; } .ov-fleg span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 99px; background: var(--c); margin-right: 7px; }
+.ov-fb { padding: 10px 0; } .ov-fb + .ov-fb { border-top: 1px solid var(--pg-hair); }
+.ov-fbh { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--pg-muted); margin-bottom: 7px; }
+.ov-fbh b { font-family: var(--pg-serif); font-size: 18px; font-weight: 500; color: var(--pg-text); font-variant-numeric: tabular-nums; }
+.ov-fbt { display: flex; height: 10px; border-radius: 99px; overflow: hidden; gap: 2px; background: rgb(var(--tw-white) / .05); }
+.ov-fbt i { display: block; height: 100%; min-width: 3px; }
+.ov-fbv { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 12.5px; color: var(--pg-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .ov-fund-grid { grid-template-columns: 1fr; } .ov-fs b { font-size: 26px; } }

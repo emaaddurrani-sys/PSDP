@@ -46,7 +46,7 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/pulse-glass.css?v=b979d49273">
+<link rel="stylesheet" href="src/pulse-glass.css?v=d6c4f6f8e0">
 <!-- END: PulseGlassHead -->
 </head>
 <body data-page="home" data-unit="B" class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
@@ -144,6 +144,18 @@
 <button type="button" class="ov-kpi pg-glass-2" data-k="done" style="--tone:var(--pg-brand)">
 <span class="ov-ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.3 4.6-4.9"/></svg></span><span class="ov-kl" data-l>Expected completions</span><span class="ov-kv" data-v>–</span><span class="ov-ks" data-s></span>
 <svg class="ov-spark" viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true" data-spark></svg></button>
+</section>
+<section class="ov-panel pg-glass-2 ov-fund" aria-labelledby="ov-fh">
+<header><div><h2 id="ov-fh">Completion and funding by source</h2><p>FY 2026–27 book. GoB = Government of Balochistan; FPA = foreign project assistance (donor funding). Click a figure for its schemes.</p></div>
+<a class="ov-ib" href="completion.html#a3" aria-label="Open FY 2026–27 completion"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></a></header>
+<div class="ov-fund-grid">
+<div class="ov-fstats">
+<button type="button" class="ov-fs" data-f="full" style="--tone:var(--pg-brand)"><span>Expected to complete by 30 Jun 2027</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="gob" style="--tone:var(--pg-teal)"><span>No GoB liability left after 2026–27</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="wait" style="--tone:var(--pg-sapphire)"><span>GoB funded, waiting on FPA funds</span><b data-v>–</b><em data-s></em></button>
+</div>
+<div class="ov-fbars" id="ov-fbars"></div>
+</div>
 </section>
 <section class="ov-row">
 <div class="ov-panel pg-glass-2 ov-trend">
@@ -1252,7 +1264,7 @@
   FIN.onF(draw); FUI.onUnit(draw); draw();
 })();
 </script>
-<script src="src/overview.js?v=c009764780"></script>
+<script src="src/overview.js?v=7ae6624faa"></script>
 <!-- END: DecisionScripts -->
 <script src="src/switch.js?v=ee805ccede"></script>
 <script src="src/pulse-shell.js?v=e4cd4e3188"></script>

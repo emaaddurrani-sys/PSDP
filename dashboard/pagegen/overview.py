@@ -51,6 +51,18 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 {KPI('tf', 'cycle', 'amber', 'Throw-forward')}
 {KPI('done', 'check', 'brand', 'Expected completions')}
 </section>
+<section class="ov-panel pg-glass-2 ov-fund" aria-labelledby="ov-fh">
+<header><div><h2 id="ov-fh">Completion and funding by source</h2><p>FY 2026–27 book. GoB = Government of Balochistan; FPA = foreign project assistance (donor funding). Click a figure for its schemes.</p></div>
+<a class="ov-ib" href="completion.html#a3" aria-label="Open FY 2026–27 completion">{i('expand')}</a></header>
+<div class="ov-fund-grid">
+<div class="ov-fstats">
+<button type="button" class="ov-fs" data-f="full" style="--tone:var(--pg-brand)"><span>Expected to complete by 30 Jun 2027</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="gob" style="--tone:var(--pg-teal)"><span>No GoB liability left after 2026–27</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="wait" style="--tone:var(--pg-sapphire)"><span>GoB funded, waiting on FPA funds</span><b data-v>–</b><em data-s></em></button>
+</div>
+<div class="ov-fbars" id="ov-fbars"></div>
+</div>
+</section>
 <section class="ov-row">
 <div class="ov-panel pg-glass-2 ov-trend">
 <header><div><h2>Portfolio trend</h2><p>Approved cost, expenditure and throw-forward across the three PSDP books</p></div>
