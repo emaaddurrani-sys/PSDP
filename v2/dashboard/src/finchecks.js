@@ -21,6 +21,16 @@ window.FINCHECKS = (() => {
       ];
       rows.forEach(([k, s, d, tol]) => add({ area: 'Source totals', check: `${B.long}: ${k}`, source: s, dashboard: d, diff: d - s, status: near(s, d, tol) ? 'pass' : 'fail', note: near(s, d, tol) ? (Math.abs(d - s) > 0.001 ? 'Rounding of scheme values to 2 decimals' : '') : 'Does not reconcile' }));
     });
+    // 1b. GoB / FPA split of the 2026-27 book: the GoB throw-forward worked out here matches the printed GoB column
+    { const X = (D0.fpa2627 || {}).rows || {}; const ids = Object.keys(X); let bad = 0;
+      ids.forEach((id) => { const r = F.byId.get(id); if (!r) { bad++; return; } const v = F.view(r, F.CUR); if (Math.abs(v.gobAddl - Math.max(0, X[id][3])) > 0.02) bad++; });
+      add({ area: 'Source totals', check: 'FY 2026-27: GoB throw-forward of schemes with foreign assistance = printed GoB column', source: ids.length, dashboard: ids.length - bad, diff: -bad, status: bad ? 'fail' : 'pass', note: `${ids.length} schemes carry foreign project assistance (FPA)` }); }
+    // 1c. GoB / FPA totals of the 2026-27 book against the printed totals
+    { const p = books.find((r) => r.book === F.FY[F.CUR].label); const c = F.cur(F.DEF);
+      if (p) { const fs = (k) => c.reduce((s, v) => s + (v.hasFpa ? v[k] || 0 : 0), 0);
+        [['FPA approved cost', p.cost_fpa_bn * 1000, fs('costFpa')], ['FPA expenditure to 30 Jun 2026', p.exp_fpa_bn * 1000, fs('expFpa')], ['FPA allocation 2026-27', p.alloc_fpa_bn * 1000, fs('allocFpa')],
+         ['GoB throw-forward after 2026-27 (printed)', p.tf_gob_bn * 1000, F.sum(c, 'gobAddl')], ['FPA throw-forward after 2026-27 (printed)', p.tf_fpa_bn * 1000, F.sum(c, 'fpaAddl')]].forEach(([k, src, d]) =>
+          add({ area: 'Source totals', check: `FY 2026-27: ${k} (PKR M)`, source: src, dashboard: d, diff: d - src, status: near(src, d, 1) ? 'pass' : 'fail' })); } }
     // 2. Units
     add({ area: 'Units', check: 'All scheme amounts in PKR million; printed totals converted from PKR billion × 1,000', status: 'pass', note: 'Register meta: ' + ((D0.register.meta || []).find((m) => m.label === 'Units') || {}).value });
     // 3. Formulas, per scheme-year
@@ -60,7 +70,7 @@ window.FINCHECKS = (() => {
     const restated = F.rows.filter((r) => (F.isNum(r.spend_2425) && r.spend_2425 < 0) || (F.isNum(r.spend_2526) && r.spend_2526 < 0)).length;
     add({ area: 'Anomalies', check: 'Cumulative expenditure fell between books (restated)', dashboard: restated, status: restated ? 'warn' : 'pass', note: 'Excluded from execution capacity; flagged in Data Checks' });
     // 5. Missing vs zero
-    add({ area: 'Missing vs zero', check: 'Scheme-years with missing cost/expenditure/allocation (null, not zero)', dashboard: miss, status: miss ? 'warn' : 'pass' });
+    add({ area: 'Missing vs zero', check: 'Scheme-years with missing cost/expenditure/allocation (left blank, not counted as zero)', dashboard: miss, status: miss ? 'warn' : 'pass' });
     add({ area: 'Missing vs zero', check: 'Scheme-years with a reported allocation of exactly zero (kept as 0)', dashboard: zeroAlloc, status: 'info' });
     add({ area: 'Missing vs zero', check: 'Actual annual expenditure not observable (scheme left, ID reused) — shown as “—”, never 0', dashboard: nullAnnual, status: 'info' });
     add({ area: 'Missing vs zero', check: 'Physical progress, releases, procurement, completion dates', dashboard: 'not in source', status: 'info', note: 'Never estimated; shown as “not reported”' });

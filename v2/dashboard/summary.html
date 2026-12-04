@@ -46,7 +46,7 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="src/pulse-glass.css">
+<link rel="stylesheet" href="src/pulse-glass.css?v=d6c4f6f8e0">
 <!-- END: PulseGlassHead -->
 </head>
 <body data-page="home" data-unit="B" class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
@@ -145,6 +145,18 @@
 <span class="ov-ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.3 4.6-4.9"/></svg></span><span class="ov-kl" data-l>Expected completions</span><span class="ov-kv" data-v>–</span><span class="ov-ks" data-s></span>
 <svg class="ov-spark" viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true" data-spark></svg></button>
 </section>
+<section class="ov-panel pg-glass-2 ov-fund" aria-labelledby="ov-fh">
+<header><div><h2 id="ov-fh">Completion and funding by source</h2><p>FY 2026–27 book. GoB = Government of Balochistan; FPA = foreign project assistance (donor funding). Click a figure for its schemes.</p></div>
+<a class="ov-ib" href="completion.html#a3" aria-label="Open FY 2026–27 completion"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></a></header>
+<div class="ov-fund-grid">
+<div class="ov-fstats">
+<button type="button" class="ov-fs" data-f="full" style="--tone:var(--pg-brand)"><span>Expected to complete by 30 Jun 2027</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="gob" style="--tone:var(--pg-teal)"><span>No GoB liability left after 2026–27</span><b data-v>–</b><em data-s></em></button>
+<button type="button" class="ov-fs" data-f="wait" style="--tone:var(--pg-sapphire)"><span>GoB funded, waiting on FPA funds</span><b data-v>–</b><em data-s></em></button>
+</div>
+<div class="ov-fbars" id="ov-fbars"></div>
+</div>
+</section>
 <section class="ov-row">
 <div class="ov-panel pg-glass-2 ov-trend">
 <header><div><h2>Portfolio trend</h2><p>Approved cost, expenditure and throw-forward across the three PSDP books</p></div>
@@ -175,7 +187,7 @@
 </section>
 <!-- END: PulseOverview -->
 <!-- BEGIN: DecisionDashboard -->
-<link rel="stylesheet" href="src/tabs.css"><link rel="stylesheet" href="src/fin.css">
+<link rel="stylesheet" href="src/tabs.css?v=a364436e4d"><link rel="stylesheet" href="src/fin.css?v=ed67e4f58f">
 <style data-purpose="no-repeats">/* the global filter bar below replaces the older search-and-filter block */ section[data-purpose="streamlined-filters"]{display:none !important}</style>
 <style data-purpose="page-tokens">
     /* Colours for the table grids and charts, matching the page theme */
@@ -1064,7 +1076,7 @@
 </script>
 <!-- Live figures: the scheme register (data/bundle.js) filtered by the search box, quick picks and filters.
      The four summary cards and the GoB/FPA chart are the printed Grand Total, so they stay province-wide. -->
-<script src="data/bundle.js"></script>
+<script src="data/bundle.js?v=ede9bdd2a4"></script>
 <script data-purpose="live-figures">
 (() => {
   const raw = window.__PSDP_DATA && window.__PSDP_DATA.register;
@@ -1193,7 +1205,7 @@
 </script>
 <!-- BEGIN: DecisionScripts -->
 <script>window.PP_NO_THEME = true;</script>
-<script src="src/tabulator.min.js"></script><script src="src/xlsx.full.min.js"></script><script src="src/pages.js"></script><script src="src/fin.js"></script><script src="src/finui.js"></script>
+<script src="src/tabulator.min.js?v=4aabfb2c85"></script><script src="src/xlsx.full.min.js?v=7f749f81a4"></script><script src="src/pages.js?v=ef9950da1b"></script><script src="src/fin.js?v=982bd4e09d"></script><script src="src/finui.js?v=e9f484b2ab"></script>
 <script data-purpose="decision-dashboard">
 (() => {
   const { $, f0, f1, money, pct, esc } = FUI;
@@ -1202,8 +1214,8 @@
   const draw = () => {
     const f = FIN.getF(); const vs = FIN.views(f), u = FIN.latest(vs), a = FIN.agg(u);
     const c = FIN.cur(f); const P = FIN.project(c);
-    const prob = c.filter((v) => v.problematic), exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005);
-    const lt = u.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > 0.0005 && v.addl <= 10);
+    const prob = c.filter((v) => v.problematic), exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= FIN.T.zero);
+    const lt = u.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 10);
     const pri = c.filter((v) => v.cls === 'minor' || v.cls === 'moderate'), sur = c.filter((v) => v.surplus > 0.005);
     const ids = new Set(c.map((v) => v.id)); const pairs = FIN.DC.pairs.filter((p) => p.cat < 5 && (ids.has(p.a) || ids.has(p.b)));
     const dupIds = new Set(pairs.map((p) => p.b)); const dup = c.filter((v) => dupIds.has(v.id));
@@ -1229,13 +1241,13 @@
     FUI.kpis($('#dk'), document.querySelector('.ov-kpis') ? C.filter((k) => !ABOVE.has(k.label)) : C);
     // questions
     const o1 = FIN.optimize(1000, 'A', { feasibleOnly: true }, f), oc = FIN.optimize(1000, 'C', { feasibleOnly: true }, f);
-    const by = (k) => Array.from(FIN.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= 0.0005) || v.cls === 'minor').length })).sort((x, y) => y.n - x.n)[0] || { g: '—', n: 0 };
+    const by = (k) => Array.from(FIN.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= FIN.T.zero) || v.cls === 'minor').length })).sort((x, y) => y.n - x.n)[0] || { g: '—', n: 0 };
     const d1 = by('dept'), s1 = by('sector');
-    const le1 = c.filter((v) => v.addl > 0.0005 && v.addl <= 1), le5 = c.filter((v) => v.addl > 0.0005 && v.addl <= 5);
+    const le1 = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 1), le5 = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 5);
     const Q = [
       ['Which schemes can be completed during FY 2026–27?', `<b>${f0(exp.length)}</b> schemes: their 2026-27 allocation covers what remains, so they are expected to finish by 30 June 2027.`, reg('Schemes expected to complete in FY 2026-27', exp, '', { show: ['clsL'] }), 'completion.html#a3'],
       ['Which schemes can be completed with existing allocations?', `<b>${f0(cap.length)}</b> schemes: their 2026-27 allocation covers what remains.`, reg('Completable with existing allocations', cap), 'optimize.html#d3'],
-      ['Which schemes require the least additional funding?', `<b>${f0(le1.length)}</b> need PKR 1 M or less; <b>${f0(le5.length)}</b> need PKR 5 M or less.`, reg('Least additional funding first', c.filter((v) => v.addl > 0.0005), '', { sort: ['addl', 'asc'] }), 'optimize.html#d2'],
+      ['Which schemes require the least additional funding?', `<b>${f0(le1.length)}</b> need PKR 1 M or less; <b>${f0(le5.length)}</b> need PKR 5 M or less.`, reg('Least additional funding first', c.filter((v) => v.addl > FIN.T.zero), '', { sort: ['addl', 'asc'] }), 'optimize.html#d2'],
       ['Which schemes have less than 50% throw-forward?', `<b>${f0(lt.length)}</b> schemes; ${money(FIN.sum(lt, 'addl'))} still needed after allocations.`, reg('Less than 50% throw-forward', lt, '', { sort: ['addl', 'asc'] }), 'completion.html#a4'],
       ['Which schemes have potentially excessive allocations?', `<b>${f0(sur.length)}</b> schemes with allocation above remaining cost (${money(FIN.sum(sur, 'surplus'))}); verify before any reallocation.`, reg('Potential allocation surplus', sur, '', { show: ['surplus'] }), 'optimize.html#d3'],
       ['How many schemes can be completed with an additional PKR 1 billion?', `<b>${f0(o1.n)}</b> (lowest cost first), using ${money(o1.used)}.`, reg('Completed with an additional PKR 1 Bn (Strategy A)', o1.sel), 'optimize.html#d7'],
@@ -1252,8 +1264,8 @@
   FIN.onF(draw); FUI.onUnit(draw); draw();
 })();
 </script>
-<script src="src/overview.js"></script>
+<script src="src/overview.js?v=7ae6624faa"></script>
 <!-- END: DecisionScripts -->
-<script src="src/switch.js"></script>
-<script src="src/pulse-shell.js"></script>
+<script src="src/switch.js?v=ee805ccede"></script>
+<script src="src/pulse-shell.js?v=e4cd4e3188"></script>
 </body></html>

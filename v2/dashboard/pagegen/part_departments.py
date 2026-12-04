@@ -14,7 +14,7 @@ script = '''<script data-purpose="departments">
   FUI.filterBar($('#filters'), { fixedFy: 'Completion figures use the 2026-27 book; FY 2025-26 utilisation uses actual spending of the same schemes.' });
   let g = 'dept';
   const rowsOf = (vs) => Array.from(FIN.groupBy(vs, g === 'type' ? 'type' : g)).map(([k, l]) => {
-    const a = FIN.agg(l); const full = l.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005), minor = l.filter((v) => v.cls === 'minor'), exp27 = l.filter((v) => v.cls === 'full');
+    const a = FIN.agg(l); const full = l.filter((v) => v.cls !== 'nodata' && v.addl <= FIN.T.zero), minor = l.filter((v) => v.cls === 'minor'), exp27 = l.filter((v) => v.cls === 'full');
     const s25 = l.filter((v) => v.raw.in_2526 === 1 && FIN.isNum(v.raw.spend_2526) && v.raw.spend_2526 >= 0 && v.raw.alloc_2526 > 0);
     const notDone = l.filter((v) => v.cls !== 'full');
     return { k, l, ...a, prob: l.filter((v) => v.problematic).length, full: full.length, minor: minor.length, minorAddl: FIN.sum(minor, 'addl'), exp27: exp27.length, ready: full.length + minor.length,

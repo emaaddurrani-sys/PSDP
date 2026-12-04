@@ -107,6 +107,25 @@ def post():
         s = RGBA.sub(lambda m: f'rgb(var(--acc-rgb) / {m.group(1)})', s)
         s = s.replace('color:#F0DDAE;font-weight:600}', 'color:var(--acc-text);font-weight:600}')
         if s != o: p.write_text(s, encoding='utf-8'); print('glass post ->', p.name)
+    bust()
+
+
+def bust():
+    """Add ?v=<content hash> to every local stylesheet and script a page loads, so browsers fetch a changed
+    file at once instead of serving an old cached copy (idempotent; the hash changes only with the file)."""
+    import hashlib
+    ref = re.compile(r'((?:href|src)=["\'])((?:src|data)/[\w./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(["\'])')
+    cache = {}
+    def h(rel):
+        if rel not in cache:
+            f = D / rel
+            cache[rel] = hashlib.sha1(f.read_bytes()).hexdigest()[:10] if f.exists() else None
+        return cache[rel]
+    for p in sorted(D.glob('*.html')):
+        if p.name in ('local-preview.html',): continue
+        s = p.read_text(encoding='utf-8')
+        n = ref.sub(lambda m: m.group(1) + m.group(2) + ('?v=' + h(m.group(2)) if h(m.group(2)) else '') + m.group(3), s)
+        if n != s: p.write_text(n, encoding='utf-8')
 
 
 if __name__ == '__main__':

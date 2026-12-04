@@ -77,6 +77,32 @@
   };
 
 
+
+  // ---- Completion and funding by source (GoB / FPA)
+  const fund = (c) => {
+    const full = c.filter((v) => v.cls === 'full'), gob = c.filter((v) => v.gobDone), wait = gob.filter((v) => v.cls !== 'full');
+    const FPAX = [{ k: 'cFpa', title: 'FPA cost', money: true, w: 110, get: (v) => v.costFpa }, { k: 'aFpa', title: 'FPA allocation 26-27', money: true, w: 120, get: (v) => v.allocFpa },
+      { k: 'gNeed', title: 'GoB still needed', money: true, w: 110, get: (v) => v.gobAddl }, { k: 'fNeed', title: 'FPA still needed', money: true, w: 110, get: (v) => v.fpaAddl }];
+    const S = {
+      full: [f0(full.length), `GoB and FPA shares both covered · ${pc(c.length ? full.length / c.length : 0)} of schemes`, () => reg('Expected to complete by 30 Jun 2027 (GoB + FPA fully funded)', full, '', { extra: FPAX })],
+      gob: [f0(gob.length), `${f0(full.length)} fully funded + ${f0(wait.length)} with donor funds still to come`, () => reg('No GoB liability left after 2026-27', gob, 'GoB share fully funded', { extra: FPAX })],
+      wait: [f0(wait.length), `FPA still needed ${FUI.money(FIN.sum(wait, 'fpaAddl'))} · not counted as completing`, () => reg('GoB share funded, waiting on donor (FPA) funds', wait, 'The foreign-funded share still has money to pay', { extra: FPAX, sort: ['addl', 'desc'] })]
+    };
+    document.querySelectorAll('.ov-fs').forEach((e) => { const d = S[e.dataset.f]; e.querySelector('[data-v]').textContent = d[0]; e.querySelector('[data-s]').textContent = d[1]; e.onclick = d[2]; });
+    const sum = (k) => FIN.sum(c, k), fpaOf = (k) => c.reduce((s, v) => s + (v.hasFpa ? v[k] || 0 : 0), 0);
+    const rows = [
+      ['Approved cost', sum('cost') - sum('costFpa'), sum('costFpa')],
+      ['Expenditure to 30 Jun 2026', sum('exp') - fpaOf('expFpa'), fpaOf('expFpa')],
+      ['Allocation 2026–27', sum('alloc') - sum('allocFpa'), sum('allocFpa')],
+      ['Still needed after 2026–27', sum('gobAddl'), sum('fpaAddl')]
+    ];
+    $('#ov-fbars').innerHTML = `<div class="ov-fleg"><span style="--c:var(--pg-brand)">GoB</span><span style="--c:var(--pg-sapphire)">FPA (foreign assistance)</span></div>` + rows.map(([l, g, f]) => {
+      const t = g + f || 1;
+      return `<div class="ov-fb"><div class="ov-fbh"><span>${l}</span><b>${amt(g + f)}</b></div><div class="ov-fbt" role="img" aria-label="${l}: GoB ${FUI.money(g)}, FPA ${FUI.money(f)}"><i style="width:${(g / t * 100).toFixed(2)}%;background:var(--pg-brand)"></i><i style="width:${(f / t * 100).toFixed(2)}%;background:var(--pg-sapphire)"></i></div>
+        <div class="ov-fbv"><span>GoB ${FUI.money(g)} · ${pc(g / t)}</span><span>FPA ${FUI.money(f)} · ${pc(f / t)}</span></div></div>`;
+    }).join('');
+  };
+
   const draw = () => {
     const f = FIN.getF(); const b = f.fy.slice().sort().pop(); sel.value = b;
     const Y = FIN.tfYears({ ...f, fy: FIN.DEF.fy }); const yi = Y.findIndex((y) => y.b === b), cY = Y[yi], pY = Y[yi - 1];
@@ -90,7 +116,8 @@
     K('exp').querySelector('.ov-ring') ? (K('exp').querySelector('.ov-ring').outerHTML = ring(cY.cost ? cY.exp / cY.cost : 0)) : K('exp').insertAdjacentHTML('beforeend', ring(cY.cost ? cY.exp / cY.cost : 0));
     set('tf', `Throw-forward at ${B(b).expTo}`, amt(cY.opening), `<span>${pc(cY.cost ? cY.opening / cY.cost : 0)} of portfolio</span>`, Y.map((y) => y.opening), '--pg-amber');
     const full = c.filter((v) => v.cls === 'full');
-    set('done', 'Expected to complete by 30 Jun 2027', f0(full.length), `<span>FY 2026–27 · of ${f0(c.length)} schemes · allocation covers the remaining cost</span>`, null);
+    const gob = c.filter((v) => v.gobDone), wait = gob.filter((v) => v.cls !== 'full');
+    set('done', 'Expected to complete by 30 Jun 2027', f0(full.length), `<span>FY 2026–27 · of ${f0(c.length)} schemes · ${f0(gob.length)} with no GoB liability left; ${f0(wait.length)} of these await donor (FPA) funds</span>`, null);
     const bar = FIN.CLS.map((k) => ({ k, n: c.filter((v) => v.cls === k.k).length })).filter((o) => o.n);
     const done = K('done'); const sp = done.querySelector('[data-spark]');
     sp.outerHTML = `<span class="ov-stack" data-spark>${bar.map((o) => `<i style="flex:${o.n};background:var(${TONE[o.k.k]})" title="${esc(o.k.short)}: ${f0(o.n)}"></i>`).join('')}</span>`;
@@ -99,7 +126,7 @@
     K('tf').onclick = () => { location.href = 'throwforward.html'; };
     K('done').onclick = () => reg('Schemes expected to complete in FY 2026-27', full, '', { show: ['clsL'] });
 
-    trend(Y); donut(c);
+    trend(Y); donut(c); fund(c);
     const YT = { emerald: '--pg-brand', purple: '--pg-teal', sky: '--pg-sapphire', indigo: '--pg-sapphire', yellow: '--pg-amber', amber: '--pg-champagne', rose: '--pg-coral', slate: '--pg-faint' };
     const fy = FIN.finishYears(c);
     FUI.hbars($('#ov-years'), fy.map((o) => ({ label: o.c.short, value: o.l.length, right: `${f0(o.l.length)} schemes · ${FUI.money(o.a.tf)} remaining`,

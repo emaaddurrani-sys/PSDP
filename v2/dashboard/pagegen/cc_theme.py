@@ -95,6 +95,7 @@ def main():
     (D / 'app.html').write_text(a, encoding='utf-8')
     p = (D / 'pulse.html').read_text(encoding='utf-8').replace('href="src/pulse.css"', 'href="src/cc/pulse.css"')
     (D / 'pulse.html').write_text(p, encoding='utf-8')
+    import glass; glass.bust()  # versioned links, so browsers load the new files at once
     print('Command Center and app themed:', len(css), 'stylesheets,', len(js) - 1, 'scripts')
 
 

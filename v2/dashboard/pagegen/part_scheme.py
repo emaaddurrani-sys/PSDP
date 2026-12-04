@@ -61,6 +61,12 @@ script = '''<script data-purpose="scheme-profile">
     document.title = r.title.slice(0, 60) + ' · PSDP Pulse';
   };
   const P = new URLSearchParams(location.search); render(P.get('id'), P.get('fy'));
+  // the browser may refill the box after a reload or Back; run that search instead of showing an empty list
+  if (P.get('q')) q.value = P.get('q');
+  const resume = () => { if (q.value.trim() && !$('#s-res').innerHTML) search(); };
+  resume(); setTimeout(resume, 60); window.addEventListener('pageshow', resume);
+  q.addEventListener('search', search);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); search(); const first = $('#s-res tr[data-go]'); if (first && $('#s-res').querySelectorAll('tr[data-go]').length === 1) first.click(); } });
 })();
 </script>'''
 page('scheme.html', 'Individual Scheme Intelligence · PSDP Pulse', 'scheme', header('Individual Scheme Intelligence', 'Scheme profile', 'Complete historical financial and project profile of a scheme'), body, script)

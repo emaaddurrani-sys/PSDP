@@ -64,11 +64,11 @@
   // ---------- HOME ----------
   const Home = () => {
     const c = all27(), A = F.agg(c), PR = F.project(c);
-    const exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005), prob = c.filter((v) => v.problematic);
-    const lt = c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > 0.0005 && v.addl <= 10);
+    const exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= F.T.zero), prob = c.filter((v) => v.problematic);
+    const lt = c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > F.T.zero && v.addl <= 10);
     const pairs = F.DC.pairs.filter((p) => p.cat < 5), dupN = new Set(pairs.map((p) => p.b)).size, sur = c.filter((v) => v.surplus > 0.005);
     const o1 = F.optimize(1000, 'A', { feasibleOnly: true }, F.DEF), oc = F.optimize(1000, 'C', { feasibleOnly: true }, F.DEF);
-    const top = (k) => Array.from(F.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= 0.0005) || v.cls === 'minor').length })).sort((a, b) => b.n - a.n)[0];
+    const top = (k) => Array.from(F.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= F.T.zero) || v.cls === 'minor').length })).sort((a, b) => b.n - a.n)[0];
     const d1 = top('dept'), s1 = top('sector'), yrs = A.alloc ? PR.opening / A.alloc : null, fp = A.cost ? A.exp / A.cost : 0;
     const R = 34, C = 2 * Math.PI * R;
     const K = [
@@ -82,7 +82,7 @@
     const Q = [
       ['Which schemes can be completed during FY 2026–27?', `<strong>${f0(exp.length)}</strong> schemes: their 2026-27 allocation covers what remains.`, () => go('schemes', { comp: 'full' })],
       ['Which can be completed with existing allocations?', `<strong>${f0(cap.length)}</strong> schemes: this year's allocation covers what remains.`, () => go('schemes', { extra: 'capable' })],
-      ['Which need the least additional funding?', `<strong>${f0(c.filter((v) => v.addl > 0.0005 && v.addl <= 1).length)}</strong> need PKR 1 M or less; <strong>${f0(c.filter((v) => v.addl > 0.0005 && v.addl <= 5).length)}</strong> need PKR 5 M or less.`, () => go('schemes', { extra: 'needs', sort: 'addl' })],
+      ['Which need the least additional funding?', `<strong>${f0(c.filter((v) => v.addl > F.T.zero && v.addl <= 1).length)}</strong> need PKR 1 M or less; <strong>${f0(c.filter((v) => v.addl > F.T.zero && v.addl <= 5).length)}</strong> need PKR 5 M or less.`, () => go('schemes', { extra: 'needs', sort: 'addl' })],
       ['Which have less than 50% throw-forward?', `<strong>${f0(lt.length)}</strong> schemes, ${pkr(F.sum(lt, 'addl'))} still needed after allocations.`, () => go('schemes', { tf: 'lt50', sort: 'addl' })],
       ['Which have potentially excessive allocations?', `<strong>${f0(sur.length)}</strong> schemes with allocation above remaining cost (${pkr(F.sum(sur, 'surplus'))}). Verify before reallocating.`, () => go('schemes', { extra: 'surplus' })],
       ['How many can an extra PKR 1 billion complete?', `<strong>${f0(o1.n)}</strong> schemes, lowest cost first, using ${pkr(o1.used)}.`, () => { Object.assign(B, { budget: 1000, k: 'A' }); go('budget'); }],
@@ -116,9 +116,9 @@
 
   // ---------- SCHEMES ----------
   const EXTRA = {
-    low: ['Low-cost completions (≤ PKR 10 M)', (v) => v.addl > 0.0005 && v.addl <= 10],
-    capable: ['Completable with existing allocation', (v) => v.cls !== 'nodata' && v.addl <= 0.0005],
-    needs: ['Still needing money', (v) => v.addl > 0.0005],
+    low: ['Low-cost completions (≤ PKR 10 M)', (v) => v.addl > F.T.zero && v.addl <= 10],
+    capable: ['Completable with existing allocation', (v) => v.cls !== 'nodata' && v.addl <= F.T.zero],
+    needs: ['Still needing money', (v) => v.addl > F.T.zero],
     surplus: ['Allocation above remaining cost', (v) => v.surplus > 0.005]
   };
   const CHIPS = [['', 'All'], ['new', 'New'], ['ongoing', 'Ongoing'], ['problematic', 'Problematic'], ['legacy', 'Legacy'], ['lt50', 'Under 50% TF'], ['full', 'Fully funded'], ['low', 'Low-cost']];
@@ -127,7 +127,7 @@
     const f = { ...F.DEF, fy: [S.fy], dept: S.dept, sector: S.sector, district: S.district, division: S.division, group: S.group, comp: S.fy === '2627' ? S.comp : '', tf: S.tf, q: S.q };
     let l = F.views(f);
     if (S.extra && EXTRA[S.extra] && S.fy === '2627') l = l.filter(EXTRA[S.extra][1]);
-    const by = { tf: (a, b) => b.tf - a.tf, addl: (a, b) => (a.addl > 0.0005) - (b.addl > 0.0005) || a.addl - b.addl || b.fp - a.fp, addld: (a, b) => b.addl - a.addl, fp: (a, b) => b.fp - a.fp, cost: (a, b) => b.cost - a.cost, age: (a, b) => b.age - a.age, title: (a, b) => a.title.localeCompare(b.title) }[S.sort] || ((a, b) => b.tf - a.tf);
+    const by = { tf: (a, b) => b.tf - a.tf, addl: (a, b) => (a.addl > F.T.zero) - (b.addl > F.T.zero) || a.addl - b.addl || b.fp - a.fp, addld: (a, b) => b.addl - a.addl, fp: (a, b) => b.fp - a.fp, cost: (a, b) => b.cost - a.cost, age: (a, b) => b.age - a.age, title: (a, b) => a.title.localeCompare(b.title) }[S.sort] || ((a, b) => b.tf - a.tf);
     return l.sort(by);
   };
   const card = (v) => `<div class="card sc" data-id="${esc(v.id)}" role="button" tabindex="0">
