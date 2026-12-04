@@ -54,6 +54,8 @@ window.FIN = (() => {
 
   // ---- Configurable analytical thresholds (shown on the pages; changing them redraws)
   const T = {
+    zero: 0.011,      // PKR million: the books print two decimals, so a remainder of PKR 0.01 M or less is rounding
+                      // (the book's own throw-forward column prints 0 for these): such a scheme counts as fully funded
     minorPct: 0.10,   // additional funding ≤ 10% of approved cost = minor
     modPct: 0.25,     // ≤ 25% = moderate
     substPct: 0.50,   // ≤ 50% = substantial; above = unlikely in FY 2026-27
@@ -140,7 +142,7 @@ window.FIN = (() => {
       completed: b !== CUR && !inNext && r.status === 'Left PSDP: likely completed',
       anomalies, raw: r
     };
-    v.tfBandAfter = v.tfAfterPct == null ? 'anom' : tfBand(v.tfAfterPct);
+    v.tfBandAfter = v.tfAfterPct == null ? 'anom' : v.addl <= T.zero ? 'z' : tfBand(v.tfAfterPct);
     if (b === CUR) Object.assign(v, completion(v, r));
     cache.set(key, v);
     return v;
@@ -151,7 +153,7 @@ window.FIN = (() => {
     const out = { best: bestSpend(r), stalled: !v.isNew && r.no_spend_2526 === 1, stalled2: !v.isNew && r.no_spend_years >= 2, execNote: [] };
     if (v.cost == null || v.cost <= 0 || v.exp == null || v.alloc == null) return { ...out, cls: 'nodata', execOk: null, sched: false };
     const share = v.addl / v.cost;
-    let base = v.addl <= 0.0005 ? 'full' : share <= T.minorPct ? 'minor' : share <= T.modPct ? 'moderate' : share <= T.substPct ? 'substantial' : 'unlikely';
+    let base = v.addl <= T.zero ? 'full' : share <= T.minorPct ? 'minor' : share <= T.modPct ? 'moderate' : share <= T.substPct ? 'substantial' : 'unlikely';
     const need = Math.max(0, v.tf); // spending needed in FY 2026-27 to finish financially
     if (!v.isNew) {
       if (out.stalled) out.execNote.push('no spending in FY 2025-26');
@@ -185,7 +187,7 @@ window.FIN = (() => {
   ];
   const finishOf = (v) => {
     if (!v.cls || v.cls === 'nodata') return 'nodata';
-    if (v.cls === 'full' || v.addl <= 0.0005) return 'y1';
+    if (v.cls === 'full' || v.addl <= T.zero) return 'y1';
     if (!(v.alloc > 0)) return 'none';
     const n = Math.ceil(Math.max(0, v.tf) / v.alloc - 1e-9);
     return n <= 1 ? 'y1' : n >= 6 ? 'y6' : 'y' + n;
@@ -281,7 +283,7 @@ window.FIN = (() => {
     { k: 'E', label: 'E · Legacy scheme clearance', short: 'Legacy clearance', note: 'Legacy (ongoing > 5 years) and problematic schemes first, oldest first, then lowest additional funding.' },
     { k: 'F', label: 'F · Balanced development', short: 'Balanced', note: 'Budget shared across departments or divisions (equally or by throw-forward); each share goes to its lowest-cost completions; unused shares roll over.' }
   ];
-  const pool = (f = F, o = {}) => cur(f).filter((v) => v.cls !== 'nodata' && v.addl > 0.0005 && (!o.feasibleOnly || v.cls !== 'unlikely'));
+  const pool = (f = F, o = {}) => cur(f).filter((v) => v.cls !== 'nodata' && v.addl > T.zero && (!o.feasibleOnly || v.cls !== 'unlikely'));
   const greedy = (list, budget) => { const sel = []; let used = 0; list.forEach((v) => { if (used + v.addl <= budget + 1e-6) { sel.push(v); used += v.addl; } }); return { sel, used }; };
   const optimize = (budget, k, o = {}, f = F) => {
     const P = pool(f, o);

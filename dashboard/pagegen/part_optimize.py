@@ -45,7 +45,7 @@ script = '''<script src="src/d3.min.js"></script>
   $('#d7-s').innerHTML = FIN.STRATS.map((s) => `<option value="${s.k}">${esc(s.label)}</option>`).join('');
   $('#d7-sec').innerHTML = SEC.map((s) => `<option ${/Education|Health|Roads|Water Supply/.test(s) ? 'selected' : ''}>${esc(s)}</option>`).join('');
   try { const s = JSON.parse(localStorage.getItem('psdp-scenario') || 'null'); if (s) { $('#d7-b').value = s.budget; $('#d7-s').value = s.k; } } catch (e) { /* ignore */ }
-  const BR = [['No additional funding required', -1, 0.0005], ['Up to PKR 1 M', 0.0005, 1], ['Above 1 M to 5 M', 1, 5], ['Above 5 M to 10 M', 5, 10], ['Above 10 M to 25 M', 10, 25], ['Above 25 M to 50 M', 25, 50], ['Above 50 M to 100 M', 50, 100], ['Above PKR 100 M', 100, Infinity]];
+  const BR = [['No additional funding required', -1, FIN.T.zero], ['Up to PKR 1 M', FIN.T.zero, 1], ['Above 1 M to 5 M', 1, 5], ['Above 5 M to 10 M', 5, 10], ['Above 10 M to 25 M', 10, 25], ['Above 25 M to 50 M', 25, 50], ['Above 50 M to 100 M', 50, 100], ['Above PKR 100 M', 100, Infinity]];
   const drawD2 = (vs) => {
     const ok = vs.filter((v) => v.cls !== 'nodata');
     const rows = BR.map(([label, lo, hi]) => { const l = ok.filter((v) => v.addl > lo && v.addl <= hi); const a = FIN.agg(l);
@@ -58,7 +58,7 @@ script = '''<script src="src/d3.min.js"></script>
     $('#d2-open').onclick = reg(`Schemes needing PKR ${f1(mx)} M or less`, l);
   };
   const drawD3 = (vs) => {
-    const can = vs.filter((v) => v.cls !== 'nodata' && v.alloc >= Math.max(0, v.tf) - 0.0005 && v.alloc > 0);
+    const can = vs.filter((v) => v.cls !== 'nodata' && v.alloc >= Math.max(0, v.tf) - FIN.T.zero && v.alloc > 0);
     const half = can.filter((v) => Math.max(0, v.tf) <= 0.5 * v.alloc);
     const excess = can.filter((v) => v.surplus > 0.005);
     const release = excess.filter((v) => v.surplus >= 1);
@@ -73,14 +73,14 @@ script = '''<script src="src/d3.min.js"></script>
   };
   const drawD4 = (vs) => {
     const cov = (parseFloat($('#d4-cov').value) || 25) / 100, mx = parseFloat($('#d4-max').value) || 10;
-    const l = vs.filter((v) => v.cover != null && v.cover < cov && v.addl > 0.0005 && v.addl <= mx);
+    const l = vs.filter((v) => v.cover != null && v.cover < cov && v.addl > FIN.T.zero && v.addl <= mx);
     $('#d4-sum').innerHTML = `<b>${f0(l.length)}</b> schemes · additional funding <b>${money(FIN.sum(l, 'addl'))}</b> · ${f0(l.filter((v) => v.fp < 0.5).length)} of them under 50% financial progress`;
     FUI.table($('#d4-reg'), l, { name: 'Low allocation affordable completion', show: ['coverP', 'clsL'], extra: EXTRA, sort: ['addl', 'asc'], height: '420px' });
   };
   const COLORS = ['#F97316', '#38BDF8', '#34D399', '#FBBF24', '#A78BFA', '#F472B6', '#22D3EE', '#A3E635', '#FB7185', '#818CF8', '#2DD4BF', '#E879F9', '#FCD34D', '#94A3B8'];
   const drawD5 = (vs) => {
     const X = parseFloat($('#d5-x').value) || 25, Y = (parseFloat($('#d5-y').value) || 50) / 100, by = $('#d5-c').value, zero = $('#d5-zero').checked;
-    const pts = vs.filter((v) => v.cls !== 'nodata' && v.fp != null && (zero || v.addl > 0.0005));
+    const pts = vs.filter((v) => v.cls !== 'nodata' && v.fp != null && (zero || v.addl > FIN.T.zero));
     const Q = [['High progress, low funding', 'Immediate completion candidates', (v) => v.fp >= Y && v.addl <= X, 'emerald'], ['Low progress, low funding', 'Affordable completion opportunities', (v) => v.fp < Y && v.addl <= X, 'sky'],
       ['High progress, high funding', 'Strategic completion candidates', (v) => v.fp >= Y && v.addl > X, 'amber'], ['Low progress, high funding', 'Long-term or restructuring candidates', (v) => v.fp < Y && v.addl > X, 'rose']];
     FUI.kpis($('#d5-q'), Q.map(([t, s, fn, tone]) => { const l = pts.filter(fn); return { label: t, value: f0(l.length), sub: `${s} · extra ${money(FIN.sum(l, 'addl'))}`, tone, go: reg(`${t}: ${s}`, l) }; }));

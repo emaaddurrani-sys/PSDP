@@ -45,3 +45,17 @@ These are unchanged: totals for the portfolio, throw-forward, projected throw-fo
 ## Baseline
 
 `docs/baseline_financials.json` was re-recorded after the change. The regression test compares against it, so any later change to these figures will fail the tests until it is documented in the same way.
+
+## Addendum, same day: rounding in the books
+
+The PSDP books print amounts in PKR million to two decimals. For 16 schemes, approved cost − expenditure − allocation leaves PKR 0.01 M (PKR 10,000). This is rounding in the printed figures: the book's own throw-forward column prints 0 for all 16. From this addendum on, an additional requirement of PKR 0.01 M or less counts as zero (`FIN.T.zero = 0.011`).
+
+| Figure | Before | After |
+|---|---|---|
+| Expected to complete in FY 2026–27 (zero throw-forward at 30 Jun 2027) | 2,264 | **2,280** |
+| Minor top-up class | 137 | 121 |
+| Low-cost completion opportunities (≤ PKR 10 M) | 320 | 304 |
+| Strategy A, extra PKR 1 Bn | 191 schemes | 175 schemes |
+| Strategy C, extra PKR 1 Bn | 66 schemes | 50 schemes |
+
+The money figures are unchanged. Throw-forward, additional funding and the projected throw-forward (PKR 1,071,609.7 M) keep the exact arithmetic; the 16 × PKR 0.01 M are left in. Only the classification uses the tolerance. Before this change the optimiser counted these 16 as "completed" for PKR 0.01 M each, which inflated its scheme counts.

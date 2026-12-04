@@ -50,7 +50,7 @@ script = '''<script data-purpose="completion">
       fy.map((o) => ({ label: o.c.label, note: o.c.note, ...o.a, go: reg('Expected to finish: ' + o.c.label, o.l, o.c.note, { sort: ['tf', 'asc'] }) })), { foot: { label: 'Total', note: '', ...A }, h: 380 });
     // A3
     const exp = vs.filter((v) => v.cls === 'full');
-    const capable = vs.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005);
+    const capable = vs.filter((v) => v.cls !== 'nodata' && v.addl <= FIN.T.zero);
     const targeted = vs.filter((v) => v.cls === 'minor' || v.cls === 'moderate');
     const E = FIN.agg(exp);
     FUI.kpis($('#a3-kpis'), [

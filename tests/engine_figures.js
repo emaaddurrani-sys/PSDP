@@ -15,7 +15,7 @@ Object.assign(out.cur, {
   substantial: cnt(c.filter((v) => v.cls === 'substantial')), unlikely: cnt(c.filter((v) => v.cls === 'unlikely')),
   problematic: cnt(c.filter((v) => v.problematic)), red: cnt(c.filter((v) => v.risk === 'Red')), orange: cnt(c.filter((v) => v.risk === 'Orange')),
   legacy: cnt(c.filter((v) => v.legacy)), lt50: cnt(c.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50)),
-  zeroAfter: cnt(c.filter((v) => v.tfBandAfter === 'z')), lowcost: cnt(c.filter((v) => v.addl > 0.0005 && v.addl <= 10)),
+  zeroAfter: cnt(c.filter((v) => v.tfBandAfter === 'z')), lowcost: cnt(c.filter((v) => v.addl > F.T.zero && v.addl <= 10)),
   dept, dist, finish: fin, depts: Object.keys(dept).length
 });
 console.log(JSON.stringify(out));

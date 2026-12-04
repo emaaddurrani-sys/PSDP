@@ -111,7 +111,7 @@ script = '''<script data-purpose="throw-forward">
       <tr><td>Throw-forward on 30 Jun 2027</td><td class="n">not yet known</td><td class="n">${f1(P.projAlloc)}</td><td class="n">${f1(S.tfAfter)}</td></tr>
       <tr><td>Additional development funding</td><td class="n">—</td><td class="n">—</td><td class="n">${f1(S.budget)}</td></tr>
       <tr><td>Expected eligible expenditure</td><td class="n">—</td><td class="n">${f1(P.allocUse)} (allocations)</td><td class="n">+ ${f1(S.used)}</td></tr>
-      <tr><td>Schemes financially completable</td><td class="n">—</td><td class="n">${f0(vs.filter((v) => v.addl <= 0.0005 && v.cls !== 'nodata').length)} (allocation covers them)</td><td class="n">+ ${f0(S.n)}</td></tr>
+      <tr><td>Schemes financially completable</td><td class="n">—</td><td class="n">${f0(vs.filter((v) => v.addl <= FIN.T.zero && v.cls !== 'nodata').length)} (allocation covers them)</td><td class="n">+ ${f0(S.n)}</td></tr>
       <tr><td>Projected reduction in liabilities</td><td class="n">—</td><td class="n">${f1(P.allocUse)}</td><td class="n">+ ${f1(red)}</td></tr>
       <tr><td>Revised provincial throw-forward</td><td class="n">${f1(P.latest)}</td><td class="n">${f1(P.projAlloc)}</td><td class="n">${f1(S.tfAfter)}</td></tr>
       <tr><td>Percentage reduction in throw-forward</td><td class="n">—</td><td class="n">${pct(P.latest ? P.allocUse / P.latest : 0, 2)} of actual</td><td class="n">${pct(P.projAlloc ? red / P.projAlloc : 0, 2)} of projection</td></tr>

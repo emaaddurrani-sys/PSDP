@@ -36,10 +36,10 @@ c = [r for r in rows if r['in_2627'] == 1]
 cost = lambda r: r['cost_2627']; exp = lambda r: r['exp_2627']; al = lambda r: r['alloc_2627']
 tf = lambda r: cost(r) - exp(r); addl = lambda r: max(0.0, tf(r) - al(r))
 isnew = lambda r: r['id_year'] == 2026
-def cls(r):
+def cls(r):  # PKR 0.01 M or less of additional funding is book rounding: fully funded
     if not cost(r) or cost(r) <= 0: return 'nodata'
     a, sh = addl(r), addl(r) / cost(r)
-    return 'full' if a <= 0.0005 else 'minor' if sh <= .10 else 'moderate' if sh <= .25 else 'substantial' if sh <= .50 else 'unlikely'
+    return 'full' if a <= 0.011 else 'minor' if sh <= .10 else 'moderate' if sh <= .25 else 'substantial' if sh <= .50 else 'unlikely'
 I = {
     'n': len(c), 'newN': sum(isnew(r) for r in c), 'cost': sum(map(cost, c)), 'alloc': sum(map(al, c)), 'exp': sum(map(exp, c)),
     'tf': sum(map(tf, c)), 'addl': sum(map(addl, c)), 'surplus': sum(max(0.0, al(r) - max(0.0, tf(r))) for r in c),
@@ -47,8 +47,8 @@ I = {
     'problematic': sum(r['risk'] in ('Red', 'Orange') for r in c), 'red': sum(r['risk'] == 'Red' for r in c), 'orange': sum(r['risk'] == 'Orange' for r in c),
     'legacy': sum((not isnew(r)) and (2026 - r['id_year']) > 5 for r in c),
     'lt50': sum(cost(r) > 0 and 0 <= tf(r) / cost(r) * 100 < 50 for r in c),
-    'zeroAfter': sum(cost(r) > 0 and cost(r) - exp(r) - al(r) <= 0.0005 for r in c),  # amounts carry 2 decimals; below half a paisa-thousand is zero
-    'lowcost': sum(0.0005 < addl(r) <= 10 for r in c),
+    'zeroAfter': sum(cost(r) > 0 and cost(r) - exp(r) - al(r) <= 0.011 for r in c),  # PKR 0.01 M or less is book rounding
+    'lowcost': sum(0.011 < addl(r) <= 10 for r in c),
 }
 for k in ('full', 'minor', 'moderate', 'substantial', 'unlikely'): I[k] = sum(cls(r) == k for r in c)
 for k, v in I.items(): chk('FY 2026-27 figures', k, round(v, 1), E['cur'][k], 0.15 if isinstance(v, float) else 0)

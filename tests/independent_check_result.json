@@ -331,29 +331,29 @@
  {
   "area": "FY 2026-27 figures",
   "check": "zeroAfter",
-  "expected": 2264,
-  "got": 2264,
+  "expected": 2280,
+  "got": 2280,
   "status": "PASS"
  },
  {
   "area": "FY 2026-27 figures",
   "check": "lowcost",
-  "expected": 320,
-  "got": 320,
+  "expected": 304,
+  "got": 304,
   "status": "PASS"
  },
  {
   "area": "FY 2026-27 figures",
   "check": "full",
-  "expected": 2264,
-  "got": 2264,
+  "expected": 2280,
+  "got": 2280,
   "status": "PASS"
  },
  {
   "area": "FY 2026-27 figures",
   "check": "minor",
-  "expected": 137,
-  "got": 137,
+  "expected": 121,
+  "got": 121,
   "status": "PASS"
  },
  {
@@ -1311,15 +1311,15 @@
  {
   "area": "Expected completion year",
   "check": "years add up to the throw-forward",
-  "expected": 1318602.4,
+  "expected": 1318602.5,
   "got": 1318602.4,
   "status": "PASS"
  },
  {
   "area": "Expected completion year",
   "check": "FY 2026-27 = fully funded schemes",
-  "expected": 2264,
-  "got": 2264,
+  "expected": 2280,
+  "got": 2280,
   "status": "PASS"
  },
  {

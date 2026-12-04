@@ -1193,7 +1193,7 @@
 </script>
 <!-- BEGIN: DecisionScripts -->
 <script>window.PP_NO_THEME = true;</script>
-<script src="src/tabulator.min.js?v=4aabfb2c85"></script><script src="src/xlsx.full.min.js?v=7f749f81a4"></script><script src="src/pages.js?v=ef9950da1b"></script><script src="src/fin.js?v=bb10c685c1"></script><script src="src/finui.js?v=e9f484b2ab"></script>
+<script src="src/tabulator.min.js?v=4aabfb2c85"></script><script src="src/xlsx.full.min.js?v=7f749f81a4"></script><script src="src/pages.js?v=ef9950da1b"></script><script src="src/fin.js?v=85258312b4"></script><script src="src/finui.js?v=e9f484b2ab"></script>
 <script data-purpose="decision-dashboard">
 (() => {
   const { $, f0, f1, money, pct, esc } = FUI;
@@ -1202,8 +1202,8 @@
   const draw = () => {
     const f = FIN.getF(); const vs = FIN.views(f), u = FIN.latest(vs), a = FIN.agg(u);
     const c = FIN.cur(f); const P = FIN.project(c);
-    const prob = c.filter((v) => v.problematic), exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= 0.0005);
-    const lt = u.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > 0.0005 && v.addl <= 10);
+    const prob = c.filter((v) => v.problematic), exp = c.filter((v) => v.cls === 'full'), cap = c.filter((v) => v.cls !== 'nodata' && v.addl <= FIN.T.zero);
+    const lt = u.filter((v) => v.tfPct != null && v.tfPct >= 0 && v.tfPct < 50), low = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 10);
     const pri = c.filter((v) => v.cls === 'minor' || v.cls === 'moderate'), sur = c.filter((v) => v.surplus > 0.005);
     const ids = new Set(c.map((v) => v.id)); const pairs = FIN.DC.pairs.filter((p) => p.cat < 5 && (ids.has(p.a) || ids.has(p.b)));
     const dupIds = new Set(pairs.map((p) => p.b)); const dup = c.filter((v) => dupIds.has(v.id));
@@ -1229,13 +1229,13 @@
     FUI.kpis($('#dk'), document.querySelector('.ov-kpis') ? C.filter((k) => !ABOVE.has(k.label)) : C);
     // questions
     const o1 = FIN.optimize(1000, 'A', { feasibleOnly: true }, f), oc = FIN.optimize(1000, 'C', { feasibleOnly: true }, f);
-    const by = (k) => Array.from(FIN.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= 0.0005) || v.cls === 'minor').length })).sort((x, y) => y.n - x.n)[0] || { g: '—', n: 0 };
+    const by = (k) => Array.from(FIN.groupBy(c, k)).map(([g, l]) => ({ g, n: l.filter((v) => (v.cls !== 'nodata' && v.addl <= FIN.T.zero) || v.cls === 'minor').length })).sort((x, y) => y.n - x.n)[0] || { g: '—', n: 0 };
     const d1 = by('dept'), s1 = by('sector');
-    const le1 = c.filter((v) => v.addl > 0.0005 && v.addl <= 1), le5 = c.filter((v) => v.addl > 0.0005 && v.addl <= 5);
+    const le1 = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 1), le5 = c.filter((v) => v.addl > FIN.T.zero && v.addl <= 5);
     const Q = [
       ['Which schemes can be completed during FY 2026–27?', `<b>${f0(exp.length)}</b> schemes: their 2026-27 allocation covers what remains, so they are expected to finish by 30 June 2027.`, reg('Schemes expected to complete in FY 2026-27', exp, '', { show: ['clsL'] }), 'completion.html#a3'],
       ['Which schemes can be completed with existing allocations?', `<b>${f0(cap.length)}</b> schemes: their 2026-27 allocation covers what remains.`, reg('Completable with existing allocations', cap), 'optimize.html#d3'],
-      ['Which schemes require the least additional funding?', `<b>${f0(le1.length)}</b> need PKR 1 M or less; <b>${f0(le5.length)}</b> need PKR 5 M or less.`, reg('Least additional funding first', c.filter((v) => v.addl > 0.0005), '', { sort: ['addl', 'asc'] }), 'optimize.html#d2'],
+      ['Which schemes require the least additional funding?', `<b>${f0(le1.length)}</b> need PKR 1 M or less; <b>${f0(le5.length)}</b> need PKR 5 M or less.`, reg('Least additional funding first', c.filter((v) => v.addl > FIN.T.zero), '', { sort: ['addl', 'asc'] }), 'optimize.html#d2'],
       ['Which schemes have less than 50% throw-forward?', `<b>${f0(lt.length)}</b> schemes; ${money(FIN.sum(lt, 'addl'))} still needed after allocations.`, reg('Less than 50% throw-forward', lt, '', { sort: ['addl', 'asc'] }), 'completion.html#a4'],
       ['Which schemes have potentially excessive allocations?', `<b>${f0(sur.length)}</b> schemes with allocation above remaining cost (${money(FIN.sum(sur, 'surplus'))}); verify before any reallocation.`, reg('Potential allocation surplus', sur, '', { show: ['surplus'] }), 'optimize.html#d3'],
       ['How many schemes can be completed with an additional PKR 1 billion?', `<b>${f0(o1.n)}</b> (lowest cost first), using ${money(o1.used)}.`, reg('Completed with an additional PKR 1 Bn (Strategy A)', o1.sel), 'optimize.html#d7'],
