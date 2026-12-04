@@ -478,3 +478,24 @@ html.light main .tbz-search { background: #fff !important; }
 html body main label.tbz-search:focus-within { border-color: var(--pg-brand) !important; box-shadow: 0 0 0 3px rgb(var(--pg-brand-rgb) / .22) !important; }
 html body main label.tbz-search input[type="search"][placeholder] { background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0; padding: 0 !important; }
 html body main label.tbz-search input[type="search"][placeholder]:focus, html body main label.tbz-search input[type="search"][placeholder]:hover { border: 0 !important; box-shadow: none !important; }
+
+/* ---------- definition blocks (readable body text) ---------- */
+.pg-def { font-size: 14.5px; line-height: 1.6; color: var(--pg-text); }
+.pg-def h3 { font-family: var(--pg-serif); font-size: 18px !important; font-weight: 500; margin: 0 0 8px; letter-spacing: -.005em; }
+.pg-def p { margin: 0 0 10px; color: var(--pg-muted); max-width: 62ch; }
+.pg-def-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; }
+.pg-deftab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pg-deftab th { text-align: left; font: 600 12px/1.2 var(--pg-sans); color: var(--pg-faint); padding: 8px 10px; border-bottom: 1px solid var(--pg-border); }
+.pg-deftab td { padding: 9px 10px; border-bottom: 1px solid var(--pg-hair); vertical-align: top; color: var(--pg-text); }
+.pg-deftab td:first-child { font-weight: 600; white-space: nowrap; }
+.pg-deftab td:nth-child(2) { color: var(--pg-muted); font-variant-numeric: tabular-nums; }
+.pg-deftab .dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; margin-right: 8px; vertical-align: 0; }
+.pg-def-note { margin-top: 14px !important; padding: 12px 14px; border-radius: 12px; background: rgb(var(--pg-brand-rgb) / .06); border: 1px solid var(--pg-hair); color: var(--pg-text) !important; max-width: none !important; }
+@media (max-width: 900px) { .pg-def-grid { grid-template-columns: 1fr; } }
+.pg-def > h3 { margin-top: 30px; }
+/* readable body text on every page */
+.fin-panel > header p { font-size: 14px !important; line-height: 1.55 !important; max-width: 78ch; }
+.fin-note, .fin-note p { font-size: 13.5px !important; line-height: 1.55 !important; }
+header[data-purpose="top-header"] p { font-size: 14.5px !important; }
+.fin-kpi .k-s { font-size: 12.5px !important; line-height: 1.45 !important; }
+.fin-hbar { font-size: 13px; }
