@@ -60,7 +60,7 @@ window.FINCHECKS = (() => {
     const restated = F.rows.filter((r) => (F.isNum(r.spend_2425) && r.spend_2425 < 0) || (F.isNum(r.spend_2526) && r.spend_2526 < 0)).length;
     add({ area: 'Anomalies', check: 'Cumulative expenditure fell between books (restated)', dashboard: restated, status: restated ? 'warn' : 'pass', note: 'Excluded from execution capacity; flagged in Data Checks' });
     // 5. Missing vs zero
-    add({ area: 'Missing vs zero', check: 'Scheme-years with missing cost/expenditure/allocation (null, not zero)', dashboard: miss, status: miss ? 'warn' : 'pass' });
+    add({ area: 'Missing vs zero', check: 'Scheme-years with missing cost/expenditure/allocation (left blank, not counted as zero)', dashboard: miss, status: miss ? 'warn' : 'pass' });
     add({ area: 'Missing vs zero', check: 'Scheme-years with a reported allocation of exactly zero (kept as 0)', dashboard: zeroAlloc, status: 'info' });
     add({ area: 'Missing vs zero', check: 'Actual annual expenditure not observable (scheme left, ID reused) — shown as “—”, never 0', dashboard: nullAnnual, status: 'info' });
     add({ area: 'Missing vs zero', check: 'Physical progress, releases, procurement, completion dates', dashboard: 'not in source', status: 'info', note: 'Never estimated; shown as “not reported”' });

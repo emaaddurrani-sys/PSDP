@@ -1,0 +1,4020 @@
+[
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "PKR billion switch shows the same figures",
+  "status": "PASS",
+  "detail": "expected 1,318.60 and 1,071.61"
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "validation checks: no fails",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-dark",
+  "check": "links point to existing pages",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "summary.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "schemes.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "problematic.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "legacy.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "duplicates.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "spending.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "throwforward.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "completion.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "optimize.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "departments.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "department-wise.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "insights.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "projects.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "validation.html",
+  "view": "desktop-light",
+  "check": "validation checks: no fails",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#compare",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#problems",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#causes",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#funding",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#places",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#completion",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "desktop-light",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "summary.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "schemes.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "problematic.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "legacy.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "duplicates.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "spending.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "scheme.html?id=Z2019.0352",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "throwforward.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "completion.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "optimize.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "departments.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "department-wise.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "insights.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "projects.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "validation.html",
+  "view": "phone-dark",
+  "check": "validation checks: no fails",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#dcc",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#compare",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#problems",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#causes",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#recovery",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#legacy",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#funding",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#repeats",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#places",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "app.html#completion",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/schemes",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/complete",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/budget",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "no script errors",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "all local files load",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "no NaN / undefined / Infinity in text",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "no broken images",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "no sideways overflow",
+  "status": "PASS",
+  "detail": "0px wider than the screen"
+ },
+ {
+  "page": "pulse.html#/insights",
+  "view": "phone-dark",
+  "check": "shows its validated figures",
+  "status": "PASS",
+  "detail": "missing: "
+ }
+]

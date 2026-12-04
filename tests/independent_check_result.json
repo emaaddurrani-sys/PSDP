@@ -1,0 +1,1339 @@
+[
+ {
+  "area": "Printed book totals",
+  "check": "2024-25 schemes",
+  "expected": 6680,
+  "got": 6680,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2024-25 new schemes",
+  "expected": 2704,
+  "got": 2704,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2024-25 approved cost (PKR M)",
+  "expected": 1354625.3,
+  "got": 1354625.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2024-25 expenditure (PKR M)",
+  "expected": 416090.9,
+  "got": 416091.0,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2024-25 allocation (PKR M)",
+  "expected": 247859.2,
+  "got": 247859.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 n",
+  "expected": 6680,
+  "got": 6680,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 newN",
+  "expected": 2704,
+  "got": 2704,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 cost",
+  "expected": 1354625.3,
+  "got": 1354625.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 exp",
+  "expected": 416091.0,
+  "got": 416091,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 alloc",
+  "expected": 247859.1,
+  "got": 247859.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2024-25 tf",
+  "expected": 938534.3,
+  "got": 938534.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2025-26 schemes",
+  "expected": 6183,
+  "got": 6183,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2025-26 new schemes",
+  "expected": 2550,
+  "got": 2550,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2025-26 approved cost (PKR M)",
+  "expected": 1648312.9,
+  "got": 1648312.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2025-26 expenditure (PKR M)",
+  "expected": 504840.2,
+  "got": 504840.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2025-26 allocation (PKR M)",
+  "expected": 279599.2,
+  "got": 279599.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 n",
+  "expected": 6183,
+  "got": 6183,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 newN",
+  "expected": 2550,
+  "got": 2550,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 cost",
+  "expected": 1648312.9,
+  "got": 1648312.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 exp",
+  "expected": 504840.3,
+  "got": 504840.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 alloc",
+  "expected": 279599.1,
+  "got": 279599.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2025-26 tf",
+  "expected": 1143472.6,
+  "got": 1143472.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2026-27 schemes",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2026-27 new schemes",
+  "expected": 1857,
+  "got": 1857,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2026-27 approved cost (PKR M)",
+  "expected": 1941539.8,
+  "got": 1941539.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2026-27 expenditure (PKR M)",
+  "expected": 622937.2,
+  "got": 622937.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Printed book totals",
+  "check": "2026-27 allocation (PKR M)",
+  "expected": 246992.9,
+  "got": 246992.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 n",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 newN",
+  "expected": 1857,
+  "got": 1857,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 cost",
+  "expected": 1941539.7,
+  "got": 1941539.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 exp",
+  "expected": 622937.3,
+  "got": 622937.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 alloc",
+  "expected": 246992.8,
+  "got": 246992.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Engine vs independent",
+  "check": "2026-27 tf",
+  "expected": 1318602.4,
+  "got": 1318602.4,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "n",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "newN",
+  "expected": 1857,
+  "got": 1857,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "cost",
+  "expected": 1941539.7,
+  "got": 1941539.7,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "alloc",
+  "expected": 246992.8,
+  "got": 246992.8,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "exp",
+  "expected": 622937.3,
+  "got": 622937.3,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "tf",
+  "expected": 1318602.4,
+  "got": 1318602.4,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "addl",
+  "expected": 1071609.7,
+  "got": 1071609.7,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "surplus",
+  "expected": 0.1,
+  "got": 0.1,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "projAlloc",
+  "expected": 1071609.7,
+  "got": 1071609.7,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "problematic",
+  "expected": 960,
+  "got": 960,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "red",
+  "expected": 491,
+  "got": 491,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "orange",
+  "expected": 469,
+  "got": 469,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "legacy",
+  "expected": 421,
+  "got": 421,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "lt50",
+  "expected": 1945,
+  "got": 1945,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "zeroAfter",
+  "expected": 2264,
+  "got": 2264,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "lowcost",
+  "expected": 320,
+  "got": 320,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "full",
+  "expected": 2264,
+  "got": 2264,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "minor",
+  "expected": 137,
+  "got": 137,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "moderate",
+  "expected": 324,
+  "got": 324,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "substantial",
+  "expected": 1075,
+  "got": 1075,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "unlikely",
+  "expected": 1818,
+  "got": 1818,
+  "status": "PASS"
+ },
+ {
+  "area": "FY 2026-27 figures",
+  "check": "projected throw-forward = opening \u2212 allocation spent (allocation-based)",
+  "expected": 1071609.7,
+  "got": 1071609.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "number of departments",
+  "expected": 42,
+  "got": 42,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Communication & Works: schemes",
+  "expected": 1379,
+  "got": 1379,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Communication & Works: approved cost",
+  "expected": 388287.84,
+  "got": 388287.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Communication & Works: allocation",
+  "expected": 29389.42,
+  "got": 29389.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Balochistan Development Authority: schemes",
+  "expected": 16,
+  "got": 16,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Balochistan Development Authority: approved cost",
+  "expected": 11199.19,
+  "got": 11199.2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Balochistan Development Authority: allocation",
+  "expected": 208.74,
+  "got": 208.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Physical Planning & Housing: schemes",
+  "expected": 132,
+  "got": 132,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Physical Planning & Housing: approved cost",
+  "expected": 83395.31,
+  "got": 83395.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Physical Planning & Housing: allocation",
+  "expected": 8168.95,
+  "got": 8169,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Urban Planning & Development: schemes",
+  "expected": 549,
+  "got": 549,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Urban Planning & Development: approved cost",
+  "expected": 33196.79,
+  "got": 33196.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Urban Planning & Development: allocation",
+  "expected": 7564.06,
+  "got": 7564.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Health: schemes",
+  "expected": 259,
+  "got": 259,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Health: approved cost",
+  "expected": 127538.34,
+  "got": 127538.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Health: allocation",
+  "expected": 6562.47,
+  "got": 6562.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Higher Education: schemes",
+  "expected": 143,
+  "got": 143,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Higher Education: approved cost",
+  "expected": 59508.97,
+  "got": 59509,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Higher Education: allocation",
+  "expected": 2329.42,
+  "got": 2329.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Fishiries: schemes",
+  "expected": 21,
+  "got": 21,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Fishiries: approved cost",
+  "expected": 25996.03,
+  "got": 25996,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Fishiries: allocation",
+  "expected": 2395.93,
+  "got": 2395.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Industries & Commerce: schemes",
+  "expected": 17,
+  "got": 17,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Industries & Commerce: approved cost",
+  "expected": 25412.02,
+  "got": 25412,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Industries & Commerce: allocation",
+  "expected": 4250.92,
+  "got": 4250.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Agriculture: schemes",
+  "expected": 109,
+  "got": 109,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Agriculture: approved cost",
+  "expected": 61498.3,
+  "got": 61498.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Agriculture: allocation",
+  "expected": 4451.37,
+  "got": 4451.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Irrigation: schemes",
+  "expected": 455,
+  "got": 455,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Irrigation: approved cost",
+  "expected": 268683.61,
+  "got": 268683.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Irrigation: allocation",
+  "expected": 27842.53,
+  "got": 27842.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Sports: schemes",
+  "expected": 112,
+  "got": 112,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Sports: approved cost",
+  "expected": 16708.87,
+  "got": 16708.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Sports: allocation",
+  "expected": 645.36,
+  "got": 645.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Home & Tribal Affairs: schemes",
+  "expected": 45,
+  "got": 45,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Home & Tribal Affairs: approved cost",
+  "expected": 73975.79,
+  "got": 73975.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Home & Tribal Affairs: allocation",
+  "expected": 12972.0,
+  "got": 12972,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Labour & Manpower: schemes",
+  "expected": 5,
+  "got": 5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Labour & Manpower: approved cost",
+  "expected": 1599.68,
+  "got": 1599.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Labour & Manpower: allocation",
+  "expected": 58.29,
+  "got": 58.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "School Education: schemes",
+  "expected": 234,
+  "got": 234,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "School Education: approved cost",
+  "expected": 161074.62,
+  "got": 161074.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "School Education: allocation",
+  "expected": 21948.17,
+  "got": 21948.2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Services & General Administration Department: schemes",
+  "expected": 15,
+  "got": 15,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Services & General Administration Department: approved cost",
+  "expected": 10115.48,
+  "got": 10115.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Services & General Administration Department: allocation",
+  "expected": 176.39,
+  "got": 176.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Disaster Management Authority: schemes",
+  "expected": 7,
+  "got": 7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Disaster Management Authority: approved cost",
+  "expected": 27597.96,
+  "got": 27598,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Disaster Management Authority: allocation",
+  "expected": 2766.44,
+  "got": 2766.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Forest & Wildlife: schemes",
+  "expected": 22,
+  "got": 22,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Forest & Wildlife: approved cost",
+  "expected": 13073.09,
+  "got": 13073.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Forest & Wildlife: allocation",
+  "expected": 977.74,
+  "got": 977.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Planning & Development: schemes",
+  "expected": 20,
+  "got": 20,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Planning & Development: approved cost",
+  "expected": 46767.09,
+  "got": 46767.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Planning & Development: allocation",
+  "expected": 11606.62,
+  "got": 11606.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Board Of Revenue: schemes",
+  "expected": 19,
+  "got": 19,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Board Of Revenue: approved cost",
+  "expected": 24502.48,
+  "got": 24502.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Board Of Revenue: allocation",
+  "expected": 2831.02,
+  "got": 2831,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Multi-Departmental: schemes",
+  "expected": 27,
+  "got": 27,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Multi-Departmental: approved cost",
+  "expected": 277224.09,
+  "got": 277224.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Multi-Departmental: allocation",
+  "expected": 55806.48,
+  "got": 55806.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Public Health Engineering: schemes",
+  "expected": 788,
+  "got": 788,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Public Health Engineering: approved cost",
+  "expected": 59226.94,
+  "got": 59226.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Public Health Engineering: allocation",
+  "expected": 7605.28,
+  "got": 7605.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Science & Information Technology: schemes",
+  "expected": 15,
+  "got": 15,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Science & Information Technology: approved cost",
+  "expected": 35357.37,
+  "got": 35357.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Science & Information Technology: allocation",
+  "expected": 15942.99,
+  "got": 15943,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Women Developement: schemes",
+  "expected": 17,
+  "got": 17,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Women Developement: approved cost",
+  "expected": 1954.89,
+  "got": 1954.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Women Developement: allocation",
+  "expected": 74.33,
+  "got": 74.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Population Welfare: schemes",
+  "expected": 3,
+  "got": 3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Population Welfare: approved cost",
+  "expected": 1085.0,
+  "got": 1085,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Population Welfare: allocation",
+  "expected": 34.33,
+  "got": 34.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Culture, Tourism & Archives: schemes",
+  "expected": 44,
+  "got": 44,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Culture, Tourism & Archives: approved cost",
+  "expected": 5638.66,
+  "got": 5638.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Culture, Tourism & Archives: allocation",
+  "expected": 285.02,
+  "got": 285,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Mines & Minerals: schemes",
+  "expected": 13,
+  "got": 13,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Mines & Minerals: approved cost",
+  "expected": 3604.63,
+  "got": 3604.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Mines & Minerals: allocation",
+  "expected": 144.81,
+  "got": 144.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Livestock & Dairy Development: schemes",
+  "expected": 37,
+  "got": 37,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Livestock & Dairy Development: approved cost",
+  "expected": 6770.46,
+  "got": 6770.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Livestock & Dairy Development: allocation",
+  "expected": 1024.05,
+  "got": 1024.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Local Government & Rural Development: schemes",
+  "expected": 645,
+  "got": 645,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Local Government & Rural Development: approved cost",
+  "expected": 28213.48,
+  "got": 28213.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Local Government & Rural Development: allocation",
+  "expected": 8490.61,
+  "got": 8490.6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Energy: schemes",
+  "expected": 316,
+  "got": 316,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Energy: approved cost",
+  "expected": 33563.04,
+  "got": 33563,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Energy: allocation",
+  "expected": 5313.29,
+  "got": 5313.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Gwadar Development Authority: schemes",
+  "expected": 3,
+  "got": 3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Gwadar Development Authority: approved cost",
+  "expected": 3852.5,
+  "got": 3852.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Gwadar Development Authority: allocation",
+  "expected": 146.03,
+  "got": 146,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Food: schemes",
+  "expected": 3,
+  "got": 3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Food: approved cost",
+  "expected": 446.36,
+  "got": 446.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Food: allocation",
+  "expected": 9.0,
+  "got": 9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Excise, Taxation: schemes",
+  "expected": 4,
+  "got": 4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Excise, Taxation: approved cost",
+  "expected": 1472.88,
+  "got": 1472.9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Excise, Taxation: allocation",
+  "expected": 60.18,
+  "got": 60.2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Minority Affairs: schemes",
+  "expected": 48,
+  "got": 48,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Minority Affairs: approved cost",
+  "expected": 2172.0,
+  "got": 2172,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Minority Affairs: allocation",
+  "expected": 663.33,
+  "got": 663.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Religious Affairs & Inter Faith Harmony: schemes",
+  "expected": 9,
+  "got": 9,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Religious Affairs & Inter Faith Harmony: approved cost",
+  "expected": 735.0,
+  "got": 735,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Religious Affairs & Inter Faith Harmony: allocation",
+  "expected": 34.14,
+  "got": 34.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Social Welfare: schemes",
+  "expected": 38,
+  "got": 38,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Social Welfare: approved cost",
+  "expected": 3710.48,
+  "got": 3710.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Social Welfare: allocation",
+  "expected": 399.36,
+  "got": 399.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Information: schemes",
+  "expected": 5,
+  "got": 5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Information: approved cost",
+  "expected": 3083.71,
+  "got": 3083.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Information: allocation",
+  "expected": 219.48,
+  "got": 219.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Environment: schemes",
+  "expected": 5,
+  "got": 5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Environment: approved cost",
+  "expected": 780.0,
+  "got": 780,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Environment: allocation",
+  "expected": 62.25,
+  "got": 62.3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Finance: schemes",
+  "expected": 2,
+  "got": 2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Finance: approved cost",
+  "expected": 323.53,
+  "got": 323.5,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Finance: allocation",
+  "expected": 15.77,
+  "got": 15.8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Law & Parlimentary Affairs: schemes",
+  "expected": 6,
+  "got": 6,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Law & Parlimentary Affairs: approved cost",
+  "expected": 390.0,
+  "got": 390,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Law & Parlimentary Affairs: allocation",
+  "expected": 49.1,
+  "got": 49.1,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Prosecution: schemes",
+  "expected": 3,
+  "got": 3,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Prosecution: approved cost",
+  "expected": 3000.0,
+  "got": 3000,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Prosecution: allocation",
+  "expected": 243.17,
+  "got": 243.2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Transport Authority: schemes",
+  "expected": 8,
+  "got": 8,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Transport Authority: approved cost",
+  "expected": 7860.22,
+  "got": 7860.2,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Provincial Transport Authority: allocation",
+  "expected": 2538.96,
+  "got": 2539,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Quetta Development Authority: schemes",
+  "expected": 20,
+  "got": 20,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Quetta Development Authority: approved cost",
+  "expected": 943.0,
+  "got": 943,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "Quetta Development Authority: allocation",
+  "expected": 685.0,
+  "got": 685,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "departments add up to the total cost",
+  "expected": 1941539.7,
+  "got": 1941539.7,
+  "status": "PASS"
+ },
+ {
+  "area": "Department-wise",
+  "check": "departments add up to the total allocation",
+  "expected": 246992.8,
+  "got": 246992.8,
+  "status": "PASS"
+ },
+ {
+  "area": "District-wise",
+  "check": "districts add up to all schemes",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "District-wise",
+  "check": "districts add up to the total throw-forward",
+  "expected": 1318602.3,
+  "got": 1318602.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Expected completion year",
+  "check": "every scheme in exactly one year",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "Expected completion year",
+  "check": "years add up to the throw-forward",
+  "expected": 1318602.4,
+  "got": 1318602.4,
+  "status": "PASS"
+ },
+ {
+  "area": "Expected completion year",
+  "check": "FY 2026-27 = fully funded schemes",
+  "expected": 2264,
+  "got": 2264,
+  "status": "PASS"
+ },
+ {
+  "area": "Completion classes",
+  "check": "classes add up to all schemes",
+  "expected": 5618,
+  "got": 5618,
+  "status": "PASS"
+ },
+ {
+  "area": "Risk bands",
+  "check": "problematic = Red + Orange",
+  "expected": 960,
+  "got": 960,
+  "status": "PASS"
+ }
+]
