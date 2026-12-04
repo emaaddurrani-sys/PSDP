@@ -88,6 +88,8 @@ else:
     a = s.index('<!-- BEGIN: Executive Narrative Briefing -->'); b = s.index('<!-- END: Executive Narrative Briefing -->') + len('<!-- END: Executive Narrative Briefing -->')
 s = s[:a] + HTML + s[b:]
 s = re.sub(r'<body class="', '<body data-page="home" class="', s, count=1) if 'data-page="home"' not in s else s
+if 'data-unit="B"' not in s:  # the Executive Overview reads in PKR billion (owner's choice, 4 Dec 2026)
+    s = s.replace('<body data-page="home"', '<body data-page="home" data-unit="B"', 1)
 if 'src/overview.js' not in s:
     s = s.replace('<!-- END: DecisionScripts -->', '<script src="src/overview.js"></script>\n<!-- END: DecisionScripts -->', 1)
 p.write_text(s, encoding='utf-8'); print('overview written to summary.html')
