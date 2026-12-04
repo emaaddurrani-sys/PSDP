@@ -1,7 +1,7 @@
 // PSDP Pulse service worker: the app opens instantly and works offline.
 // App files are saved on install; everything else (workspace pages, the Tailwind CDN they use) is saved the
 // first time it is opened. Saved copies are served at once and refreshed in the background.
-const VERSION = 'pulse-v5-glass-2026-12-04';
+const VERSION = 'pulse-v6-glass-2026-12-04';
 const CORE = ['./pulse.html', './manifest.json', './src/cc/pulse.css', './src/pulse-glass.css', './brand/pulse-emblem-128.png', './fonts/newsreader-latin-opsz-normal.woff2', './fonts/inter-latin-opsz-normal.woff2', './src/pulse.js', './src/switch.js', './src/pages.js', './src/fin.js', './src/xlsx.full.min.js', './data/bundle.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -11,10 +11,12 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin && url.hostname !== 'cdn.tailwindcss.com') return;
   e.respondWith(caches.open(VERSION).then(async (cache) => {
+    // Network first, so an update to the site shows on the next open; the cache is the offline fallback.
+    const net = await fetch(req).then((res) => { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; }).catch(() => null);
+    if (net) return net;
     const hit = await cache.match(req, { ignoreSearch: url.origin === location.origin });
-    const net = fetch(req).then((res) => { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; }).catch(() => null);
-    if (hit) { e.waitUntil(net); return hit; }
-    const res = await net; if (res) return res;
+    if (hit) return hit;
+    const res = null; if (res) return res;
     if (req.mode === 'navigate') return (await cache.match('./pulse.html')) || Response.error();
     return Response.error();
   }));
