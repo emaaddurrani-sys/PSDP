@@ -71,7 +71,6 @@ window.FIN = (() => {
     { k: 'minor', label: 'Feasible with minor additional allocation', short: 'Minor top-up', tone: 'sky' },
     { k: 'moderate', label: 'Feasible with moderate additional allocation', short: 'Moderate top-up', tone: 'yellow' },
     { k: 'substantial', label: 'Requires substantial additional allocation', short: 'Substantial', tone: 'amber' },
-    { k: 'uncertain', label: 'Financially feasible, physical completion uncertain', short: 'Physically uncertain', tone: 'purple' },
     { k: 'unlikely', label: 'Unlikely to be completed in FY 2026–27', short: 'Unlikely', tone: 'rose' },
     { k: 'nodata', label: 'Insufficient data to assess completion', short: 'No data', tone: 'slate' }
   ];
@@ -132,6 +131,8 @@ window.FIN = (() => {
       type: isNew ? 'New' : 'Ongoing', isNew, idYear: r.id_year, initFy: r.first_fy || '', firstBook: r.first_book || '', age,
       cost: ok ? cost : null, alloc: ok ? alloc : null, exp: ok ? exp : null, annual, releases: null,
       fp, tf, tfPct, tfBand: ok ? tfBand(tfPct) : 'anom', addl, surplus, target, tfAfter: ok ? cost - exp - alloc : null,
+      // throw-forward left at the end of the year if the year's allocation is spent in full (never below zero)
+      tfAfterPct: ok && cost > 0 ? (Math.max(0, cost - exp - alloc) / cost) * 100 : null,
       cover: ok && tf > 0 ? alloc / tf : null,
       status, inNext, risk: b === CUR ? (r.risk || '') : '',
       problematic: b === CUR && (r.risk === 'Red' || r.risk === 'Orange'),
@@ -139,6 +140,7 @@ window.FIN = (() => {
       completed: b !== CUR && !inNext && r.status === 'Left PSDP: likely completed',
       anomalies, raw: r
     };
+    v.tfBandAfter = v.tfAfterPct == null ? 'anom' : tfBand(v.tfAfterPct);
     if (b === CUR) Object.assign(v, completion(v, r));
     cache.set(key, v);
     return v;
@@ -150,7 +152,6 @@ window.FIN = (() => {
     if (v.cost == null || v.cost <= 0 || v.exp == null || v.alloc == null) return { ...out, cls: 'nodata', execOk: null, sched: false };
     const share = v.addl / v.cost;
     let base = v.addl <= 0.0005 ? 'full' : share <= T.minorPct ? 'minor' : share <= T.modPct ? 'moderate' : share <= T.substPct ? 'substantial' : 'unlikely';
-    if (out.stalled2 && v.addl > 0) base = 'unlikely';
     const need = Math.max(0, v.tf); // spending needed in FY 2026-27 to finish financially
     if (!v.isNew) {
       if (out.stalled) out.execNote.push('no spending in FY 2025-26');
@@ -161,10 +162,35 @@ window.FIN = (() => {
     if (v.risk === 'Red') out.execNote.push('Red risk class');
     const concern = out.execNote.length > 0 && !(out.execNote.length === 1 && out.best == null && !v.isNew && need <= 5);
     out.execOk = !concern;
-    out.cls = (concern && (base === 'full' || base === 'minor' || base === 'moderate')) ? 'uncertain' : base;
+    // Completion is judged on money alone (decision of 4 Dec 2026, docs/decisions/2026-12-04-completion-money-only.md):
+    // if the allocation covers the remaining cost the scheme is expected to finish. The spending record is kept
+    // as information (execOk, execNote) and shown on the Spending Record page; it no longer changes the class.
+    out.cls = base;
     out.sched = v.target != null && v.target >= 0.9995; // the book's own financial target reaches 100% this year
     return out;
   };
+
+
+  // ---- Expected completion year (indicative). FY 2026-27 comes from the completion classes above; later years
+  // assume the scheme keeps receiving its 2026-27 allocation every year: years = remaining requirement ÷ allocation.
+  const FINISH = [
+    { k: 'y1', label: 'FY 2026–27 · expected to complete', short: 'FY 2026–27', note: 'the 2026-27 allocation covers the remaining cost', tone: 'emerald' },
+    { k: 'y2', label: 'FY 2027–28', short: 'FY 2027–28', note: 'at the 2026-27 allocation pace', tone: 'sky' },
+    { k: 'y3', label: 'FY 2028–29', short: 'FY 2028–29', note: 'at the 2026-27 allocation pace', tone: 'indigo' },
+    { k: 'y4', label: 'FY 2029–30', short: 'FY 2029–30', note: 'at the 2026-27 allocation pace', tone: 'yellow' },
+    { k: 'y5', label: 'FY 2030–31', short: 'FY 2030–31', note: 'at the 2026-27 allocation pace', tone: 'amber' },
+    { k: 'y6', label: 'FY 2031–32 or later', short: 'FY 2031–32 +', note: 'six or more years at the 2026-27 allocation pace', tone: 'rose' },
+    { k: 'none', label: 'No allocation in 2026–27', short: 'No allocation', note: 'cannot be projected', tone: 'slate' },
+    { k: 'nodata', label: 'Insufficient data', short: 'No data', note: 'cost, expenditure or allocation missing', tone: 'slate' }
+  ];
+  const finishOf = (v) => {
+    if (!v.cls || v.cls === 'nodata') return 'nodata';
+    if (v.cls === 'full' || v.addl <= 0.0005) return 'y1';
+    if (!(v.alloc > 0)) return 'none';
+    const n = Math.ceil(Math.max(0, v.tf) / v.alloc - 1e-9);
+    return n <= 1 ? 'y1' : n >= 6 ? 'y6' : 'y' + n;
+  };
+  const finishYears = (vs) => { const by = groupBy(vs, finishOf); return FINISH.map((c) => { const l = by.get(c.k) || []; return { c, l, a: agg(l) }; }).filter((o) => o.l.length); };
 
   // ---- Filters (shared by every page; kept in this browser and in the address)
   const DEF = { fy: ['2627'], dept: '', sector: '', sub: '', division: '', district: '', group: '', comp: '', tf: '', q: '' };
@@ -255,7 +281,7 @@ window.FIN = (() => {
     { k: 'E', label: 'E · Legacy scheme clearance', short: 'Legacy clearance', note: 'Legacy (ongoing > 5 years) and problematic schemes first, oldest first, then lowest additional funding.' },
     { k: 'F', label: 'F · Balanced development', short: 'Balanced', note: 'Budget shared across departments or divisions (equally or by throw-forward); each share goes to its lowest-cost completions; unused shares roll over.' }
   ];
-  const pool = (f = F, o = {}) => cur(f).filter((v) => v.cls !== 'nodata' && v.addl > 0.0005 && (!o.feasibleOnly || (v.cls !== 'uncertain' && v.cls !== 'unlikely' && v.execOk)));
+  const pool = (f = F, o = {}) => cur(f).filter((v) => v.cls !== 'nodata' && v.addl > 0.0005 && (!o.feasibleOnly || v.cls !== 'unlikely'));
   const greedy = (list, budget) => { const sel = []; let used = 0; list.forEach((v) => { if (used + v.addl <= budget + 1e-6) { sel.push(v); used += v.addl; } }); return { sel, used }; };
   const optimize = (budget, k, o = {}, f = F) => {
     const P = pool(f, o);
@@ -279,7 +305,7 @@ window.FIN = (() => {
   const summarize = (sel, used, budget, f = F) => {
     const all = cur(f); const pr = project(all);
     const conf = { high: 0, med: 0, low: 0 };
-    sel.forEach((v) => { if (v.execOk && v.cls !== 'uncertain') conf[v.fp >= 0.5 || v.isNew && v.cost < 50 ? 'high' : 'med']++; else conf.low++; });
+    sel.forEach((v) => { if (v.execOk) conf[v.fp >= 0.5 || v.isNew && v.cost < 50 ? 'high' : 'med']++; else conf.low++; });
     const liab = sel.reduce((s, v) => s + Math.max(0, v.tf), 0);
     return {
       sel, budget, used, left: budget - used, n: sel.length, cost: sum(sel, 'cost'), exp: sum(sel, 'exp'), alloc: sum(sel, 'alloc'), addl: used,
@@ -361,7 +387,7 @@ window.FIN = (() => {
   };
   const pairs = () => DC.pairs.map(pairView);
 
-  return { FYS, FY, CUR, T, CLS, CLS_BY, TFB, TFF, GROUPS, SECTOR_OF, sectorOf, rows, byId, view, views, latest, cur, agg, sum, groupBy, tfBand,
+  return { FINISH, finishOf, finishYears, FYS, FY, CUR, T, CLS, CLS_BY, TFB, TFF, GROUPS, SECTOR_OF, sectorOf, rows, byId, view, views, latest, cur, agg, sum, groupBy, tfBand,
     getF, setF, resetF, onF, DEF, pass, deptUtil, project, STRATS, pool, optimize, summarize, tfYears, bridge,
     DC, CATS, VER, pairs, pairKey, getVer, setVer, clearCache: () => cache.clear(), isNum };
 })();

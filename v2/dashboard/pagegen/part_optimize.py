@@ -4,8 +4,8 @@ exec((HERE / 'fincommon.py').read_text(encoding='utf-8'))
 body = FILTERS + '''
 <section class="fin-panel"><div class="fin-note" style="max-width:1100px"><b>Purpose.</b> Find the largest number of schemes that can be <b>financially</b> completed with the least additional development money.
 Schemes are ranked by the absolute amount still needed, not only by progress percentages: a PKR 10 M scheme with nothing spent may need far less than a PKR 1,000 M scheme that is 90% spent.
-Both kinds are shown, each subject to its spending record. All amounts PKR million, FY 2026-27 book (expenditure to 30 Jun 2026, allocation 2026-27). Physical progress is not reported in the books.</div></section>
-''' + panel('d2', 'Low-cost completion opportunities', 'Schemes by the additional funding they need to finish financially, whatever their current progress. “Potentially completable” = no execution concern in the books.',
+Both kinds are shown; the spending record is not used (see the Spending Record page). All amounts PKR million, FY 2026-27 book (expenditure to 30 Jun 2026, allocation 2026-27). Physical progress is not reported in the books.</div></section>
+''' + panel('d2', 'Low-cost completion opportunities', 'Schemes by the additional funding they need to finish financially, whatever their current progress.',
             '<div class="flex flex-wrap items-end gap-3 mb-3"><label><span class="fin-lab">Custom maximum additional funding (PKR M)</span><input class="fin-sel" style="width:160px" type="number" min="0" step="1" id="d2-max" value="10"></label><div id="d2-custom" class="fin-note"></div></div><div id="d2-table"></div>') + '\n' + \
     panel('d3', 'Potential Budget Savings and Reallocation Opportunities', 'Schemes whose 2026-27 allocation equals or exceeds what they still need. Potential surplus = max(0, allocation − remaining requirement).',
           '<div class="fin-warn mb-3"><b>Not automatically available.</b> A potential surplus is an indicator for verification only. Before any release is withheld or re-appropriated, check existing commitments, unpaid liabilities, revised PC-I costs, contractual obligations and the applicable government financial rules.</div><div id="d3-cards"></div><div class="mt-4" id="d3-reg"></div>') + '\n' + \
@@ -22,7 +22,7 @@ Both kinds are shown, each subject to its spending record. All amounts PKR milli
 <div><span class="fin-lab">Additional budget</span><div class="fin-fy" id="d7-pre"><button type="button" class="fin-chip" data-b="100">PKR 100 M</button><button type="button" class="fin-chip" data-b="500">PKR 500 M</button><button type="button" class="fin-chip" data-b="1000">PKR 1 Bn</button><button type="button" class="fin-chip" data-b="5000">PKR 5 Bn</button></div></div>
 <label><span class="fin-lab">Custom budget (PKR M)</span><input class="fin-sel" type="number" id="d7-b" value="1000" min="0" step="50"></label>
 <label><span class="fin-lab">Strategy for the recommended list</span><select class="fin-sel" id="d7-s"></select></label>
-<label class="fin-note flex items-center gap-1.5 self-end"><input type="checkbox" id="d7-feas" checked> Only schemes with no execution concern</label>
+<label class="fin-note flex items-center gap-1.5 self-end"><input type="checkbox" id="d7-feas" checked> Leave out schemes needing a very large top-up</label>
 <label><span class="fin-lab">B · minimum financial progress (%)</span><input class="fin-sel" type="number" id="d7-fp" value="70" min="0" max="100"></label>
 <label><span class="fin-lab">D · priority sectors</span><select class="fin-sel" id="d7-sec" multiple size="4"></select></label>
 <label><span class="fin-lab">F · share budget by</span><select class="fin-sel" id="d7-by"><option value="dept">Department</option><option value="division">Division</option></select></label>
@@ -48,14 +48,13 @@ script = '''<script src="src/d3.min.js"></script>
   const BR = [['No additional funding required', -1, 0.0005], ['Up to PKR 1 M', 0.0005, 1], ['Above 1 M to 5 M', 1, 5], ['Above 5 M to 10 M', 5, 10], ['Above 10 M to 25 M', 10, 25], ['Above 25 M to 50 M', 25, 50], ['Above 50 M to 100 M', 50, 100], ['Above PKR 100 M', 100, Infinity]];
   const drawD2 = (vs) => {
     const ok = vs.filter((v) => v.cls !== 'nodata');
-    const rows = BR.map(([label, lo, hi]) => { const l = ok.filter((v) => v.addl > lo && v.addl <= hi); const a = FIN.agg(l); const ready = l.filter((v) => v.execOk).length;
-      return { label, ...a, ready, unc: l.length - ready, go: reg(label, l, `${f0(l.length)} schemes · additional funding ${money(a.addl)}`) }; });
+    const rows = BR.map(([label, lo, hi]) => { const l = ok.filter((v) => v.addl > lo && v.addl <= hi); const a = FIN.agg(l);
+      return { label, ...a, go: reg(label, l, `${f0(l.length)} schemes · additional funding ${money(a.addl)}`) }; });
     FUI.stat($('#d2-table'), [{ t: 'Additional funding bracket', k: 'label' }, { t: 'Eligible schemes', k: 'n', n: true, fmt: f0 }, { t: 'Approved cost', k: 'cost', n: true }, { t: 'Cumulative exp.', k: 'exp', n: true },
-      { t: 'Existing allocation', k: 'alloc', n: true }, { t: 'Remaining liability', k: 'tf', n: true }, { t: 'Additional funding', k: 'addl', n: true },
-      { t: 'Potentially completable', k: 'ready', n: true, fmt: f0, tip: 'No execution concern in the books' }, { t: 'Readiness doubtful', k: 'unc', n: true, fmt: f0, tip: 'Spending record raises doubt (physical progress not reported)' }],
-      rows, { foot: { label: 'Total', ...FIN.agg(ok), ready: ok.filter((v) => v.execOk).length, unc: ok.filter((v) => !v.execOk).length }, h: 420 });
-    const mx = parseFloat($('#d2-max').value) || 0; const l = ok.filter((v) => v.addl <= mx + 1e-9); const ready = l.filter((v) => v.execOk);
-    $('#d2-custom').innerHTML = `<b>${f0(l.length)}</b> schemes need PKR ${f1(mx)} M or less (total <b>${money(FIN.sum(l, 'addl'))}</b>); <b>${f0(ready.length)}</b> of them show no execution concern. <button type="button" class="fin-btn" id="d2-open">Open register</button>`;
+      { t: 'Existing allocation', k: 'alloc', n: true }, { t: 'Remaining liability', k: 'tf', n: true }, { t: 'Additional funding', k: 'addl', n: true }],
+      rows, { foot: { label: 'Total', ...FIN.agg(ok) }, h: 420 });
+    const mx = parseFloat($('#d2-max').value) || 0; const l = ok.filter((v) => v.addl <= mx + 1e-9);
+    $('#d2-custom').innerHTML = `<b>${f0(l.length)}</b> schemes need PKR ${f1(mx)} M or less (total <b>${money(FIN.sum(l, 'addl'))}</b>). <button type="button" class="fin-btn" id="d2-open">Open register</button>`;
     $('#d2-open').onclick = reg(`Schemes needing PKR ${f1(mx)} M or less`, l);
   };
   const drawD3 = (vs) => {
@@ -117,11 +116,10 @@ script = '''<script src="src/d3.min.js"></script>
     const R = FIN.STRATS.map((s) => ({ s, r: FIN.optimize(budget, s.k, o, f) }));
     const rows = [['Available additional budget', (r) => f1(r.budget)], ['Budget utilised', (r) => f1(r.used)], ['Remaining budget', (r) => f1(r.left)], ['Schemes selected (financially completable)', (r) => f0(r.n)],
       ['Total approved cost of selected', (r) => f1(r.cost)], ['Historical expenditure on selected', (r) => f1(r.exp)], ['Their existing 2026-27 allocation', (r) => f1(r.alloc)], ['Additional funding required', (r) => f1(r.addl)],
-      ['Financial liabilities addressed', (r) => f1(r.liab)], ['Potential allocation surplus (whole filtered portfolio)', (r) => f1(r.surplus)], ['Remaining provincial throw-forward, 30 Jun 2027 (scenario)', (r) => f1(r.tfAfter)],
-      ['Physical completion confidence', (r) => (r.n ? `${pct(r.confPct, 0)} high · ${f0(r.conf.med)} medium · ${f0(r.conf.low)} low` : '—')]];
+      ['Financial liabilities addressed', (r) => f1(r.liab)], ['Potential allocation surplus (whole filtered portfolio)', (r) => f1(r.surplus)], ['Remaining provincial throw-forward, 30 Jun 2027 (scenario)', (r) => f1(r.tfAfter)]];
     $('#d7-cmp').innerHTML = `<div class="fin-scroll" style="max-height:none"><table class="fin-st"><thead><tr><th>PKR M</th>${R.map(({ s }) => `<th class="n" title="${esc(s.note)}" style="${s.k === k ? 'color:var(--px-accent)' : ''}">${esc(s.label)}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(([t, fn]) => `<tr><td>${t}</td>${R.map(({ s, r }) => `<td class="n" style="${s.k === k ? 'font-weight:700' : ''}">${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="fin-note mt-1.5">${R.map(({ s }) => `<b>${s.k}</b>: ${esc(s.note)}`).join(' ')} Confidence: high = no execution concern and ≥ 50% spent (or a small new scheme); medium = no concern; low = concern in the spending record.</p>`;
+      <p class="fin-note mt-1.5">${R.map(({ s }) => `<b>${s.k}</b>: ${esc(s.note)}`).join(' ')}</p>`;
     const cur = R.find((x) => x.s.k === k).r; last = { k, label: FIN.STRATS.find((s) => s.k === k).label, ...cur };
     try { localStorage.setItem('psdp-scenario', JSON.stringify({ budget, k, label: last.label, used: cur.used, n: cur.n, liab: cur.liab, at: new Date().toISOString().slice(0, 10) })); } catch (e) { /* ignore */ }
     const red = cur.used; // money spent on completions reduces the projected year-end liability once actually spent
@@ -130,7 +128,7 @@ script = '''<script src="src/d3.min.js"></script>
       { label: 'Projected 30 Jun 2027 (allocation-based)', value: money(cur.tfBefore, { bare: true }), unit: FUI.unitLabel(), sub: 'estimate: allocations fully used', tone: 'orange' },
       { label: 'Additional development funding', value: money(budget, { bare: true }), unit: FUI.unitLabel(), sub: `${esc(last.label)}`, tone: 'sky' },
       { label: 'Expected eligible expenditure', value: money(cur.used, { bare: true }), unit: FUI.unitLabel(), sub: 'budget the selected schemes can absorb', tone: 'teal' },
-      { label: 'Schemes financially completable', value: f0(cur.n), sub: `${f0(cur.conf.low)} with an execution concern`, tone: 'emerald', go: () => FUI.openRegister('Recommended schemes: ' + last.label, '', cur.sel, { show: ['clsL'], extra: EXTRA }) },
+      { label: 'Schemes financially completable', value: f0(cur.n), sub: 'their allocation plus the top-up covers the remaining cost', tone: 'emerald', go: () => FUI.openRegister('Recommended schemes: ' + last.label, '', cur.sel, { show: ['clsL'], extra: EXTRA }) },
       { label: 'Projected reduction in liabilities', value: money(red, { bare: true }), unit: FUI.unitLabel(), sub: `${pct(cur.tfBefore ? red / cur.tfBefore : 0, 2)} of projected throw-forward`, tone: 'emerald' },
       { label: 'Revised throw-forward, 30 Jun 2027 (scenario)', value: money(cur.tfAfter, { bare: true }), unit: FUI.unitLabel(), sub: 'scenario only, not actual', tone: 'purple' }
     ]);

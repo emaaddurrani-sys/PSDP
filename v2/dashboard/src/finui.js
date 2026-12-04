@@ -12,7 +12,8 @@ window.FUI = (() => {
 
   // ---- PKR million / billion switch for summary figures (tables always show PKR million)
   // PKR million is the standard unit: every page opens in millions; the switch to billions lasts for that page only
-  let unit = 'M'; try { localStorage.removeItem('psdp-unit'); } catch (e) { /* ignore */ }
+  // PKR million by default; a page can start in billions with <body data-unit="B"> (the Executive Overview does)
+  let unit = (document.body && document.body.dataset.unit === 'B') ? 'B' : 'M'; try { localStorage.removeItem('psdp-unit'); } catch (e) { /* ignore */ }
   const unitSubs = new Set();
   const money = (m, o = {}) => (m == null ? '—' : o.bare ? (unit === 'B' ? f2(m / 1000) : f1(m)) : unit === 'B' ? `PKR ${f2(m / 1000)} Bn` : `PKR ${f1(m)} M`);
   const unitLabel = () => (unit === 'B' ? 'PKR Bn' : 'PKR M');

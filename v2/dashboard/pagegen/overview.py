@@ -63,6 +63,10 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 <div class="ov-donut-wrap"><div class="ov-donut" id="ov-donut"></div><ul class="ov-dl" id="ov-dl"></ul></div>
 </div>
 </section>
+<section class="ov-panel pg-glass-2 ov-years" aria-labelledby="ov-yh">
+<header><div><h2 id="ov-yh">When schemes are expected to finish</h2><p>FY 2026–27 from the completion assessment; later years assume each scheme keeps receiving its 2026–27 allocation every year, so they are indicative</p></div><a class="ov-ib" href="completion.html#yrs" aria-label="Open the completion analysis">{i('expand')}</a></header>
+<div id="ov-years"></div>
+</section>
 <section class="ov-row ov-row2">
 <a class="ov-studio pg-glass-2" href="optimize.html">
 <span class="ov-sic">{i('target')}</span>
@@ -71,7 +75,7 @@ HTML = f'''<!-- BEGIN: PulseOverview -->
 <div class="ov-diag pg-glass-2" role="group" aria-label="Portfolio diagnostics">
 {DIAG('prob', 'warn', 'coral', 'Problematic')}
 {DIAG('dup', 'copy', 'sapphire', 'Potential duplicates')}
-{DIAG('lt50', 'bolt', 'amber', '&lt; 50% throw-forward')}
+{DIAG('lt50', 'bolt', 'amber', '&lt; 50% throw-forward at 30 Jun 2026')}
 {DIAG('pri', 'coins', 'brand', 'Additional funding for priority completion')}
 </div>
 </section>
@@ -84,6 +88,8 @@ else:
     a = s.index('<!-- BEGIN: Executive Narrative Briefing -->'); b = s.index('<!-- END: Executive Narrative Briefing -->') + len('<!-- END: Executive Narrative Briefing -->')
 s = s[:a] + HTML + s[b:]
 s = re.sub(r'<body class="', '<body data-page="home" class="', s, count=1) if 'data-page="home"' not in s else s
+if 'data-unit="B"' not in s:  # the Executive Overview reads in PKR billion (owner's choice, 4 Dec 2026)
+    s = s.replace('<body data-page="home"', '<body data-page="home" data-unit="B"', 1)
 if 'src/overview.js' not in s:
     s = s.replace('<!-- END: DecisionScripts -->', '<script src="src/overview.js"></script>\n<!-- END: DecisionScripts -->', 1)
 p.write_text(s, encoding='utf-8'); print('overview written to summary.html')
